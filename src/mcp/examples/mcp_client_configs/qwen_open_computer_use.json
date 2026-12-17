@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "cua-driver": {
+      "command": "cua-driver",
+      "args": []
+    },
+    "lightmem-ego": {
+      "command": "python",
+      "args": [
+        "-m",
+        "lightmem_mcp",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
+      }
+    }
+  }
+}

@@ -30,6 +30,7 @@ def consolidate_short_term_to_em2mem(
     verbose: bool = False,
     generation_backend: str | None = None,
     queue_memory_handoff: bool | None = None,
+    seal_tail: bool = False,
 ) -> dict[str, Any]:
     session_dir = Path(sessions_root) / session_id
     result = build_episodic_from_mst(
@@ -43,6 +44,7 @@ def consolidate_short_term_to_em2mem(
         window_end=window_end,
         limit_windows=limit_windows,
         verbose=verbose,
+        seal_tail=seal_tail,
     )
     if dry_run or not update_em2mem:
         result["updated_em2mem"] = False
@@ -54,6 +56,11 @@ def consolidate_short_term_to_em2mem(
     captioned_path = session_dir / "captions" / "mst_session_30sec_captioned.json"
     evidence_path = session_dir / "evidence" / "mst_session_evidence.json"
     if not captioned_path.exists() or not evidence_path.exists():
+        if int(result.get("ready_window_count", 0) or 0) == 0:
+            result["updated_em2mem"] = False
+            result["em2mem_update_mode"] = None
+            result["reason"] = "no_ready_windows"
+            return result
         raise FileNotFoundError("MST episodic compatible files are missing; run build_episodic_from_mst first.")
 
     if os.getenv("EM2MEM_ALLOW_FULL_REBUILD_FALLBACK", "0").strip().lower() in {"1", "true", "yes", "on"} and os.getenv("EM2MEM_MEMORY_UPDATE_MODE", "").strip().lower() in {"full_rebuild", "full_rebuild_fallback"}:

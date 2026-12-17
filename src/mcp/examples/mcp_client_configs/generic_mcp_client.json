@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "lightmem-ego-stdio": {
+      "command": "python",
+      "args": [
+        "-m",
+        "lightmem_mcp",
+        "--transport",
+        "stdio",
+        "--base-url",
+        "http://127.0.0.1:8000",
+        "--workspace-id",
+        "my_desktop"
+      ]
+    },
+    "lightmem-ego-http": {
+      "url": "http://127.0.0.1:8765/mcp"
+    }
+  }
+}

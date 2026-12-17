@@ -16,6 +16,7 @@ class SessionStore:
             "session_id": row["session_id"],
             "title": row["title"],
             "title_revision": row["title_revision"],
+            "workspace_id": row["workspace_id"] if "workspace_id" in row.keys() else None,
             "profile_id": row["profile_id"],
             "harness_id": row["harness_id"],
             "harness_version": row["harness_version"],
@@ -33,14 +34,15 @@ class SessionStore:
         self.db.execute(
             """
             INSERT OR REPLACE INTO sessions (
-                session_id, title, profile_id, harness_id, harness_version,
+                session_id, title, workspace_id, profile_id, harness_id, harness_version,
                 model_id, device_type, transport_id, status, created_at,
                 stopped_at, frozen_config_json, capabilities_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 record["session_id"],
                 record.get("title") or record["session_id"],
+                record.get("workspace_id"),
                 record.get("profile_id"),
                 record["harness_id"],
                 record.get("harness_version", "0.1.0"),
@@ -58,6 +60,13 @@ class SessionStore:
 
     def get(self, session_id: str) -> dict[str, Any] | None:
         row = self.db.fetchone("SELECT * FROM sessions WHERE session_id = ?", (session_id,))
+        return self._row_to_dict(row) if row else None
+
+    def get_by_workspace(self, workspace_id: str) -> dict[str, Any] | None:
+        row = self.db.fetchone(
+            "SELECT * FROM sessions WHERE workspace_id = ? ORDER BY created_at DESC LIMIT 1",
+            (workspace_id,),
+        )
         return self._row_to_dict(row) if row else None
 
     def list(self, *, limit: int = 100) -> list[dict[str, Any]]:
@@ -84,7 +93,20 @@ class SessionStore:
         )
         return cursor.rowcount == 1
 
-    def update_status(self, session_id: str, status: str, *, stopped_at: str | None = None) -> None:
+    def update_status(
+        self,
+        session_id: str,
+        status: str,
+        *,
+        stopped_at: str | None = None,
+        clear_stopped_at: bool = False,
+    ) -> None:
+        if clear_stopped_at:
+            self.db.execute(
+                "UPDATE sessions SET status = ?, stopped_at = NULL WHERE session_id = ?",
+                (status, session_id),
+            )
+            return
         self.db.execute(
             "UPDATE sessions SET status = ?, stopped_at = COALESCE(?, stopped_at) WHERE session_id = ?",
             (status, stopped_at, session_id),

@@ -16,18 +16,55 @@ class OnlineRecords:
         caption = item.get("event_caption_refined") or item.get("refined_caption") or item.get("caption")
         text = caption or item.get("transcript") or effective_caption(item)[0]
         frame = (item.get("keyframes") or [{}])[0]
+        metadata = {k: item.get(k) for k in ("start_time", "end_time", "status", "transcript")}
+        if item.get("task_run_id") is not None:
+            metadata["task_run_id"] = item.get("task_run_id")
+        if item.get("cua_observation") is not None:
+            metadata["cua_observation"] = item.get("cua_observation")
+        if item.get("keyframes"):
+            metadata["keyframes"] = item.get("keyframes")
         return MemoryRecord(
             item["event_id"], self.sid, "M_st", text,
             timestamp_ns=int(float(item.get("end_time") or 0) * 1e9),
             stream_id=item.get("stream_id", ""), payload_ref=frame.get("path", "") if isinstance(frame, dict) else "",
             version=int(item.get("version") or 1), editable=not item.get("merged_to_long_term"),
-            metadata={k: item.get(k) for k in ("start_time", "end_time", "status", "transcript")})
+            metadata=metadata)
 
     def _long(self):
+        from harnesses.em2mem_online.preprocess.io_utils import read_json
+
         try:
             payload = self.view.load().payload
         except MemoryViewError as exc:
-            if exc.code == "memory_not_ready":
+            if exc.code in {"memory_not_ready", "memory_component_lagging"}:
+                captions = read_json(
+                    self.pipeline.directory / "em2mem" / "caption_root" / f"{self.sid}_30sec.json",
+                    default=[],
+                )
+                if isinstance(captions, list):
+                    for idx, item in enumerate(captions):
+                        if not isinstance(item, dict):
+                            continue
+                        content = str(item.get("caption") or item.get("fine_caption") or "").strip()
+                        if not content:
+                            continue
+                        kfs = item.get("keyframe_paths") or []
+                        primary_kf = str(kfs[0]) if isinstance(kfs, list) and kfs else ""
+                        yield MemoryRecord(
+                            str(item.get("episode_id") or item.get("doc_id") or f"lt_30sec_{idx}"),
+                            self.sid,
+                            "M_lt:30sec",
+                            content,
+                            payload_ref=primary_kf,
+                            version=int(item.get("version") or 1),
+                            editable=False,
+                            metadata={
+                                "scale": "30sec",
+                                "start_time": item.get("start_time"),
+                                "end_time": item.get("end_time"),
+                                "fast_ready_fallback": True,
+                            },
+                        )
                 return
             raise HarnessError(exc.code, exc.status_code) from exc
         groups = dict(payload["episodic"], semantic=payload["semantic"], visual=payload["visual"])

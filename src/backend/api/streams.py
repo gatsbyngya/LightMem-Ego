@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from typing import Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
@@ -37,6 +38,50 @@ class TextObservationBody(BaseModel):
     sequence_id: int = 0
     source_timestamp_ns: int | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class CUAObservationBody(BaseModel):
+    task_run_id: str | None = None
+    kind: str = "agent_action"
+    app: str | None = None
+    url: str | None = None
+    instruction: str | None = None
+    action: dict[str, Any] | str | None = None
+    result: str | None = None
+    summary: str | None = None
+    source_id: str = "cua_agent"
+    stream_id: str = "cua/action"
+    sequence_id: int | None = None
+    source_timestamp_ns: int | None = None
+    screenshot_ref: str | None = None
+    screenshot_base64: str | None = None
+    screenshot_encoding: str = "jpeg"
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+def _format_cua_observation_text(body: CUAObservationBody) -> str:
+    parts: list[str] = []
+    header_bits = [bit for bit in (body.kind, body.app, body.url) if bit]
+    if header_bits:
+        parts.append(f"[{' | '.join(str(b).strip() for b in header_bits)}]")
+    if body.task_run_id:
+        parts.append(f"Task({body.task_run_id.strip()})")
+    if body.instruction and body.instruction.strip():
+        parts.append(f"Instruction: {body.instruction.strip()}")
+    if isinstance(body.action, dict) and body.action:
+        action_desc = ", ".join(f"{k}={v}" for k, v in body.action.items() if v not in (None, ""))
+        if action_desc:
+            parts.append(f"Action: {action_desc}")
+    elif isinstance(body.action, str) and body.action.strip():
+        parts.append(f"Action: {body.action.strip()}")
+    if body.result and body.result.strip():
+        parts.append(f"Result: {body.result.strip()}")
+    if body.summary and body.summary.strip():
+        parts.append(f"Note: {body.summary.strip()}")
+    text = " ; ".join(parts).strip()
+    if not text:
+        raise HTTPException(422, "At least one of instruction, action, result, or summary is required.")
+    return text
 
 
 def _check(ack):
@@ -116,7 +161,7 @@ def build_streams_router(*, visitor: bool = False) -> APIRouter:
             metadata=meta,
         )
         _check(ack)
-        return {"status": "ok", "ack": ack.to_dict()}
+        return {"status": "ok", "ack": ack.to_dict(), "payload_ref": ack.payload_ref}
 
     @router.post("/chunks")
     async def ingest_video(session_id: str, request: Request, video: UploadFile = File(...),
@@ -127,7 +172,7 @@ def build_streams_router(*, visitor: bool = False) -> APIRouter:
                                             payload_bytes=data, sequence_id=sequence_id)
         ack = await container.ingress_gateway.ingest(obs)
         _check(ack)
-        return {"status": "ok", "ack": ack.to_dict()}
+        return {"status": "ok", "ack": ack.to_dict(), "payload_ref": ack.payload_ref}
 
     @router.post("/audio")
     async def ingest_audio(
@@ -157,7 +202,7 @@ def build_streams_router(*, visitor: bool = False) -> APIRouter:
             encoding=ext,
         )
         _check(ack)
-        return {"status": "ok", "ack": ack.to_dict()}
+        return {"status": "ok", "ack": ack.to_dict(), "payload_ref": ack.payload_ref}
 
     @router.post("/text")
     async def ingest_text(session_id: str, body: TextObservationBody, request: Request):
@@ -173,7 +218,85 @@ def build_streams_router(*, visitor: bool = False) -> APIRouter:
             metadata=body.metadata,
         )
         _check(ack)
-        return {"status": "ok", "ack": ack.to_dict()}
+        return {"status": "ok", "ack": ack.to_dict(), "payload_ref": ack.payload_ref}
+
+    @router.post("/cua/observations")
+    async def ingest_cua_observation(session_id: str, body: CUAObservationBody, request: Request):
+        container = request.app.state.platform
+        if visitor and body.screenshot_ref:
+            raise HTTPException(422, "Send screenshot data directly in public sessions.")
+        formatted_text = _format_cua_observation_text(body)
+        seq = body.sequence_id if body.sequence_id is not None else time.time_ns()
+        cua_payload = {
+            k: v
+            for k, v in {
+                "task_run_id": body.task_run_id,
+                "kind": body.kind,
+                "app": body.app,
+                "url": body.url,
+                "instruction": body.instruction,
+                "action": body.action,
+                "result": body.result,
+                "summary": body.summary,
+            }.items()
+            if v is not None
+        }
+        meta = dict(body.metadata or {})
+        meta["cua_observation"] = cua_payload
+        if body.task_run_id:
+            meta["task_run_id"] = body.task_run_id
+
+        if body.screenshot_base64:
+            try:
+                raw_bytes = base64.b64decode(body.screenshot_base64, validate=True)
+            except ValueError as exc:
+                raise HTTPException(422, "Invalid screenshot_base64.") from exc
+            meta["caption"] = formatted_text
+            obs = normalize_observation_payload(
+                session_id=session_id,
+                source_id=body.source_id,
+                stream_id="screen/cua",
+                modality="image",
+                sequence_id=seq,
+                source_timestamp_ns=body.source_timestamp_ns,
+                encoding=(body.screenshot_encoding or "jpeg").lower().lstrip("."),
+                payload_bytes=raw_bytes,
+                metadata=meta,
+            )
+            ack = await container.ingress_gateway.ingest(obs)
+            _check(ack)
+            return {
+                "status": "ok",
+                "ack": ack.to_dict(),
+                "event_id": obs.metadata.get("_event_id"),
+                "timeline_seconds": obs.metadata.get("_timeline_seconds"),
+                "frame_ref": obs.metadata.get("_frame_ref") or obs.payload_ref or None,
+                "caption": formatted_text,
+            }
+
+        if body.screenshot_ref:
+            meta["frame_ref"] = body.screenshot_ref
+        obs = normalize_observation_payload(
+            session_id=session_id,
+            source_id=body.source_id,
+            stream_id=body.stream_id,
+            modality="text",
+            sequence_id=seq,
+            source_timestamp_ns=body.source_timestamp_ns,
+            encoding="utf-8",
+            payload_text=formatted_text,
+            metadata=meta,
+        )
+        ack = await container.ingress_gateway.ingest(obs, persist_media=False)
+        _check(ack)
+        return {
+            "status": "ok",
+            "ack": ack.to_dict(),
+            "event_id": obs.metadata.get("_event_id"),
+            "timeline_seconds": obs.metadata.get("_timeline_seconds"),
+            "frame_ref": obs.metadata.get("_frame_ref") or None,
+            "caption": formatted_text,
+        }
 
     @router.get("/stream/metrics")
     async def stream_metrics(session_id: str, request: Request):

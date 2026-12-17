@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import re
 from typing import Any
 import uuid
 from pathlib import Path
@@ -74,6 +75,7 @@ class SessionService:
     async def create_session(
         self,
         *,
+        workspace_id: str | None = None,
         profile_id: str | None = None,
         harness_id: str | None = None,
         model_id: str | None = None,
@@ -86,6 +88,27 @@ class SessionService:
         api_key: str | None = None,
         base_url: str | None = None,
     ) -> dict[str, Any]:
+        normalized_workspace = None
+        if workspace_id is not None and str(workspace_id).strip():
+            normalized_workspace = str(workspace_id).strip()
+            if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", normalized_workspace):
+                raise SessionValidationError(
+                    ["workspace_id must be 1-64 characters of letters, digits, '.', '_' or '-'."]
+                )
+            existing = self.session_store.get_by_workspace(normalized_workspace)
+            if existing is not None:
+                if harness_id and existing["harness_id"] != harness_id:
+                    raise SessionValidationError(
+                        [f"Workspace '{normalized_workspace}' is bound to harness '{existing['harness_id']}', not '{harness_id}'."]
+                    )
+                resumed = await self.resume_session(
+                    existing["session_id"],
+                    api_key=api_key,
+                    base_url=base_url,
+                )
+                assert resumed is not None
+                return resumed
+
         profile = self.profiles.get(profile_id) if profile_id else None
         if profile_id and not profile:
             raise SessionValidationError([f"Unknown profile '{profile_id}'."])
@@ -129,6 +152,7 @@ class SessionService:
         session_id = f"sess_{resolved_harness[:4]}_{uuid.uuid4().hex[:10]}"
         frozen_config: dict[str, Any] = {
             "session_id": session_id,
+            "workspace_id": normalized_workspace,
             "profile_id": profile_id,
             "harness_id": resolved_harness,
             "model_id": resolved_model,
@@ -154,7 +178,8 @@ class SessionService:
             caps = harness.capabilities().to_dict()
             record = {
                 "session_id": session_id,
-                "title": (title or "").strip() or f"{caps['name']} · {session_id[-6:]}",
+                "title": (title or "").strip() or (f"{normalized_workspace} · {caps['name']}" if normalized_workspace else f"{caps['name']} · {session_id[-6:]}"),
+                "workspace_id": normalized_workspace,
                 "profile_id": profile_id,
                 "harness_id": resolved_harness,
                 "harness_version": caps.get("version", "0.1.0"),
@@ -172,6 +197,7 @@ class SessionService:
                 self.device_service.register(device_id=device_id, device_type=resolved_device_type, capture_profile=resolved_capture)
                 self.device_service.bind_session(device_id, session_id, capture_profile=resolved_capture)
             record["warnings"] = report.warnings
+            record["resumed"] = False
             return record
         except Exception:
             # Transactional rollback of partially created resources
@@ -196,6 +222,60 @@ class SessionService:
         sess["active"] = harness is not None
         if harness is not None:
             sess["runtime_snapshot"] = harness.runtime_snapshot()
+        return sess
+
+    def get_session_by_workspace(self, workspace_id: str) -> dict[str, Any] | None:
+        sess = self.session_store.get_by_workspace(workspace_id)
+        if not sess:
+            return None
+        return self.get_session(sess["session_id"])
+
+    async def resume_session(
+        self,
+        session_id: str,
+        *,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ) -> dict[str, Any] | None:
+        sess = self.session_store.get(session_id)
+        if not sess:
+            return None
+        active_harness = self.harness_service.get(session_id)
+        if active_harness is not None:
+            sess["active"] = True
+            sess["resumed"] = True
+            sess["already_active"] = True
+            sess["runtime_snapshot"] = active_harness.runtime_snapshot()
+            return sess
+
+        frozen_config = dict(sess.get("frozen_config") or {})
+        resolved_harness = sess["harness_id"]
+        resolved_model = sess["model_id"]
+        resolved_transport = sess["transport_id"]
+        model_desc = self.model_registry.get(resolved_model)
+        if model_desc is None:
+            raise SessionValidationError([f"Model '{resolved_model}' is no longer registered."])
+        transport = self.compatibility.sources.get_transport(resolved_transport)
+        if transport is None:
+            raise SessionValidationError([f"Transport '{resolved_transport}' is no longer registered."])
+        credentials = resolve_credentials(model_desc, api_key, base_url)
+        harness_init_config = dict(
+            frozen_config,
+            **credentials,
+            session_id=session_id,
+            sessions_root=self.media_root,
+            modalities=model_desc.modalities,
+            resume=True,
+        )
+        harness = await self.harness_service.start_instance(session_id, resolved_harness, harness_init_config)
+        self.session_router.bind(session_id, harness, transport.modalities)
+        self.session_store.update_status(session_id, "running", clear_stopped_at=True)
+        sess["status"] = "running"
+        sess["stopped_at"] = None
+        sess["active"] = True
+        sess["resumed"] = True
+        sess["already_active"] = False
+        sess["runtime_snapshot"] = harness.runtime_snapshot()
         return sess
 
     async def stop_session(self, session_id: str) -> dict[str, Any] | None:

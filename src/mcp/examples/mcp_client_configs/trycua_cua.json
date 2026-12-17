@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "lightmem-ego": {
+      "command": "python",
+      "args": [
+        "-m",
+        "lightmem_mcp",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "cua_sandbox_user1",
+        "LIGHTMEM_STRICT_SESSION_PIN": "0"
+      }
+    }
+  }
+}

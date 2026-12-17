@@ -47,25 +47,59 @@ def ask(pipeline, records, model, request, send_delta=None):
     try:
         if model is None:
             # Explicit offline fixtures only. Production never falls back to this branch.
-            evidence = [m.to_dict() for m in islice(records.records(limit=request.max_evidence), request.max_evidence)]
-            result = {"answer": "\n".join(m["content"] for m in evidence) or "No observations.",
-                      "retrieval_mode": "mock"}
+            import re
+
+            stopwords = {
+                "what", "where", "when", "which", "who", "whom", "whose", "why", "how",
+                "was", "were", "did", "does", "the", "and", "for", "with", "that", "this",
+                "from", "into", "have", "has", "had", "about", "there", "been", "are",
+            }
+            all_records = [m.to_dict() for m in records.records(limit=max(request.max_evidence * 8, 64))]
+            raw_tokens = re.findall(r"[a-z0-9_.-]+|[\u4e00-\u9fff]+", request.question.lower())
+            tokens = [t for t in raw_tokens if len(t) >= 3 and t not in stopwords]
+            if tokens:
+                patterns = [re.compile(r"\b" + re.escape(t) + r"\b") if t.isascii() else re.compile(re.escape(t)) for t in tokens]
+                scored = [
+                    (sum(1 for pat in patterns if pat.search(str(m.get("content", "")).lower())), m)
+                    for m in all_records
+                ]
+                matched = [m for score, m in sorted(scored, key=lambda pair: pair[0], reverse=True) if score > 0]
+                evidence = matched[:request.max_evidence]
+            else:
+                evidence = all_records[:request.max_evidence]
+            evidence_frames = []
+            seen_refs = set()
+            for item in evidence:
+                ref = str(item.get("payload_ref") or "").strip()
+                if ref and ref not in seen_refs:
+                    seen_refs.add(ref)
+                    evidence_frames.append({"path": ref, "memory_id": item.get("memory_id")})
+            result = {
+                "answer": "\n".join(m["content"] for m in evidence) or "No observations.",
+                "retrieval_mode": "mock",
+                "evidence_frames": evidence_frames,
+            }
         else:
-            from harnesses.em2mem_online.query import query_session
-            preview = AnswerDeltas(send_delta) if send_delta else None
-            result = query_session(
-                stream_handler=preview,
-                session_id=pipeline.sid, sessions_root=pipeline.directory.parent,
-                question=request.question, retrieval_mode=request.mode,
-                top_k=request.max_evidence, final_evidence_k=request.max_evidence,
-                max_image_evidence=request.max_evidence, cache=model.engine_cache,
-            )
-            if result.get("status") != "ok" or not result.get("answer"):
-                raise HarnessError("EM²Mem could not answer. Check memory readiness and model configuration.")
-            if preview:
-                preview.flush()
-            evidence = (result.get("raw", {}).get("selected_evidence") or result.get("retrieved_memories")
-                        or result.get("short_term_results") or result.get("evidence_frames") or [])
+            has_any_memory = any(True for _ in islice(records.records(limit=1), 1))
+            if not has_any_memory:
+                evidence = []
+                result = {"answer": "No observations.", "retrieval_mode": "empty", "evidence_frames": []}
+            else:
+                from harnesses.em2mem_online.query import query_session
+                preview = AnswerDeltas(send_delta) if send_delta else None
+                result = query_session(
+                    stream_handler=preview,
+                    session_id=pipeline.sid, sessions_root=pipeline.directory.parent,
+                    question=request.question, retrieval_mode=request.mode,
+                    top_k=request.max_evidence, final_evidence_k=request.max_evidence,
+                    max_image_evidence=request.max_evidence, cache=model.engine_cache,
+                )
+                if result.get("status") != "ok" or not result.get("answer"):
+                    raise HarnessError("EM²Mem could not answer. Check memory readiness and model configuration.")
+                if preview:
+                    preview.flush()
+                evidence = (result.get("raw", {}).get("selected_evidence") or result.get("retrieved_memories")
+                            or result.get("short_term_results") or result.get("evidence_frames") or [])
         response = QueryResponse(
             answer=result["answer"], session_id=pipeline.sid, model_used=pipeline.model,
             evidence=evidence[:request.max_evidence] if request.include_evidence else [],
