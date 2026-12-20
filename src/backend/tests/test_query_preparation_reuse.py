@@ -9,8 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/HippoRAG/src")
 from em2mem.embedding.embedding_wrapper import EmbeddingModel
 from em2mem.memory.episodic.EpisodicMemory_rag import EpisodicMemoryRAG
 from em2mem.memory.semantic.memory import SemanticMemory
-from online_evidence_content import prompt_evidence, query_terms, query_focus, target_signals
-from online_memory_transfer import parse_memory
+from harnesses.em2mem_online.retrieval.evidence_content import prompt_evidence, query_terms, query_focus, target_signals
+from harnesses.em2mem_online.memory.memory_transfer import parse_memory
 
 
 class CountingEncoder:

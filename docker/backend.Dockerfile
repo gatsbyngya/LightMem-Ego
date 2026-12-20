@@ -3,6 +3,7 @@ FROM python:3.11-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    LIGHTMEM_MEDIA_ROOT=/app/backend/online_sessions \
     PYTHONPATH=/app/backend
 
 RUN apt-get update \
@@ -27,8 +28,10 @@ RUN python -m pip install --upgrade pip setuptools wheel \
     && python -m pip install -e .
 
 COPY src/backend/ ./
+COPY configs/ /app/configs/
+COPY src/protocols/ /app/src/protocols/
 # Load the retrieval dependencies that the API otherwise imports on first use.
-RUN python -c "from online_query.query_engine import _em2mem_classes; _em2mem_classes()"
+RUN python -c "from harnesses.em2mem_online.query.query_engine import _em2mem_classes; _em2mem_classes()"
 COPY docker/backend-entrypoint.sh /usr/local/bin/backend-entrypoint
 COPY docker/backend-worker-entrypoint.sh /usr/local/bin/backend-worker-entrypoint
 RUN find scripts -type f -name '*.sh' -exec sed -i 's/\r$//' {} + \

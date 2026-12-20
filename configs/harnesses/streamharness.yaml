@@ -1,0 +1,23 @@
+id: streamharness
+name: StreamHarness
+version: 0.1.0
+description: Standalone streaming proactive multimodal agent runtime with working state, task ledger, evidence/interaction memory, and SILENCE/RESPONSE/DELEGATE proactive gating.
+package: streamharness
+modalities: [image, audio, text, sensor]
+supported_transports: [http_frame_audio, text_events]
+supports_proactive: true
+supports_tasks: true
+supports_memory_read: true
+supports_memory_edit: true
+supports_memory_graph: false
+supports_streaming_events: true
+default_model: qwen3-vl-plus
+runtime_defaults:
+  proactive: true
+  memory: true
+  buffer_capacity: 32
+  recent_n: 8
+  min_perception_interval_s: 0.25
+  min_proactive_interval_s: 0.5
+  dedup_cooldown_s: 10.0
+  max_query_images: 6

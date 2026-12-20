@@ -3,10 +3,10 @@ import sys
 
 import pytest
 
-import online_memory_worker as worker
-from online_pipeline.stream_timeline import read_timeline_events
-from online_preprocess.io_utils import read_json, write_json_atomic
-from online_preprocess.task_queue import enqueue_memory_task, ensure_queue_dirs
+from harnesses.em2mem_online.workers import memory_worker as worker
+from harnesses.em2mem_online.streaming.pipeline.stream_timeline import read_timeline_events
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.preprocess.task_queue import enqueue_memory_task, ensure_queue_dirs
 
 
 @pytest.fixture

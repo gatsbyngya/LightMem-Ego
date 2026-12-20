@@ -4,11 +4,11 @@ from unittest.mock import patch
 
 import pytest
 
-import online_visual_embedding_builder as visual
-from online_memory_incremental.incremental_store import IncrementalMemoryAppender
-from online_memory_incremental.snapshot_manager import pin_query_snapshot
-from online_preprocess.io_utils import read_json, write_json_atomic
-from online_preprocess.task_queue import list_queued_visual_tasks
+from harnesses.em2mem_online.visual import visual_embedding_builder as visual
+from harnesses.em2mem_online.memory.incremental.incremental_store import IncrementalMemoryAppender
+from harnesses.em2mem_online.memory.incremental.snapshot_manager import pin_query_snapshot
+from harnesses.em2mem_online.preprocess.io_utils import read_json, write_json_atomic
+from harnesses.em2mem_online.preprocess.task_queue import list_queued_visual_tasks
 
 
 @pytest.fixture

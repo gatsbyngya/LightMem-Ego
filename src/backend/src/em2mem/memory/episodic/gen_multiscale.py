@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from tqdm import tqdm
 
-from online_memory.visual_summary import aggregate_visual_summaries, build_child_visual_evidence
+from harnesses.em2mem_online.memory.long_term.visual_summary import aggregate_visual_summaries, build_child_visual_evidence
 
 
 _PROMPTS: Dict[str, List[str]] = {}
@@ -156,8 +156,8 @@ Output Format
 
 
 def _load_json(path: str) -> Any:
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    from em2mem.documents import load_document
+    return load_document(path)
 
 
 def _save_json(path: str, data: Any) -> None:

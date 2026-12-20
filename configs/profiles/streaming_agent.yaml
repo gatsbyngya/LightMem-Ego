@@ -1,0 +1,14 @@
+id: streaming_agent
+name: Streaming Proactive Agent
+description: StreamHarness streaming proactive multimodal runtime with task monitoring and live event stream.
+harness: streamharness
+model: qwen3-vl-plus
+source:
+  device: browser
+  transport: http_frame_audio
+capture:
+  target_fps: 2
+  resolution: [1280, 720]
+runtime:
+  proactive: true
+  memory: true

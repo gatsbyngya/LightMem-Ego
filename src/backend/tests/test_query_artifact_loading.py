@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from online_preprocess.io_utils import write_json_atomic
-from online_query import query_engine as engine
+from harnesses.em2mem_online.preprocess.io_utils import write_json_atomic
+from harnesses.em2mem_online.query import query_engine as engine
 from em2mem.memory.utils import QAResult
 
 
