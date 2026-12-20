@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 
 from registries.builtins import build_harness_registry
@@ -61,6 +62,27 @@ def build_platform_container(*, repo_root: Path | None = None, db_path: Path | N
     harness_registry = build_harness_registry(settings)
     model_registry = ModelRegistry()
     model_registry.load_catalog(settings.load_yaml_dir("models").values())
+    extra_openai = [
+        item.strip()
+        for item in (os.getenv("LIGHTMEM_EXTRA_OPENAI_MODELS") or "").split(",")
+        if item.strip()
+    ]
+    if extra_openai:
+        model_registry.load_from_dicts(
+            [
+                {
+                    "id": mid,
+                    "name": f"{mid} (OpenAI-Compatible)",
+                    "provider": "openai_compatible",
+                    "endpoint_env": "OPENAI_BASE_URL",
+                    "api_key_env": "OPENAI_API_KEY",
+                    "modalities": ["text", "image"],
+                    "max_images_per_call": 8,
+                }
+                for mid in extra_openai
+                if model_registry.get(mid) is None
+            ]
+        )
 
     source_registry = SourceRegistry()
     source_registry.load_devices(settings.load_yaml_dir("devices"))

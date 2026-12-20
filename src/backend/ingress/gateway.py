@@ -65,6 +65,8 @@ class IngressGateway:
             observation.payload_ref = self.media_store.save_bytes(observation.session_id, subdir, ext, observation.payload_bytes)
 
         result = await harness.ingest(observation)
+        if observation.payload_ref and not result.payload_ref:
+            result.payload_ref = observation.payload_ref
         latency_ms = (time.perf_counter() - t0) * 1000.0
         self.metrics.record(
             observation.session_id,

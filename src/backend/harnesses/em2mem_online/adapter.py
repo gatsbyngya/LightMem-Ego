@@ -101,6 +101,32 @@ class EM2MemOnlineAdapter:
     async def delete_memory(self, memory_id: str) -> bool:
         return bool(await self.runtime.edit(memory_id, None))
 
+    async def consolidate_memory(
+        self,
+        *,
+        seal_tail: bool = True,
+        backend: str = "auto",
+        update_em2mem: bool = True,
+        skip_semantic: bool = False,
+        skip_visual_embedding: bool = False,
+        generation_backend: str | None = None,
+        force: bool = False,
+        mode: str = "sync",
+    ) -> dict[str, Any]:
+        return await self.runtime.consolidate(
+            seal_tail=seal_tail,
+            backend=backend,
+            update_em2mem=update_em2mem,
+            skip_semantic=skip_semantic,
+            skip_visual_embedding=skip_visual_embedding,
+            generation_backend=generation_backend,
+            force=force,
+            mode=mode,
+        )
+
+    async def memory_status(self) -> dict[str, Any]:
+        return await asyncio.to_thread(self.runtime.memory_status)
+
 
 def create_em2mem_adapter(config: dict[str, Any]) -> EM2MemOnlineAdapter:
     return EM2MemOnlineAdapter(config)

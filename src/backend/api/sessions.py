@@ -27,6 +27,7 @@ class RenameSessionRequest(SessionTitle):
 
 
 class CreateSessionRequest(BaseModel):
+    workspace_id: str | None = None
     profile_id: str | None = None
     harness_id: str | None = None
     model_id: str | None = None
@@ -42,6 +43,11 @@ class CreateSessionRequest(BaseModel):
 
     capture: dict[str, Any] = Field(default_factory=dict)
     runtime: dict[str, Any] = Field(default_factory=dict)
+    api_key: str | None = None
+    base_url: str | None = None
+
+
+class ResumeSessionRequest(BaseModel):
     api_key: str | None = None
     base_url: str | None = None
 
@@ -93,10 +99,37 @@ def build_sessions_router(visitors=None) -> APIRouter:
                                             "details": {"current": current}}}, status_code=409)
         return current
 
+    @router.get("/by-workspace/{workspace_id}")
+    async def get_session_by_workspace(workspace_id: str, request: Request):
+        container = request.app.state.platform
+        sess = container.session_service.get_session_by_workspace(workspace_id)
+        if not sess:
+            raise HTTPException(status_code=404, detail=f"Workspace '{workspace_id}' not found.")
+        return {"status": "ok", "session": sess}
+
     @router.get("/{session_id}")
     async def get_session(session_id: str, request: Request):
         container = request.app.state.platform
         sess = container.session_service.get_session(session_id)
+        if not sess:
+            raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found.")
+        return {"status": "ok", "session": sess}
+
+    @router.post("/{session_id}/resume")
+    async def resume_session(session_id: str, request: Request, body: ResumeSessionRequest | None = None):
+        container = request.app.state.platform
+        payload = body or ResumeSessionRequest()
+        try:
+            sess = await container.session_service.resume_session(
+                session_id,
+                api_key=payload.api_key,
+                base_url=payload.base_url,
+            )
+        except SessionValidationError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={"message": str(exc), "errors": exc.errors, "warnings": exc.warnings},
+            ) from exc
         if not sess:
             raise HTTPException(status_code=404, detail=f"Session '{session_id}' not found.")
         return {"status": "ok", "session": sess}

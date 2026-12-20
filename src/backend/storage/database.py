@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     session_id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
     title_revision INTEGER NOT NULL DEFAULT 0,
+    workspace_id TEXT,
     profile_id TEXT,
     harness_id TEXT NOT NULL,
     harness_version TEXT NOT NULL,
@@ -69,6 +70,9 @@ class PlatformDatabase:
             columns = {row["name"] for row in self._conn.execute("PRAGMA table_info(sessions)")}
             if "title_revision" not in columns:
                 self._conn.execute("ALTER TABLE sessions ADD COLUMN title_revision INTEGER NOT NULL DEFAULT 0")
+            if "workspace_id" not in columns:
+                self._conn.execute("ALTER TABLE sessions ADD COLUMN workspace_id TEXT")
+            self._conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_workspace ON sessions(workspace_id)")
             self._conn.commit()
 
     def execute(self, sql: str, params: tuple = ()) -> sqlite3.Cursor:

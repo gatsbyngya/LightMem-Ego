@@ -17,9 +17,10 @@ class IngestResult:
     sequence_id: int
     queue_depth: int = 0
     reason: str = ""
+    payload_ref: str = ""
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "accepted": self.accepted,
             "status": self.status,
             "session_id": self.session_id,
@@ -28,6 +29,9 @@ class IngestResult:
             "queue_depth": self.queue_depth,
             "reason": self.reason,
         }
+        if self.payload_ref:
+            payload["payload_ref"] = self.payload_ref
+        return payload
 
 
 @dataclass

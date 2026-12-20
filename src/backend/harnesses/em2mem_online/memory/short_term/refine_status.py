@@ -49,7 +49,11 @@ def build_refined_ready_windows(store: MSTStore, window_seconds: float = 30.0, *
     for event in events:
         lo = float(event.get("start_time", 0.0))
         hi = float(event.get("end_time", 0.0))
-        for index in range(max(0, floor(lo / window_seconds)), ceil(hi / window_seconds)):
+        start_idx = max(0, floor(lo / window_seconds))
+        end_idx = ceil(hi / window_seconds) if hi > lo else start_idx + 1
+        if end_idx <= start_idx:
+            end_idx = start_idx + 1
+        for index in range(start_idx, end_idx):
             buckets.setdefault(index, []).append(event)
     windows = []
     for index in sorted(buckets):
