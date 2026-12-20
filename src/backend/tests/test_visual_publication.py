@@ -66,7 +66,7 @@ def test_slow_visual_append_preserves_newer_query_snapshot(app, monkeypatch):
 
 
 def test_visual_completion_leaves_graph_failure_repairable(app):
-    with patch("online_memory_incremental.incremental_store.generate_graph_delta", side_effect=OSError("offline")):
+    with patch("harnesses.em2mem_online.memory.incremental.incremental_store.generate_graph_delta", side_effect=OSError("offline")):
         task = append(app, 1)
     complete(app, task)
     complete(app, task)  # duplicate delivery has no new images

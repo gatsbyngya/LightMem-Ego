@@ -183,6 +183,7 @@ def test_route_uses_query_engine_and_scoped_credentials(client, monkeypatch):
     monkeypatch.setattr(online_query, "query_session", fake_query)
     sid = client.post("/v2/sessions", json={"profile_id": "ego_memory", "api_key": "request-only"}).json()["session"]["session_id"]
     url = f"/v2/sessions/{sid}"
+    assert client.post(url + "/text", json={"sequence_id": 1, "text": "Observation for query routing."}).status_code == 200
     response = client.post(url + "/query", json={"question": "What?", "max_evidence": 2})
     assert response.json()["evidence"] == [{"text": "abc"}]
     assert response.json()["metadata"]["retrieval_mode"] == "mixed"

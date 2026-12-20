@@ -263,7 +263,7 @@ By default `EM2MEM_VISUAL_BACKEND=mock`, so retrieval runs on captions and trans
    ```
    Expected JSON response:
    ```json
-   {"status":"ok","message":"LightMem-Ego Platform API is running"}
+   {"status":"ok","message":"Em2Mem API is running"}
    ```
    If something looks stuck, inspect container logs with `docker compose logs -f backend-api backend-workers`, or check the key worker logs in `docker-data/logs/` (Docker: `preprocess.log`, `memory.log`, `refine.log`, `query.log`) or `src/backend/logs/workers/` (source).
 2. **Zero-hardware end-to-end test (offline video):** open **http://localhost:8080/history-demo/**, upload a short test video (MP4/MOV/WebM/MKV/AVI, ≤ 95 MiB), and wait for memory and index construction to finish (typically tens of seconds to a couple of minutes for a short clip, depending on VLM API latency). Then ask a question — you should receive an answer with timestamped visual/transcript evidence. *(To test built-in samples right away without uploading, open **`/#/playground`**: `mock-vlm` works offline at zero API cost, whereas Gemini Live requires `GEMINI_API_KEY` and `StreamHarness` requires the optional external `streamharness` package.)*

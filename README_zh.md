@@ -263,7 +263,7 @@ docker compose down
    ```
    预期返回 JSON：
    ```json
-   {"status":"ok","message":"LightMem-Ego Platform API is running"}
+   {"status":"ok","message":"Em2Mem API is running"}
    ```
    若流程似乎卡住，可用 `docker compose logs -f backend-api backend-workers` 查看容器日志，或查看关键 Worker 日志：`docker-data/logs/`（Docker：`preprocess.log`、`memory.log`、`refine.log`、`query.log`）或 `src/backend/logs/workers/`（源码部署）。
 2. **零硬件端到端测试（离线视频）：** 打开 **http://localhost:8080/history-demo/**，上传一段短视频（MP4/MOV/WebM/MKV/AVI，≤ 95 MiB），等待记忆与索引构建完成（短视频通常需要几十秒到两分钟左右，取决于 VLM API 延迟），然后提问——你应该会收到带时间戳视觉/转写证据的回答。*（如想免上传直接试用内置样例，请打开 **`/#/playground`**：其中 `mock-vlm` 可离线零成本运行；Gemini Live 需要配置 `GEMINI_API_KEY`；`StreamHarness` 需要安装可选的外部包 `streamharness`。）*

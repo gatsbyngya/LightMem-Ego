@@ -17,7 +17,7 @@ from config_values import env_bool as _env_bool
 from config_values import env_int as _env_int
 from harnesses.em2mem_online.model_context import model_name as session_model_name
 from harnesses.em2mem_online.model_context import query_model
-from harnesses.em2mem_online.model_policy import query_model_for
+from harnesses.em2mem_online.model_policy import query_model_for, worker_model
 
 from .answer_prompts import (
     build_visual_answer_prompt,
@@ -2402,8 +2402,12 @@ def load_query_engine(
         raise RuntimeError("no ready long-term memory snapshot for strict load-only query")
     query_args = dict(config.get("query_rag_args", {}) or {})
     subject = str(query_args.get("subject") or session_id)
-    retriever_model_name = query_model_for("retriever")
-    respond_model_name = query_model_for("long_term")
+    retriever_model_name = str(
+        session_model_name() or worker_model("retriever", query_args.get("retriever_model") or "gpt-5.4")
+    )
+    respond_model_name = str(
+        session_model_name() or worker_model("long_term", query_args.get("respond_model") or retriever_model_name)
+    )
     # Sidecar filenames belong to the published memory, independent of the
     # LLM selected for this query. Older sessions may omit the build model.
     artifact_model_name = str(
