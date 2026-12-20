@@ -56,10 +56,10 @@
   <li><a href="#news">📢 News</a></li>
   <li><a href="#demo">🎬 Demo</a></li>
   <li><a href="#why">🎯 Why LightMem-Ego</a></li>
+  <li><a href="#scenarios">💬 What You Can Ask</a></li>
   <li><a href="#quick-start">🚀 Quick Start</a></li>
   <li><a href="#mcp-server">🔌 CUA MCP Server</a></li>
   <li><a href="#workspace">🧠 Memory Workspace</a></li>
-  <li><a href="#scenarios">💬 What You Can Ask</a></li>
   <li><a href="#architecture">🏗️ How It Works</a></li>
   <li><a href="#results">📊 Results</a></li>
   <li><a href="#comparison">🆚 How It Compares</a></li>
@@ -79,7 +79,7 @@
 ## 📢 News
 
 - **[2026-12]** 🔌 **CUA MCP Server** — adds persistent, visually verifiable cross-task long-term memory for desktop Computer-Using Agents. See the [MCP guide](src/mcp/README.md).
-- **[2026-12]** 🧩 **Platform v2** — introduces a pluggable multi-harness platform and a redesigned Web **Playground** where you can switch agent harnesses, input sources, and models independently. See the [platform guide](src/backend/docs/platform_v2.md).
+- **[2026-12]** 🧩 **Modular Platform Refactor** — refactors the system into a pluggable multi-harness platform with a redesigned Web **Playground** where you can switch agent harnesses, input sources, and models independently. See the [platform guide](src/backend/docs/platform_v2.md).
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) has been accepted to **AAAI 2027 Demo**!
 - **[2026-11]** 🖥️ The web workspace adds **saved-video replay and uploads**, a standalone **memory browser**, administrator-gated **editing**, and JSON/TXT **memory import** and JSON **export**. Online **memory updates** refine retrieval, timestamped **evidence selection**, and versioned publication. See the [frontend guide](src/clients/web/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
 - **[2026-09]** ✨ **Multi-session** support, online memory **editing**, and streaming answers land in the backend and web UI.
@@ -160,6 +160,20 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 - 🔒 **Privacy-first & self-hostable** — all captured media, transcripts, and memories stay on your own machine (`docker compose up --build`), and pointing `OPENAI_BASE_URL`, embeddings, and WhisperX ASR to local models enables a fully offline, zero-cloud-egress deployment. See [Privacy](#privacy) for production hardening.
 
 Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Ego covers all three — the system-by-system table is in [How It Compares](#comparison).
+
+---
+
+<div id="scenarios"></div>
+
+## 💬 What You Can Ask
+
+| Scenario | Example question | Memory used |
+| :--- | :--- | :--- |
+| **Object finding** | "Where did I leave my badge?" | Current + short-term |
+| **Conversation recall** | "What did the doctor tell me after checking the report?" | Short-term + transcript |
+| **Day summarization** | "What did I do this afternoon?" | Short-term + long-term |
+| **Routine discovery** | "What do I usually do after arriving at the office?" | Long-term semantic |
+| **Live assistance** | "What am I looking at right now?" | Current |
 
 ---
 
@@ -275,48 +289,67 @@ By default `EM2MEM_VISUAL_BACKEND=mock`, so retrieval runs on captions and trans
 3. **Live browser capture test (optional):** open **http://localhost:8080/#/collect**, allow camera/microphone permission (requires `localhost`, SSH port forwarding, or HTTPS), start capture, and ask questions about the ongoing stream.
 4. **Inspect memory graphs:** open **http://localhost:8080/memories/** to browse episodic/semantic graphs and records.
 
-<div id="visual-retrieval"></div>
+<div id="mcp-server"></div>
 
-### 👁 Add visual retrieval & local embeddings (optional, GPU)
+### 🔌 CUA MCP Server for desktop agents (optional)
 
-Requires an **NVIDIA GPU** with the **NVIDIA Container Toolkit** installed. Running both `VLM2Vec-V2.0` and `Qwen3-Embedding-4B` model containers together works best on a GPU with **≥ 24 GB VRAM**.
+Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Ego's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
 
-> [!NOTE]
-> **Host CUDA / driver requirement:** `docker/model.Dockerfile` is built on `nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04`, so the host needs an NVIDIA driver compatible with **CUDA 13.0** (run `nvidia-smi` to verify the maximum CUDA version your driver supports — typically Linux driver **R580+ / ≥ 580**).
-
-Download the weights into `docker-data/models/`:
-
-```bash
-pip install -U huggingface_hub
-huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir docker-data/models/Qwen3-Embedding-4B
-huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir docker-data/models/VLM2Vec-V2.0
-```
-
-*(If Hugging Face is slow in your network, prefix the commands with `HF_ENDPOINT=https://hf-mirror.com`.)*
-
-Point the backend at the Compose model services in `.env` (keep `EM2MEM_VLM2VEC_EMBED_URL=http://vlm2vec:18091` and `EM2MEM_TEXT_EMBED_URL=http://text-embedding:18096`):
-
-```bash
-EM2MEM_VISUAL_BACKEND=remote
-EM2MEM_TEXT_EMBED_BACKEND=remote
-```
-
-Start the stack with the GPU model services:
-
-```bash
-docker compose --profile models up --build
-```
-
-This runs `vlm2vec` and `text-embedding` on the GPU while `backend-workers` stays CPU-only (recommended default for GPU hosts). If you also need GPU access directly inside `backend-workers`, add the GPU override:
-
-```bash
-docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build
-```
-
-Model directories must match the paths in `.env` — see [`deploy/DOCKER.md`](deploy/DOCKER.md) for details.
+| Category | Exposed MCP Tools (8) |
+| :--- | :--- |
+| **Lifecycle & ingestion** | `start_memory_session`, `record_observation`, `finish_memory_session`, `get_memory_build_status` |
+| **Cross-task recall & visual verification** | `search_screen_memory`, `get_recent_events`, `get_semantic_routines`, `get_evidence_frames` |
 
 <details>
-<summary><b>Using source deployment (without Docker)</b></summary>
+<summary><b>Install &amp; MCP client config</b></summary>
+<pre><code>cd src/mcp
+pip install -e .
+# Local stdio transport (recommended for desktop CUA clients):
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
+  python -m lightmem_mcp --transport stdio
+# Or remote streamable-http transport:
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
+  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
+<p>Add <code>lightmem-ego</code> to your MCP client configuration (see <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a> for a full dual-MCP config with <code>cua-driver</code>):</p>
+<pre><code>{
+  "mcpServers": {
+    "lightmem-ego": {
+      "command": "python",
+      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
+      }
+    }
+  }
+}</code></pre>
+</details>
+
+Client configs, dual-MCP demos, OpenSky sidecar, and deterministic cross-task trajectory replay benchmark: [`src/mcp/README.md`](src/mcp/README.md).
+
+### ⚙️ Optional add-ons & source deployment
+
+<div id="visual-retrieval"></div>
+
+<details>
+<summary><b>👁 Add visual retrieval &amp; local embeddings (optional, GPU)</b></summary>
+<p>Requires an <b>NVIDIA GPU</b> with the <b>NVIDIA Container Toolkit</b> installed. Running both <code>VLM2Vec-V2.0</code> and <code>Qwen3-Embedding-4B</code> model containers together works best on a GPU with <b>≥ 24 GB VRAM</b>.</p>
+<blockquote><p><b>Note — Host CUDA / driver requirement:</b> <code>docker/model.Dockerfile</code> is built on <code>nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04</code>, so the host needs an NVIDIA driver compatible with <b>CUDA 13.0</b> (run <code>nvidia-smi</code> to verify the maximum CUDA version your driver supports — typically Linux driver <b>R580+ / ≥ 580</b>).</p></blockquote>
+<p>Download the weights into <code>docker-data/models/</code>:</p>
+<pre><code>pip install -U huggingface_hub
+huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir docker-data/models/Qwen3-Embedding-4B
+huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir docker-data/models/VLM2Vec-V2.0</code></pre>
+<p><i>(If Hugging Face is slow in your network, prefix the commands with <code>HF_ENDPOINT=https://hf-mirror.com</code>.)</i></p>
+<p>Point the backend at the Compose model services in <code>.env</code> (keep <code>EM2MEM_VLM2VEC_EMBED_URL=http://vlm2vec:18091</code> and <code>EM2MEM_TEXT_EMBED_URL=http://text-embedding:18096</code>):</p>
+<pre><code>EM2MEM_VISUAL_BACKEND=remote
+EM2MEM_TEXT_EMBED_BACKEND=remote</code></pre>
+<p>Start the stack with the GPU model services:</p>
+<pre><code>docker compose --profile models up --build</code></pre>
+<p>This runs <code>vlm2vec</code> and <code>text-embedding</code> on the GPU while <code>backend-workers</code> stays CPU-only (recommended default for GPU hosts). If you also need GPU access directly inside <code>backend-workers</code>, add the GPU override:</p>
+<pre><code>docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build</code></pre>
+<p>Model directories must match the paths in <code>.env</code> — see <a href="deploy/DOCKER.md"><code>deploy/DOCKER.md</code></a> for details.</p>
+<h4>Using source deployment (without Docker)</h4>
 <p>If you deploy from source (including when combining visual retrieval with <a href="#local-qwen">local Qwen3.5-9B</a>), install GPU PyTorch in <code>src/backend/.venv</code> if needed (<code>pip install -e ".[gpu]"</code>) and download the weights into <code>src/backend/models/</code>:</p>
 <pre><code>huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir src/backend/models/Qwen3-Embedding-4B
 huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir src/backend/models/VLM2Vec-V2.0</code></pre>
@@ -330,18 +363,12 @@ EM2MEM_TEXT_EMBED_MODEL=models/Qwen3-Embedding-4B</code></pre>
 
 <div id="local-qwen"></div>
 
-### ⚡ Local Qwen3.5-9B for lower latency (optional, GPU, source deployment)
-
-These helper scripts apply to **Linux GPU source deployments** (not inside the Docker backend container).
-
-> [!IMPORTANT]
-> - **Still requires a remote API:** the `local-qwen35` profile **only serves the answer-generation (query-response) LLM locally** to cut first-token latency. Memory construction, short-term refinement, and retrieval still call your remote OpenAI-compatible endpoint, so `OPENAI_API_KEY` and `OPENAI_BASE_URL` remain required. Also check `EM2MEM_EXTERNAL_OPENAI_MODEL` in `src/backend/.env` — leave it blank (default) to reuse your configured remote VLM models, or set it explicitly to your remote VLM model name.
-> - **VRAM & combining with visual retrieval:** serving `Qwen/Qwen3.5-9B` via vLLM (`--max-model-len 16384`, `--gpu-memory-utilization 0.94`) requires a **dedicated NVIDIA GPU with ≥ 24 GB VRAM** (e.g., RTX 3090 / 4090 / A100). It can run alongside [source-deployed visual retrieval & local embeddings](#visual-retrieval) via the same `start_online_all_workers.sh`; assign separate GPU IDs (`EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES` vs. embedding/worker GPUs) or lower `EM2MEM_LOCAL_LLM_GPU_MEMORY_UTILIZATION` in `src/backend/.env` if sharing a GPU to avoid OOM.
-
-The scripts create an isolated `.venv_vllm` environment, download `Qwen/Qwen3.5-9B` from ModelScope into `src/backend/models/Qwen3.5-9B`, and default to GPU 2 (`EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES=2` — change it to a free GPU ID in `src/backend/.env`, e.g. `0` on a single-GPU machine). After downloading, update `EM2MEM_LOCAL_LLM_MODEL_PATH` in `src/backend/.env` from `/path/to/Qwen3.5-9B` to `models/Qwen3.5-9B` (or your actual downloaded path), and ensure `EM2MEM_EXTERNAL_OPENAI_MODEL` is either blank or set to your remote VLM model name.
-
-```bash
-cd src/backend
+<details>
+<summary><b>⚡ Local Qwen3.5-9B for lower latency (optional, GPU, source deployment)</b></summary>
+<p>These helper scripts apply to <b>Linux GPU source deployments</b> (not inside the Docker backend container).</p>
+<blockquote><ul><li><b>Still requires a remote API:</b> the <code>local-qwen35</code> profile <b>only serves the answer-generation (query-response) LLM locally</b> to cut first-token latency. Memory construction, short-term refinement, and retrieval still call your remote OpenAI-compatible endpoint, so <code>OPENAI_API_KEY</code> and <code>OPENAI_BASE_URL</code> remain required. Also check <code>EM2MEM_EXTERNAL_OPENAI_MODEL</code> in <code>src/backend/.env</code> — leave it blank (default) to reuse your configured remote VLM models, or set it explicitly to your remote VLM model name.</li><li><b>VRAM &amp; combining with visual retrieval:</b> serving <code>Qwen/Qwen3.5-9B</code> via vLLM (<code>--max-model-len 16384</code>, <code>--gpu-memory-utilization 0.94</code>) requires a <b>dedicated NVIDIA GPU with ≥ 24 GB VRAM</b> (e.g., RTX 3090 / 4090 / A100). It can run alongside <a href="#visual-retrieval">source-deployed visual retrieval &amp; local embeddings</a> via the same <code>start_online_all_workers.sh</code>; assign separate GPU IDs (<code>EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES</code> vs. embedding/worker GPUs) or lower <code>EM2MEM_LOCAL_LLM_GPU_MEMORY_UTILIZATION</code> in <code>src/backend/.env</code> if sharing a GPU to avoid OOM.</li></ul></blockquote>
+<p>The scripts create an isolated <code>.venv_vllm</code> environment, download <code>Qwen/Qwen3.5-9B</code> from ModelScope into <code>src/backend/models/Qwen3.5-9B</code>, and default to GPU 2 (<code>EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES=2</code> — change it to a free GPU ID in <code>src/backend/.env</code>, e.g. <code>0</code> on a single-GPU machine). After downloading, update <code>EM2MEM_LOCAL_LLM_MODEL_PATH</code> in <code>src/backend/.env</code> from <code>/path/to/Qwen3.5-9B</code> to <code>models/Qwen3.5-9B</code> (or your actual downloaded path), and ensure <code>EM2MEM_EXTERNAL_OPENAI_MODEL</code> is either blank or set to your remote VLM model name.</p>
+<pre><code>cd src/backend
 bash scripts/setup_local_qwen35_env.sh
 bash scripts/download_local_qwen35_model.sh
 # Update EM2MEM_LOCAL_LLM_MODEL_PATH=models/Qwen3.5-9B in src/backend/.env
@@ -351,81 +378,26 @@ bash scripts/stop_server_and_workers.sh --keep-api --force
 bash scripts/start_online_all_workers.sh
 # Smoke test:
 bash scripts/local_qwen35_health.sh
-.venv/bin/python scripts/smoke_test_local_qwen35.py
-```
-
-Details and configuration: [`src/backend/README.md`](src/backend/README.md) and [`src/backend/DEPLOYMENT.md`](src/backend/DEPLOYMENT.md).
+.venv/bin/python scripts/smoke_test_local_qwen35.py</code></pre>
+<p>Details and configuration: <a href="src/backend/README.md"><code>src/backend/README.md</code></a> and <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>.</p>
+</details>
 
 <div id="rokid-glasses"></div>
 
-### 👓 Rokid AI Glasses
-
-- **Try our hosted demo server (prebuilt APK):** the released `app-release.apk` has `API_BASE_URL` compiled in pointing to our hosted demo server (`https://lightmem-ego.zjukg.cn/api`) and cannot be switched to a self-hosted backend at runtime:
-
-  ```bash
-  adb install -r app-release.apk
-  ```
-
-- **Connect to your own self-hosted backend (build from source, JDK + Android SDK):** you must edit `API_BASE_URL` in [`LightMemEgoConfig.kt`](src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) to your backend URL first, then build and install the debug APK:
-
-  ```bash
-  cd src/clients/glasses/rokid
-  ./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
-  adb install -r app/build/outputs/apk/debug/app-debug.apk
-  ```
-
-Details: [`src/clients/glasses/rokid/README.md`](src/clients/glasses/rokid/README.md).
-
-<div id="mcp-server"></div>
-
-### 🔌 CUA MCP Server for desktop agents (optional)
-
-Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Ego's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
-
-| Category | Exposed MCP Tools (8) |
-| :--- | :--- |
-| **Lifecycle & ingestion** | `start_memory_session`, `record_observation`, `finish_memory_session`, `get_memory_build_status` |
-| **Cross-task recall & visual verification** | `search_screen_memory`, `get_recent_events`, `get_semantic_routines`, `get_evidence_frames` |
-
-```bash
-cd src/mcp
-pip install -e .
-# Local stdio transport (recommended for desktop CUA clients):
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
-  python -m lightmem_mcp --transport stdio
-# Or remote streamable-http transport:
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
-  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765
-```
-
-Add `lightmem-ego` to your MCP client configuration (see [`qwen_open_computer_use.json`](src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json) for a full dual-MCP config with `cua-driver`):
-
-```json
-{
-  "mcpServers": {
-    "lightmem-ego": {
-      "command": "python",
-      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
-      "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
-        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
-        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
-      }
-    }
-  }
-}
-```
-
-Client configs, dual-MCP demos, OpenSky sidecar, and deterministic cross-task trajectory replay benchmark: [`src/mcp/README.md`](src/mcp/README.md).
+<details>
+<summary><b>👓 Rokid AI Glasses (optional)</b></summary>
+<ul><li><b>Try our hosted demo server (prebuilt APK):</b> the released <code>app-release.apk</code> has <code>API_BASE_URL</code> compiled in pointing to our hosted demo server (<code>https://lightmem-ego.zjukg.cn/api</code>) and cannot be switched to a self-hosted backend at runtime:<pre><code>adb install -r app-release.apk</code></pre></li><li><b>Connect to your own self-hosted backend (build from source, JDK + Android SDK):</b> you must edit <code>API_BASE_URL</code> in <a href="src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt"><code>LightMemEgoConfig.kt</code></a> to your backend URL first, then build and install the debug APK:<pre><code>cd src/clients/glasses/rokid
+./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre></li></ul>
+<p>Details: <a href="src/clients/glasses/rokid/README.md"><code>src/clients/glasses/rokid/README.md</code></a>.</p>
+</details>
 
 <div id="building-from-source"></div>
 
-### Building from source (without Docker)
-
-The source helper scripts (`scripts/*.sh`) are Linux bash scripts; on macOS or Windows, use [Docker](#docker) (or WSL2 on Windows). Start the **Backend** first, then the **Web frontend**.
-
 <details>
-<summary><b>1. Backend</b> (Linux x86_64, Python 3.10–3.12, ffmpeg/ffprobe; Python 3.11 recommended)</summary>
+<summary><b>🛠️ Building from source (without Docker)</b></summary>
+<p>The source helper scripts (<code>scripts/*.sh</code>) are Linux bash scripts; on macOS or Windows, use <a href="#docker">Docker</a> (or WSL2 on Windows). Start the <b>Backend</b> first, then the <b>Web frontend</b>.</p>
+<h4>1. Backend (Linux x86_64, Python 3.10–3.12, ffmpeg/ffprobe; Python 3.11 recommended)</h4>
 <pre><code>cd src/backend
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 python -m pip install --upgrade pip &amp;&amp; python -m pip install -e .
@@ -461,10 +433,7 @@ bash scripts/start_online_all_workers.sh
 python -m scripts.monitor_online_pipeline --watch   # healthy workers show status=ready, pid=True, last_error=-
 bash scripts/stop_server_and_workers.sh             # stop all</code></pre>
 <p>Details: <a href="src/backend/README.md"><code>src/backend/README.md</code></a> and <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>.</p>
-</details>
-
-<details>
-<summary><b>2. Web frontend</b> (Node.js 20+ and npm)</summary>
+<h4>2. Web frontend (Node.js 20+ and npm)</h4>
 <pre><code>cd src/clients/web
 npm ci
 npm run dev</code></pre>
@@ -476,7 +445,7 @@ npm run dev</code></pre>
 
 ### 📚 Further platform & research guides
 
-- [v2 platform guide](src/backend/docs/platform_v2.md) — shared session API, EM²Mem Online, StreamHarness, direct model streaming (Gemini Live), and deployment.
+- [Platform architecture & harness guide](src/backend/docs/platform_v2.md) — shared session API, EM²Mem Online, StreamHarness, direct model streaming (Gemini Live), and deployment.
 - [Memory performance guide (中文)](src/backend/docs/memory_performance.md) — offline benchmarks, cache limits, and extension points.
 
 ---
@@ -544,7 +513,6 @@ One Web build serves the four modules on Home and two direct links to memory and
     </td>
   </tr>
 </table>
-
 **Replay and upload.** Saved-video playback preserves its position and question
 history. For a new video upload, wait for the full-video memory and retrieval
 indexes to finish, then replay and ask. Questions use the session's generated
@@ -562,20 +530,6 @@ See the [frontend guide](src/clients/web/README.md) for page workflows and deplo
 the [backend guide](src/backend/README.md) for configuration, and the
 [import/export contract](src/backend/docs/memory_import_export.md) for file formats
 and task states.
-
----
-
-<div id="scenarios"></div>
-
-## 💬 What You Can Ask
-
-| Scenario | Example question | Memory used |
-| :--- | :--- | :--- |
-| **Object finding** | "Where did I leave my badge?" | Current + short-term |
-| **Conversation recall** | "What did the doctor tell me after checking the report?" | Short-term + transcript |
-| **Day summarization** | "What did I do this afternoon?" | Short-term + long-term |
-| **Routine discovery** | "What do I usually do after arriving at the office?" | Long-term semantic |
-| **Live assistance** | "What am I looking at right now?" | Current |
 
 ---
 
@@ -607,9 +561,9 @@ The backend divides each session into short event anchors and stores multimodal 
 
 *EM²Mem in one picture. A video is segmented into 30-second event anchors, and each anchor becomes a memory cell holding dense captions, transcripts, keyframes, and metadata. Episodic and semantic graphs link those cells, and retrieval reads grounded evidence from them instead of re-aligning raw fragments at query time.*
 
-### 🧩 Pluggable Platform Architecture (v2)
+### 🧩 Refactored Pluggable Platform Architecture
 
-The refactored Platform v2 turns LightMem-Ego from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
+Our architectural refactor turns LightMem-Ego from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
 
 ```text
 Clients (Rokid Glasses / Web / Video / CUA MCP)
@@ -735,7 +689,7 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 | :--- | :--- | :--- |
 | [`configs/`](configs/) | Declarative model, harness, device, and profile registries (`models/`, `harnesses/`, `devices/`, `profiles/`, `app.yaml`) | [`default_models.yaml`](configs/models/default_models.yaml) |
 | [`src/protocols/`](src/protocols/) | Cross-client observation, session, and event protocol schemas | — |
-| [`src/backend/`](src/backend/) | Platform v2 FastAPI service (`api/`, `ingress/`, `services/`, `registries/`, `contracts/`, `harnesses/`, `storage/`) and EM²Mem Online workers | [README](src/backend/README.md) · [Platform v2](src/backend/docs/platform_v2.md) |
+| [`src/backend/`](src/backend/) | Modular FastAPI platform service (`api/`, `ingress/`, `services/`, `registries/`, `contracts/`, `harnesses/`, `storage/`) and EM²Mem Online workers | [README](src/backend/README.md) · [Platform guide](src/backend/docs/platform_v2.md) |
 | [`src/clients/web/`](src/clients/web/) | Web platform UI (Home, Playground, Memory Studio, Scenarios, Devices, replay/uploads, graphs, editing, import/export) | [README](src/clients/web/README.md) |
 | [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Android app for Rokid AI Glasses (Kotlin, Jetpack Compose, CameraX) | [README](src/clients/glasses/rokid/README.md) |
 | [`src/mcp/`](src/mcp/) | CUA MCP server (`lightmem_mcp`), `DesktopCaptureBridge`, client configs, and cross-task demos | [README](src/mcp/README.md) |

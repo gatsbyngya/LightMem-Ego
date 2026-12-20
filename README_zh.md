@@ -56,10 +56,10 @@
   <li><a href="#news">📢 最新动态</a></li>
   <li><a href="#demo">🎬 效果演示</a></li>
   <li><a href="#why">🎯 为什么选择 LightMem-Ego</a></li>
+  <li><a href="#scenarios">💬 可以问什么</a></li>
   <li><a href="#quick-start">🚀 快速开始</a></li>
   <li><a href="#mcp-server">🔌 CUA MCP Server</a></li>
   <li><a href="#workspace">🧠 记忆工作台</a></li>
-  <li><a href="#scenarios">💬 可以问什么</a></li>
   <li><a href="#architecture">🏗️ 工作原理</a></li>
   <li><a href="#results">📊 实验结果</a></li>
   <li><a href="#comparison">🆚 对比其他系统</a></li>
@@ -79,7 +79,7 @@
 ## 📢 最新动态
 
 - **[2026-12]** 🔌 **CUA MCP Server** — 为桌面操作智能体新增跨任务、视觉可核验的长期记忆能力。详见 [MCP 文档](src/mcp/README.md)。
-- **[2026-12]** 🧩 **Platform v2** — 新增可插拔多 Harness 平台与全新 Web **Playground**，支持独立切换 Agent Harness、输入源与模型。详见 [v2 平台指南](src/backend/docs/platform_v2_zh.md)。
+- **[2026-12]** 🧩 **模块化平台重构** — 将系统重构为可插拔多 Harness 研究平台，并推出全新 Web **Playground**，支持独立切换 Agent Harness、输入源与模型。详见[平台指南](src/backend/docs/platform_v2_zh.md)。
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) 被 **AAAI 2027 Demo** 录用！
 - **[2026-11]** 🖥️ Web 工作台新增**已保存视频回放与上传**、独立**记忆浏览器**、管理员门控**编辑**以及 JSON/TXT **记忆导入**与 JSON **导出**。在线**记忆更新**优化了检索、带时间戳的**证据选择**与版本化发布。详见[前端指南](src/clients/web/README.md)与[后端更新说明](src/backend/docs/online_memory_upgrade.md)。
 - **[2026-09]** ✨ 后端与 Web UI 新增**多会话**支持、在线记忆**编辑**与流式回答。
@@ -160,6 +160,20 @@
 - 🔒 **隐私优先、可全本地部署** — 所有采集的音视频、转写与记忆均保留在你自己的设备上（`docker compose up --build` 一键自托管）；将 `OPENAI_BASE_URL`、Embedding 与 WhisperX ASR 全部指向本地模型时，可实现数据不出内网的完全离线运行。生产环境安全加固见[隐私说明](#privacy)。
 
 纯文本记忆系统只知道你输入过的文字，实时助手只看到当前画面，而视频系统只能事后检索。LightMem-Ego 同时覆盖了这三类能力——逐系统对比见[对比其他系统](#comparison)。
+
+---
+
+<div id="scenarios"></div>
+
+## 💬 可以问什么
+
+| 场景 | 示例问题 | 使用的记忆层 |
+| :--- | :--- | :--- |
+| **物品查找** | "我的工牌放哪儿了？" | 当前 + 短期 |
+| **对话回顾** | "医生看完报告后跟我说了什么？" | 短期 + 转写 |
+| **日程总结** | "我今天下午都做了什么？" | 短期 + 长期 |
+| **习惯发现** | "我到办公室之后通常先做什么？" | 长期语义 |
+| **实时辅助** | "我现在正看着什么？" | 当前 |
 
 ---
 
@@ -275,48 +289,67 @@ docker compose down
 3. **浏览器实时采集测试（可选）：** 打开 **http://localhost:8080/#/collect**，允许摄像头/麦克风权限（需 `localhost`、SSH 端口转发或 HTTPS），开始采集并对当前视频流提问。
 4. **查看记忆图谱：** 打开 **http://localhost:8080/memories/** 浏览情景/语义图谱及记录。
 
-<div id="visual-retrieval"></div>
+<div id="mcp-server"></div>
 
-### 👁 添加视觉检索与本地 Embedding（可选，GPU）
+### 🔌 面向桌面智能体的 CUA MCP Server（可选）
 
-需要配备 **NVIDIA GPU** 并安装 **NVIDIA Container Toolkit**。同时运行 `VLM2Vec-V2.0` 与 `Qwen3-Embedding-4B` 两个模型容器建议至少 **≥ 24 GB 显存**。
+将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Ego 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
 
-> [!NOTE]
-> **宿主机 CUDA / 驱动要求：** `docker/model.Dockerfile` 基于 `nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04` 构建，因此宿主机需要兼容 **CUDA 13.0** 的 NVIDIA 驱动（可运行 `nvidia-smi` 查看当前驱动支持的最高 CUDA 版本——Linux 驱动通常需 **R580+ / ≥ 580**）。
-
-将权重下载到 `docker-data/models/`：
-
-```bash
-pip install -U huggingface_hub
-huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir docker-data/models/Qwen3-Embedding-4B
-huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir docker-data/models/VLM2Vec-V2.0
-```
-
-*（如果访问 Hugging Face 较慢，可在命令前加 `HF_ENDPOINT=https://hf-mirror.com`。）*
-
-在 `.env` 中将后端指向 Compose 模型服务（保持 `EM2MEM_VLM2VEC_EMBED_URL=http://vlm2vec:18091` 与 `EM2MEM_TEXT_EMBED_URL=http://text-embedding:18096` 不变）：
-
-```bash
-EM2MEM_VISUAL_BACKEND=remote
-EM2MEM_TEXT_EMBED_BACKEND=remote
-```
-
-启动包含 GPU 模型服务的完整栈：
-
-```bash
-docker compose --profile models up --build
-```
-
-此命令会在 GPU 上运行 `vlm2vec` 和 `text-embedding`，同时保持 `backend-workers` 仅使用 CPU（GPU 宿主机的推荐默认方式）。如果还需要在 `backend-workers` 内部直接访问 GPU，请叠加 GPU 配置：
-
-```bash
-docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build
-```
-
-模型目录需与 `.env` 中的路径一致——详见 [`deploy/DOCKER_zh.md`](deploy/DOCKER_zh.md)。
+| 分类 | 暴露的 MCP 工具（8 个） |
+| :--- | :--- |
+| **生命周期与写入巩固** | `start_memory_session`、`record_observation`、`finish_memory_session`、`get_memory_build_status` |
+| **跨任务召回与视觉核验** | `search_screen_memory`、`get_recent_events`、`get_semantic_routines`、`get_evidence_frames` |
 
 <details>
-<summary><b>源码部署开启方式（不使用 Docker）</b></summary>
+<summary><b>安装与 MCP 客户端配置</b></summary>
+<pre><code>cd src/mcp
+pip install -e .
+# 本地 stdio 传输（推荐桌面 CUA 客户端使用）：
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
+  python -m lightmem_mcp --transport stdio
+# 或远程 streamable-http 传输：
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
+  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
+<p>在 MCP 客户端配置中加入 <code>lightmem-ego</code>（与 <code>cua-driver</code> 联调的完整双 MCP 配置见 <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a>）：</p>
+<pre><code>{
+  "mcpServers": {
+    "lightmem-ego": {
+      "command": "python",
+      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
+      }
+    }
+  }
+}</code></pre>
+</details>
+
+客户端配置、双 MCP 联调演示、OpenSky sidecar 及确定性跨任务轨迹回放基准见：[`src/mcp/README.md`](src/mcp/README.md)。
+
+### ⚙️ 可选扩展与源码部署
+
+<div id="visual-retrieval"></div>
+
+<details>
+<summary><b>👁 添加视觉检索与本地 Embedding（可选，GPU）</b></summary>
+<p>需要配备 <b>NVIDIA GPU</b> 并安装 <b>NVIDIA Container Toolkit</b>。同时运行 <code>VLM2Vec-V2.0</code> 与 <code>Qwen3-Embedding-4B</code> 两个模型容器建议至少 <b>≥ 24 GB 显存</b>。</p>
+<blockquote><p><b>说明 — 宿主机 CUDA / 驱动要求：</b><code>docker/model.Dockerfile</code> 基于 <code>nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04</code> 构建，因此宿主机需要兼容 <b>CUDA 13.0</b> 的 NVIDIA 驱动（可运行 <code>nvidia-smi</code> 查看当前驱动支持的最高 CUDA 版本——Linux 驱动通常需 <b>R580+ / ≥ 580</b>）。</p></blockquote>
+<p>将权重下载到 <code>docker-data/models/</code>：</p>
+<pre><code>pip install -U huggingface_hub
+huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir docker-data/models/Qwen3-Embedding-4B
+huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir docker-data/models/VLM2Vec-V2.0</code></pre>
+<p><i>（如果访问 Hugging Face 较慢，可在命令前加 <code>HF_ENDPOINT=https://hf-mirror.com</code>。）</i></p>
+<p>在 <code>.env</code> 中将后端指向 Compose 模型服务（保持 <code>EM2MEM_VLM2VEC_EMBED_URL=http://vlm2vec:18091</code> 与 <code>EM2MEM_TEXT_EMBED_URL=http://text-embedding:18096</code> 不变）：</p>
+<pre><code>EM2MEM_VISUAL_BACKEND=remote
+EM2MEM_TEXT_EMBED_BACKEND=remote</code></pre>
+<p>启动包含 GPU 模型服务的完整栈：</p>
+<pre><code>docker compose --profile models up --build</code></pre>
+<p>此命令会在 GPU 上运行 <code>vlm2vec</code> 和 <code>text-embedding</code>，同时保持 <code>backend-workers</code> 仅使用 CPU（GPU 宿主机的推荐默认方式）。如果还需要在 <code>backend-workers</code> 内部直接访问 GPU，请叠加 GPU 配置：</p>
+<pre><code>docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build</code></pre>
+<p>模型目录需与 <code>.env</code> 中的路径一致——详见 <a href="deploy/DOCKER_zh.md"><code>deploy/DOCKER_zh.md</code></a>。</p>
+<h4>源码部署开启方式（不使用 Docker）</h4>
 <p>如果你采用源码部署（例如需要与<a href="#local-qwen">本地 Qwen3.5-9B</a> 同时启用），按需在 <code>src/backend/.venv</code> 中安装 GPU 版 PyTorch（<code>pip install -e ".[gpu]"</code>），并将权重下载到 <code>src/backend/models/</code>：</p>
 <pre><code>huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir src/backend/models/Qwen3-Embedding-4B
 huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir src/backend/models/VLM2Vec-V2.0</code></pre>
@@ -330,18 +363,12 @@ EM2MEM_TEXT_EMBED_MODEL=models/Qwen3-Embedding-4B</code></pre>
 
 <div id="local-qwen"></div>
 
-### ⚡ 本地部署 Qwen3.5-9B 降低延迟（可选，GPU，源码部署）
-
-以下辅助脚本适用于 **Linux GPU 源码部署**（不适用于 Docker 后端容器内部）。
-
-> [!IMPORTANT]
-> - **仍需远程 API：** `local-qwen35` 配置**仅将回答生成（query-response）LLM 放在本地**以降低首字延迟。记忆构建、短期精炼与检索仍会调用你的远程 OpenAI 兼容端点，因此仍然需要配置 `OPENAI_API_KEY` 与 `OPENAI_BASE_URL`。同时请核对 `src/backend/.env` 中的 `EM2MEM_EXTERNAL_OPENAI_MODEL`——保持留空（默认）以复用你在上方配置的远程 VLM 模型，或显式填为你的远程 VLM 模型名。
-> - **显存与视觉检索联用：** 通过 vLLM 部署 `Qwen/Qwen3.5-9B`（`--max-model-len 16384`、`--gpu-memory-utilization 0.94`）需要一张**独立、显存 ≥ 24 GB 的 NVIDIA GPU**（如 RTX 3090 / 4090 / A100）。它可与[源码部署版视觉检索与本地 Embedding](#visual-retrieval) 共用 `start_online_all_workers.sh` 同时运行；请错开 GPU 卡号（`EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES` 与 Embedding/Worker 卡号分开），若共用同一张卡请调低 `EM2MEM_LOCAL_LLM_GPU_MEMORY_UTILIZATION` 以避免 OOM。
-
-这些脚本会创建独立的 `.venv_vllm` 环境，从 ModelScope 下载 `Qwen/Qwen3.5-9B` 到 `src/backend/models/Qwen3.5-9B`，并默认使用 2 号 GPU（`EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES=2`——可在 `src/backend/.env` 中改为空闲卡号，例如单卡机器改为 `0`）。下载完成后，请将 `src/backend/.env` 中的 `EM2MEM_LOCAL_LLM_MODEL_PATH` 从 `/path/to/Qwen3.5-9B` 改为 `models/Qwen3.5-9B`（或实际下载路径），并确认 `EM2MEM_EXTERNAL_OPENAI_MODEL` 留空或改为你的远程 VLM 模型名。
-
-```bash
-cd src/backend
+<details>
+<summary><b>⚡ 本地部署 Qwen3.5-9B 降低延迟（可选，GPU，源码部署）</b></summary>
+<p>以下辅助脚本适用于 <b>Linux GPU 源码部署</b>（不适用于 Docker 后端容器内部）。</p>
+<blockquote><ul><li><b>仍需远程 API：</b><code>local-qwen35</code> 配置<b>仅将回答生成（query-response）LLM 放在本地</b>以降低首字延迟。记忆构建、短期精炼与检索仍会调用你的远程 OpenAI 兼容端点，因此仍然需要配置 <code>OPENAI_API_KEY</code> 与 <code>OPENAI_BASE_URL</code>。同时请核对 <code>src/backend/.env</code> 中的 <code>EM2MEM_EXTERNAL_OPENAI_MODEL</code>——保持留空（默认）以复用你在上方配置的远程 VLM 模型，或显式填为你的远程 VLM 模型名。</li><li><b>显存与视觉检索联用：</b>通过 vLLM 部署 <code>Qwen/Qwen3.5-9B</code>（<code>--max-model-len 16384</code>、<code>--gpu-memory-utilization 0.94</code>）需要一张<b>独立、显存 ≥ 24 GB 的 NVIDIA GPU</b>（如 RTX 3090 / 4090 / A100）。它可与<a href="#visual-retrieval">源码部署版视觉检索与本地 Embedding</a> 共用 <code>start_online_all_workers.sh</code> 同时运行；请错开 GPU 卡号（<code>EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES</code> 与 Embedding/Worker 卡号分开），若共用同一张卡请调低 <code>EM2MEM_LOCAL_LLM_GPU_MEMORY_UTILIZATION</code> 以避免 OOM。</li></ul></blockquote>
+<p>这些脚本会创建独立的 <code>.venv_vllm</code> 环境，从 ModelScope 下载 <code>Qwen/Qwen3.5-9B</code> 到 <code>src/backend/models/Qwen3.5-9B</code>，并默认使用 2 号 GPU（<code>EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES=2</code>——可在 <code>src/backend/.env</code> 中改为空闲卡号，例如单卡机器改为 <code>0</code>）。下载完成后，请将 <code>src/backend/.env</code> 中的 <code>EM2MEM_LOCAL_LLM_MODEL_PATH</code> 从 <code>/path/to/Qwen3.5-9B</code> 改为 <code>models/Qwen3.5-9B</code>（或实际下载路径），并确认 <code>EM2MEM_EXTERNAL_OPENAI_MODEL</code> 留空或改为你的远程 VLM 模型名。</p>
+<pre><code>cd src/backend
 bash scripts/setup_local_qwen35_env.sh
 bash scripts/download_local_qwen35_model.sh
 # 在 src/backend/.env 中将 EM2MEM_LOCAL_LLM_MODEL_PATH 改为 models/Qwen3.5-9B
@@ -351,81 +378,26 @@ bash scripts/stop_server_and_workers.sh --keep-api --force
 bash scripts/start_online_all_workers.sh
 # 冒烟测试：
 bash scripts/local_qwen35_health.sh
-.venv/bin/python scripts/smoke_test_local_qwen35.py
-```
-
-详情与配置说明：[`src/backend/README.md`](src/backend/README.md) 与 [`src/backend/DEPLOYMENT.md`](src/backend/DEPLOYMENT.md)。
+.venv/bin/python scripts/smoke_test_local_qwen35.py</code></pre>
+<p>详情与配置说明：<a href="src/backend/README.md"><code>src/backend/README.md</code></a> 与 <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>。</p>
+</details>
 
 <div id="rokid-glasses"></div>
 
-### 👓 Rokid AI 眼镜
-
-- **体验官方演示服务器（预编译 APK）：** 发布的 `app-release.apk` 在编译时已写死指向我们的演示服务器（`https://lightmem-ego.zjukg.cn/api`），运行时无法切换到自托管后端：
-
-  ```bash
-  adb install -r app-release.apk
-  ```
-
-- **连接你自己部署的后端（从源码编译，需 JDK + Android SDK）：** 必须先将 [`LightMemEgoConfig.kt`](src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) 中的 `API_BASE_URL` 改为你自己的后端地址，再重新编译并安装：
-
-  ```bash
-  cd src/clients/glasses/rokid
-  ./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
-  adb install -r app/build/outputs/apk/debug/app-debug.apk
-  ```
-
-详见 [`src/clients/glasses/rokid/README.md`](src/clients/glasses/rokid/README.md)。
-
-<div id="mcp-server"></div>
-
-### 🔌 面向桌面智能体的 CUA MCP Server（可选）
-
-将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Ego 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
-
-| 分类 | 暴露的 MCP 工具（8 个） |
-| :--- | :--- |
-| **生命周期与写入巩固** | `start_memory_session`、`record_observation`、`finish_memory_session`、`get_memory_build_status` |
-| **跨任务召回与视觉核验** | `search_screen_memory`、`get_recent_events`、`get_semantic_routines`、`get_evidence_frames` |
-
-```bash
-cd src/mcp
-pip install -e .
-# 本地 stdio 传输（推荐桌面 CUA 客户端使用）：
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
-  python -m lightmem_mcp --transport stdio
-# 或远程 streamable-http 传输：
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
-  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765
-```
-
-在 MCP 客户端配置中加入 `lightmem-ego`（与 `cua-driver` 联调的完整双 MCP 配置见 [`qwen_open_computer_use.json`](src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json)）：
-
-```json
-{
-  "mcpServers": {
-    "lightmem-ego": {
-      "command": "python",
-      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
-      "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
-        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
-        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
-      }
-    }
-  }
-}
-```
-
-客户端配置、双 MCP 联调演示、OpenSky sidecar 及确定性跨任务轨迹回放基准见：[`src/mcp/README.md`](src/mcp/README.md)。
+<details>
+<summary><b>👓 Rokid AI 眼镜（可选）</b></summary>
+<ul><li><b>体验官方演示服务器（预编译 APK）：</b>发布的 <code>app-release.apk</code> 在编译时已写死指向我们的演示服务器（<code>https://lightmem-ego.zjukg.cn/api</code>），运行时无法切换到自托管后端：<pre><code>adb install -r app-release.apk</code></pre></li><li><b>连接你自己部署的后端（从源码编译，需 JDK + Android SDK）：</b>必须先将 <a href="src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt"><code>LightMemEgoConfig.kt</code></a> 中的 <code>API_BASE_URL</code> 改为你自己的后端地址，再重新编译并安装：<pre><code>cd src/clients/glasses/rokid
+./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre></li></ul>
+<p>详见 <a href="src/clients/glasses/rokid/README.md"><code>src/clients/glasses/rokid/README.md</code></a>。</p>
+</details>
 
 <div id="building-from-source"></div>
 
-### 源码构建（不使用 Docker）
-
-源码辅助脚本（`scripts/*.sh`）适用于 Linux 环境；在 macOS 或 Windows 上请使用 [Docker](#docker)（Windows 亦可使用 WSL2）。请先启动**后端**，再启动 **Web 前端**。
-
 <details>
-<summary><b>1. 后端</b>（Linux x86_64、Python 3.10–3.12、ffmpeg/ffprobe；推荐 Python 3.11）</summary>
+<summary><b>🛠️ 源码构建（不使用 Docker）</b></summary>
+<p>源码辅助脚本（<code>scripts/*.sh</code>）适用于 Linux 环境；在 macOS 或 Windows 上请使用 <a href="#docker">Docker</a>（Windows 亦可使用 WSL2）。请先启动<b>后端</b>，再启动 <b>Web 前端</b>。</p>
+<h4>1. 后端（Linux x86_64、Python 3.10–3.12、ffmpeg/ffprobe；推荐 Python 3.11）</h4>
 <pre><code>cd src/backend
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 python -m pip install --upgrade pip &amp;&amp; python -m pip install -e .
@@ -461,10 +433,7 @@ bash scripts/start_online_all_workers.sh
 python -m scripts.monitor_online_pipeline --watch   # 正常状态：status=ready, pid=True, last_error=-
 bash scripts/stop_server_and_workers.sh             # 停止全部进程</code></pre>
 <p>详情见 <a href="src/backend/README.md"><code>src/backend/README.md</code></a> 与 <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>。</p>
-</details>
-
-<details>
-<summary><b>2. Web 前端</b>（Node.js 20+ 与 npm）</summary>
+<h4>2. Web 前端（Node.js 20+ 与 npm）</h4>
 <pre><code>cd src/clients/web
 npm ci
 npm run dev</code></pre>
@@ -476,7 +445,7 @@ npm run dev</code></pre>
 
 ### 📚 更多平台与研究指南
 
-- [v2 平台指南](src/backend/docs/platform_v2_zh.md) — 共享会话 API、EM²Mem Online、StreamHarness、模型直连流式（Gemini Live）与部署说明。
+- [平台架构与 Harness 指南](src/backend/docs/platform_v2_zh.md) — 共享会话 API、EM²Mem Online、StreamHarness、模型直连流式（Gemini Live）与部署说明。
 - [记忆性能指南](src/backend/docs/memory_performance.md) — 离线基准测试、缓存限制与扩展点。
 
 ---
@@ -553,20 +522,6 @@ npm run dev</code></pre>
 
 ---
 
-<div id="scenarios"></div>
-
-## 💬 可以问什么
-
-| 场景 | 示例问题 | 使用的记忆层 |
-| :--- | :--- | :--- |
-| **物品查找** | "我的工牌放哪儿了？" | 当前 + 短期 |
-| **对话回顾** | "医生看完报告后跟我说了什么？" | 短期 + 转写 |
-| **日程总结** | "我今天下午都做了什么？" | 短期 + 长期 |
-| **习惯发现** | "我到办公室之后通常先做什么？" | 长期语义 |
-| **实时辅助** | "我现在正看着什么？" | 当前 |
-
----
-
 <div id="architecture"></div>
 
 ## 🏗️ 工作原理
@@ -595,9 +550,9 @@ Browser (web) ────┘                 current  short   long
 
 *一张图看懂 EM²Mem。视频被切分为 30 秒事件锚点，每个锚点成为一个保存密集描述、转写、关键帧与元数据的记忆单元。情景图谱与语义图谱将这些单元连接起来，检索阶段直接从中读取有据证据，避免查询时重新对齐原始碎片。*
 
-### 🧩 可插拔平台架构（v2）
+### 🧩 重构后的可插拔平台架构
 
-重构后的 Platform v2 将 LightMem-Ego 从单一流水线记忆应用升级为模块化、可插拔的多模态智能体研究平台：
+架构重构将 LightMem-Ego 从单一流水线记忆应用升级为模块化、可插拔的多模态智能体研究平台：
 
 ```text
 Clients (Rokid Glasses / Web / Video / CUA MCP)
@@ -723,7 +678,7 @@ EM²Mem 将多模态对齐与图谱组织前移到离线记忆构建阶段，因
 | :--- | :--- | :--- |
 | [`configs/`](configs/) | 声明式模型、Harness、设备与 Profile 注册配置（`models/`、`harnesses/`、`devices/`、`profiles/`、`app.yaml`） | [`default_models.yaml`](configs/models/default_models.yaml) |
 | [`src/protocols/`](src/protocols/) | 跨端统一的观测、会话与事件协议定义 | — |
-| [`src/backend/`](src/backend/) | Platform v2 FastAPI 服务（`api/`、`ingress/`、`services/`、`registries/`、`contracts/`、`harnesses/`、`storage/`）及 EM²Mem Online Workers | [README](src/backend/README.md) · [Platform v2](src/backend/docs/platform_v2_zh.md) |
+| [`src/backend/`](src/backend/) | 模块化 FastAPI 平台服务（`api/`、`ingress/`、`services/`、`registries/`、`contracts/`、`harnesses/`、`storage/`）及 EM²Mem Online Workers | [README](src/backend/README.md) · [平台指南](src/backend/docs/platform_v2_zh.md) |
 | [`src/clients/web/`](src/clients/web/) | Web 平台前端（首页、Playground、Memory Studio、Scenarios、Devices、回放/上传、图谱、编辑与导入导出） | [README](src/clients/web/README.md) |
 | [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Rokid AI 眼镜 Android 应用（Kotlin、Jetpack Compose、CameraX） | [README](src/clients/glasses/rokid/README.md) |
 | [`src/mcp/`](src/mcp/) | CUA MCP Server（`lightmem_mcp`）、`DesktopCaptureBridge`、客户端配置与跨任务演示 | [README](src/mcp/README.md) |
