@@ -1,30 +1,32 @@
-# LightMem-Ego v2 工作台
+# LightMem-Ego v2 Platform
 
-前端从 `GET /v2/capabilities` 获取可用的 Harness、模型、设备、传输和预设。选择 Harness 决定接收观察、处理记忆和回答问题的方式。模型 ID 决定实际访问的推理服务。工作台按已创建会话返回的能力显示采集、任务及记忆控件。
+**English** · [简体中文](platform_v2_zh.md)
 
-| Harness | 输入与回答 | 存储及边界 |
+The frontend queries `GET /v2/capabilities` to discover available Harnesses, models, devices, transports, and presets. The selected Harness determines how observations are ingested, how memory is processed, and how questions are answered. The model ID determines which inference service is actually called. The workspace renders capture, task, and memory controls based on the capabilities returned by the created session.
+
+| Harness | Input & Answering | Storage & Boundaries |
 | --- | --- | --- |
-| `em2mem_online` | 帧、音频、文字或 MP4 分块，使用 EM²Mem 的路由和证据问答 | 复用 M_cur、M_st、M_lt 文件、任务队列和问答历史。长期记忆需要后台处理 |
-| `streamharness` | 由独立 Python 包处理观测、任务和主动决策 | 安装 `streamharness` 后自动注册。离线测试可选 `low_resource` |
-| `streamharness_auto` | 安装 StreamHarness 后，设置 `LIGHTMEM_AUTO_SIMULATION=1` 启用座舱模拟 | 复用 StreamHarness 能力，支持模拟信号与单路或多路视频回放。私有同名插件部署时关闭此开关 |
-| `api_chat`（仅非公开部署显式开启 `LIGHTMEM_ENABLE_CHAT_API=1`） | 观察先进入有界队列，提问时发起一次图文 Chat Completions 流式请求 | 最近的文字和图像共用窗口，长度为 `min(max_images_per_call, 16)`。不存储原始媒体 |
-| `api_stream` + `gemini_live` | 每个会话保持一条上游 WebSocket，实时发送 JPEG 和单声道 16 kHz PCM16 或对应 WAV，最近 16 条文字观测随下一个问题提交 | 显式提问结束当前输入轮次，返回模型语音的增量转写。等待回答期间暂停采集，暂不支持全双工打断、自动续连或音频播放 |
+| `em2mem_online` | Frames, audio, text, or MP4 chunks using EM²Mem routing and evidence-grounded QA | Reuses `M_cur`, `M_st`, and `M_lt` files, task queues, and QA history. Long-term memory requires background workers |
+| `streamharness` | Handled by the standalone Python package for observations, tasks, and proactive decisions | Auto-registered once `streamharness` is installed. Optional `low_resource` profile for offline tests |
+| `streamharness_auto` | After installing StreamHarness, set `LIGHTMEM_AUTO_SIMULATION=1` to enable cockpit simulation | Reuses StreamHarness capabilities with simulated signals and single-/multi-camera video replay. Disable this flag when deploying a private plugin with the same name |
+| `api_chat` (non-public deployments only; set `LIGHTMEM_ENABLE_CHAT_API=1`) | Observations enter a bounded queue; each question sends one multimodal Chat Completions streaming request | Recent text and images share a window of length `min(max_images_per_call, 16)`. Does not store raw media |
+| `api_stream` + `gemini_live` | Maintains one upstream WebSocket per session, streaming JPEG frames and mono 16 kHz PCM16 or WAV audio; the latest 16 text observations are submitted with the next question | Explicit questions close the current input turn and return incremental transcripts of the model's speech. Capture pauses while awaiting a reply; full-duplex barge-in, auto-reconnect, and audio playback are not yet supported |
 
-两个直连模式都没有记忆编辑和主动任务。平台仍会记录最终问答事件。原生 Live 使用 [Gemini Live 协议](https://ai.google.dev/api/live)，具体模型 ID 和服务可用性由接入方确定。
+Neither direct-API mode supports memory editing or proactive tasks, though the platform still records final QA events. Native Live uses the [Gemini Live protocol](https://ai.google.dev/api/live); specific model IDs and availability depend on your provider.
 
-## 网页入口
+## Web Routes
 
-- `/#/home` 介绍项目、研究成果和四个功能入口。
-- `/#/scenarios` 用预设填充同一个 `/#/playground`，允许在创建前更换 Harness、模型和输入。模型服务由后端统一提供。创建会话可填写名称，进入工作台后或从「查看会话列表」可以改名，名称更新使用版本检查。新会话凭据和会话目录应由反向代理保护。
-- `/#/devices` 提供 Rokid 客户端、采集指引和设备登记。登记配置与眼镜实际配对是两个步骤。右上角配置抽屉管理模型、帧率和分辨率。`/#/settings` 兼容链接会直接打开抽屉。
-- `/#/memory` 将运行中会话与历史目录分别呈现。点击展开后才读取运行中的会话，可查看支持记忆的会话，按能力编辑和导出当前可见记录。停止后的记录仍由对应 Harness 的存储策略决定。
-- `/#/collect` 为 EM²Mem 的采集和问答页。`/memories/` 展示已就绪的长期记忆目录，支持会话命名、图谱、记录、JSON 或 TXT 导入及单条记录 JSON 导出。编辑和回滚还需要管理员模式与可编辑的记忆版本。只有情景记忆时优先展示记录。
-- `/history-demo/` 使用已绑定视频的会话，可回放、问答和编辑记忆。回答朗读依赖额外的 `/api/cabin-lab/tts` 服务。三页共用语言、明暗主题和字号偏好。
-- 平台会话列表与长期记忆目录来源不同。使用独立存储时，平台会话不会自动同步到另一个服务的长期记忆目录。直连 API 会话没有长期记忆或图谱。
+- `/#/home` introduces the project, research results, and four entry modules.
+- `/#/scenarios` pre-fills the shared `/#/playground`, allowing you to swap Harness, model, and input before creating a session. Model services are centrally managed by the backend. Sessions can be named on creation and renamed later inside the workspace or session list (with version checks). Session credentials and catalogs should be protected by a reverse proxy.
+- `/#/devices` provides Rokid client downloads, capture instructions, and device registration. Registering a configuration and pairing the physical glasses are separate steps. The top-right Settings drawer manages model, frame rate, and resolution; `/#/settings` redirects directly to it.
+- `/#/memory` displays active sessions and the historical catalog separately. Active sessions are fetched only when expanded; memory-capable sessions can be viewed, edited, and exported according to their capabilities. Persistence after stopping depends on each Harness's storage policy.
+- `/#/collect` is the EM²Mem live capture and QA page. `/memories/` displays the ready long-term memory catalog with session renaming, graphs, records, JSON/TXT import, and single-record JSON export. Editing and rollback additionally require administrator mode and an editable memory version. When only episodic memory is available, records are displayed first.
+- `/history-demo/` opens video-bound sessions for replay, QA, and memory editing. Answer TTS playback relies on an extra `/api/cabin-lab/tts` service. All three pages share language, light/dark theme, and font-size preferences.
+- Platform session lists and the long-term memory catalog come from separate sources. When using separate storage, platform sessions do not auto-sync into another service's long-term memory catalog. Direct-API sessions have no long-term memory or graphs.
 
-## 本地运行
+## Running Locally
 
-在仓库根目录操作。按 [后端说明](../README.md) 准备 Python 环境、推理依赖和 ffmpeg。以下命令假设独立的 StreamHarness 仓库与本仓库同级，省略安装该包即可仅运行内置记忆和直连 API。
+Run commands from the repository root. Follow the [backend guide](../README.md) to prepare Python, inference dependencies, and `ffmpeg`. The example below assumes a standalone `StreamHarness` checkout alongside this repo; omit installing it if you only need built-in memory and direct APIs.
 
 ```bash
 cd src/backend
@@ -32,7 +34,7 @@ python -m pip install -e ../../../StreamHarness
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-另开终端，在仓库根目录执行以下命令，访问 `http://localhost:5173/#/home`。Vite 默认将 `/api` 转发到本机 8000 端口，其他后端地址使用 `LIGHTMEM_BACKEND_URL`。
+In another terminal, start the web dev server and open `http://localhost:5173/#/home`. Vite proxies `/api` to `127.0.0.1:8000` by default; override with `LIGHTMEM_BACKEND_URL`.
 
 ```bash
 cd src/clients/web
@@ -40,79 +42,79 @@ npm ci
 npm run dev
 ```
 
-- 在服务启动前设置 `OPENAI_BASE_URL`（含版本路径，例如 `https://www.dmxapi.cn/v1`）及可选的 `OPENAI_API_KEY`。Gemini Live 使用独立的 `GEMINI_API_KEY` 和可选的 `GEMINI_LIVE_URL`，后者为完整的双向 WebSocket 地址。两套密钥分开使用。
-- 仅受保护的开发接口支持会话级 `api_key`。网页不再提供凭据或地址输入。仅在可信 HTTPS 后端使用。密钥不进入会话快照，不下发给独立 Worker。OpenAI 兼容请求如需覆盖 `base_url`，须自带密钥，且目标须完整匹配服务端 `LIGHTMEM_API_ENDPOINTS` 的逗号分隔 HTTPS 列表。Live 仅用服务端指定的端点。
-- 在默认存储路径下，完整 EM²Mem 处理另需在 `src/backend` 运行 `bash scripts/start_online_all_workers.sh`，按后端说明配置独立的模型、向量、ASR 和 Worker 环境。仅验证即时帧和文字问答时，可禁用 `EM2MEM_AUDIO_ASR_ENABLED` 和 `EM2MEM_FRAME_STREAM_ENQUEUE_REFINE`，并单独启动 `python -m harnesses.em2mem_online.workers.stream_worker` 处理分块和收尾。
-- 默认 SQLite 位于 `runtime/platform_state.sqlite3`，可用 `LIGHTMEM_PLATFORM_DB` 覆盖。修改 `LIGHTMEM_MEDIA_ROOT` 后，EM²Mem Worker 的 `--sessions-root` 须指向同一目录，`--project-root` 指向其父目录，任务位于同级 `online_tasks`。停止会话会释放运行实例。删除会话索引和事件后，原始 EM²Mem 文件仍按旧系统的保留策略管理。
+- Set `OPENAI_BASE_URL` (including version path, e.g., `https://www.dmxapi.cn/v1`) and optional `OPENAI_API_KEY` before starting the backend. Gemini Live uses a separate `GEMINI_API_KEY` and optional `GEMINI_LIVE_URL` (full bidirectional WebSocket URL).
+- Only protected development APIs accept a per-session `api_key`. The web UI no longer exposes credential or endpoint inputs. Use only on trusted HTTPS backends. Keys are never stored in session snapshots or forwarded to separate workers. Overriding `base_url` on OpenAI-compatible requests requires supplying a key and exact matching against the server's comma-separated HTTPS allowlist `LIGHTMEM_API_ENDPOINTS`. Live always uses the server-configured endpoint.
+- Under the default storage layout, full EM²Mem processing additionally requires running `bash scripts/start_online_all_workers.sh` in `src/backend` with model, embedding, ASR, and worker settings configured per the backend guide. To verify immediate frame and text QA only, disable `EM2MEM_AUDIO_ASR_ENABLED` and `EM2MEM_FRAME_STREAM_ENQUEUE_REFINE`, and run `python -m harnesses.em2mem_online.workers.stream_worker` separately for chunking and finalization.
+- The default SQLite database lives at `runtime/platform_state.sqlite3` (override with `LIGHTMEM_PLATFORM_DB`). If you change `LIGHTMEM_MEDIA_ROOT`, point EM²Mem workers' `--sessions-root` to the same directory and `--project-root` to its parent; tasks live in the sibling `online_tasks` directory. Stopping a session releases its runtime instance. Deleting session indexes and events leaves raw EM²Mem files under the legacy retention policy.
 
-## 公开体验
+## Public Playground Mode
 
-网页构建时设置 `VITE_PUBLIC_PLAYGROUND=1`，后端启动时设置 `LIGHTMEM_PUBLIC_PLAYGROUND=1`。反向代理只转发 `/api/play/v2/sessions` 及其子路径至 `/play/v2/sessions`，保留 `/api/v2/sessions` 和设备登记的访问控制。参见 [HTTPS 部署说明](../../clients/web/deploy/README.md)。
+Build the web UI with `VITE_PUBLIC_PLAYGROUND=1` and launch the backend with `LIGHTMEM_PUBLIC_PLAYGROUND=1`. Configure your reverse proxy to forward only `/api/play/v2/sessions` (and its subpaths) to `/play/v2/sessions`, keeping `/api/v2/sessions` and device registration behind access control. See [HTTPS deployment notes](../../clients/web/deploy/README.md).
 
-首次提问或记录观测时按需创建会话。演示视频附带双语场景说明，提问时发送说明和当前画面。连续采样需要手动开启。座舱模拟可单独加载驾驶员、舱内或前视录像，按最短视频的长度同步回放。提问时发送每路当前帧和模拟信号，切换场景、确认或拒绝建议会写入文字观测。模拟不连接车辆。已安装的私有车载组件只在对应部署中注册。
+Sessions are created on demand upon the first question or observation. Demo videos include bilingual scenario notes that are sent with the current frame when asking. Continuous sampling must be turned on manually. Cockpit simulation loads driver, cabin, or front-view clips independently and replays them in sync up to the shortest video's length; asking sends one current frame per active view along with simulated signals, and scenario switches or accepting/rejecting suggestions emit text observations. The simulation does not connect to any vehicle. Installed private automotive plugins register only in their corresponding deployments.
 
-访客通过同站安全 Cookie 访问自己的会话，每个浏览器最多 3 个运行会话，单进程最多 24 个，空闲 30 分钟后停止。关闭运行实例不会清除持久化媒体。访客路径拒绝私有 Harness、设备绑定、自定义密钥和上游地址。管理员模式保留编辑入口控制，历史目录沿用原服务自身的权限和存储策略。
+Visitors access their own sessions via a same-site secure cookie: up to 3 active sessions per browser, 24 per process, stopped after 30 minutes idle. Stopping an instance does not delete persisted media. Visitor routes reject private Harnesses, device binding, custom keys, and custom upstream URLs. Administrator mode keeps edit-UI gating; the legacy catalog retains its own service permissions and storage policy.
 
-公开服务在后端配置 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`，由部署方承担推理费用。访客的文字和画面会发送给托管模型。单个浏览器每分钟最多 12 次提问或主动检查、330 次观测，单进程合计上限分别为 60 和 1200。部署时另在供应商处配置预算。
+Public deployments configure `OPENAI_BASE_URL` and `OPENAI_API_KEY` on the backend and bear inference costs. Visitor text and frames are sent to the hosted model. Rate limits allow up to 12 questions/proactive checks and 330 observations per minute per browser (60 and 1,200 total per process). Configure provider-side spend caps as well.
 
-`LIGHTMEM_HOSTED_MODELS` 以逗号分隔允许的模型 ID。公开部署的默认范围由 `services/visitor_sessions.py` 定义。每个 Harness 的 `metadata.model_ids` 由后端下发，访客创建会话时再次校验。模型还需满足协议兼容性和服务端凭据要求。
+`LIGHTMEM_HOSTED_MODELS` is a comma-separated allowlist of model IDs. Public defaults are defined in `services/visitor_sessions.py`. Each Harness's `metadata.model_ids` is served by the backend and re-validated on session creation. Models must also satisfy protocol compatibility and server credential requirements.
 
-| 公开入口 | 默认模型 | 其他可选模型 |
+| Public Entry | Default Model | Other Optional Models |
 | --- | --- | --- |
-| EM²Mem Online | GPT-4o Mini | GPT-4.1 Mini、Qwen3-VL Plus、Qwen3.5 27B、Qwen3.5 Flash、GLM-4.6V、本地 Qwen3-VL-8B-Instruct |
-| StreamHarness / Auto 模拟 | Qwen3-VL Plus | Qwen3.5 27B、Qwen3.5 Flash、GLM-4.6V、本地 Qwen3-VL-8B-Instruct |
-| Streaming API | Gemini 3.1 Flash Live | Gemini 3.8 Live、Gemini 4 Live |
+| EM²Mem Online | GPT-4o Mini | GPT-4.1 Mini, Qwen3-VL Plus, Qwen3.5 27B, Qwen3.5 Flash, GLM-4.6V, local Qwen3-VL-8B-Instruct |
+| StreamHarness / Auto simulation | Qwen3-VL Plus | Qwen3.5 27B, Qwen3.5 Flash, GLM-4.6V, local Qwen3-VL-8B-Instruct |
+| Streaming API | Gemini 3.1 Flash Live | Gemini 3.8 Live, Gemini 4 Live |
 
-StreamHarness 在本地的运行会话中写入并检索记忆。使用托管模型时，观测和检索结果可随推理请求发送给提供商。模型侧跨请求复用 KV 缓存取决于上游。选择本地 Qwen 后，只有配置独立的 `EM2MEM_LOCAL_LLM_BASE_URL` 才能运行，平台不会启动推理进程。
+StreamHarness writes and retrieves memory inside the local active session. With hosted models, observations and retrieved results may be sent to the provider with inference requests; cross-request KV-cache reuse depends on the upstream service. Selecting local Qwen requires a separately configured `EM2MEM_LOCAL_LLM_BASE_URL` — the platform does not spawn an inference process.
 
-Gemini Live 由 `harnesses/api_stream/gemini.py` 接入。服务端通过 `GEMINI_API_KEY` 授权，需要出站代理时配置 `GEMINI_LIVE_PROXY`。前端只显示原生流式输入模型，文字提问触发一轮回答。MiniCPM、OneStreamer 目前是计划项。
+Gemini Live is integrated via `harnesses/api_stream/gemini.py`. The server authenticates with `GEMINI_API_KEY`, and uses `GEMINI_LIVE_PROXY` if an outbound proxy is required. The frontend lists only native-streaming models; typed questions trigger one response turn. MiniCPM and OneStreamer are currently planned.
 
-## 最小请求
+## Minimal Request Flow
 
-以下示例在配置了服务端密钥的本地实例上运行。将 `direct_api` 改为 `ego_memory` 即可向 EM²Mem 发相同的观察和问题。离线测试可将创建请求改成 `{"harness_id":"em2mem_online","model_id":"mock-vlm"}`。
+The example below runs against a local instance with server credentials configured. Replace `direct_api` with `ego_memory` to send the same observation and question to EM²Mem. For offline testing, pass `{"harness_id":"em2mem_online","model_id":"mock-vlm"}` when creating the session.
 
 ```bash
 api=http://127.0.0.1:8000/v2
 sid=$(curl -fsS "$api/sessions" -H 'Content-Type: application/json' \
   -d '{"profile_id":"direct_api"}' | python -c 'import json,sys; print(json.load(sys.stdin)["session"]["session_id"])')
 curl -fsS "$api/sessions/$sid/text" -H 'Content-Type: application/json' \
-  -d '{"sequence_id":1,"text":"门卡在桌上的蓝盒子里。"}'
+  -d '{"sequence_id":1,"text":"The keycard is inside the blue box on the desk."}'
 curl -fsS "$api/sessions/$sid/query" -H 'Content-Type: application/json' \
-  -d '{"question":"门卡在哪里？","include_evidence":true}'
+  -d '{"question":"Where is the keycard?","include_evidence":true}'
 curl -fsS -X POST "$api/sessions/$sid/stop"
 ```
 
-下列路径均相对于 `/v2/sessions/{session_id}`。
+All paths below are relative to `/v2/sessions/{session_id}`:
 
-- `POST /observations` 接收统一 JSON。也可以用 `/frames`、`/audio`、`/chunks` 的 multipart 字段 `frame`、`audio`、`video`。同一来源和流的序号应递增。使用 `video_chunks` 时从 0 连续上传。429 表示当前有背压，等待后重试。
-- 提问前订阅 `GET /events/stream` 或连接 `/ws`。直连模型的 `agent.response.delta` 只实时发送，最终 `agent.response` 可由 `/events` 读取。断线后以前端收到的最终回答为准。
-- 活跃会话可通过 `GET /memories?tier=M_cur`、`M_st` 或 `M_lt` 查看对应层。短期记录通过 `PUT` 和 `DELETE /memories/{memory_id}` 修改。长期图谱使用 `GET /memories/graph`，版本化编辑和回滚使用 `PUT /memories/30sec` 与 `POST /memories/30sec/rollback`，沿用原请求体和 `Idempotency-Key`。
-- `GET /stream/metrics` 查看接入结果和运行时状态。帧问答的 `metadata` 包含检索模式、发给模型的图片数量及候选证据帧。候选帧可能多于实际发送的帧。
+- `POST /observations` accepts unified JSON. Alternatively upload multipart fields `frame`, `audio`, or `video` via `/frames`, `/audio`, or `/chunks`. Sequence IDs must increase per source/stream. `video_chunks` must be uploaded consecutively starting at `0`. HTTP `429` signals backpressure — wait and retry.
+- Subscribe to `GET /events/stream` or connect to `/ws` before asking. For direct-API models, `agent.response.delta` is streamed live only, while the final `agent.response` can be read from `/events`. After a disconnect, treat the final answer received by the client as authoritative.
+- Active sessions expose `GET /memories?tier=M_cur`, `M_st`, or `M_lt`. Short-term records support `PUT` and `DELETE /memories/{memory_id}`. Long-term graphs use `GET /memories/graph`, and versioned editing/rollback uses `PUT /memories/30sec` and `POST /memories/30sec/rollback` with the original payload and `Idempotency-Key`.
+- `GET /stream/metrics` reports ingest results and runtime status. Frame QA `metadata` includes retrieval mode, number of images sent to the model, and candidate evidence frames (candidates may outnumber sent frames).
 
-## 扩展与部署
+## Extension & Deployment
 
-1. 对已支持的提供方，在 [模型配置](../../../configs/models/default_models.yaml) 增加模型、能力、凭据环境变量和可选的 `revision`，在 [profiles](../../../configs/profiles) 增加常用组合后重启。新增上游协议时在 `harnesses/api_stream` 实现连接、观察、流式回答及释放，再注册提供方。
-2. 新算法实现 [Harness](../contracts/harness.py)，通过下述插件入口注册工厂和能力。可选的记忆及任务能力由独立协议描述。设备和传输只需归一化为 Observation。避免在路由层加入模型逻辑。
-3. `harnesses/em2mem_online` 持有记忆、检索、视觉、分段及预处理实现。Worker 使用 `python -m harnesses.em2mem_online.workers.<模块名>`，工具使用 `python -m scripts.<模块名>`。原协议的路由和服务分别集中到 `api/em2mem`、`services/em2mem`。旧 `/stream`、Rokid、RTMP、WHIP 和历史视频流程继续使用原接口。
-4. 活跃会话、模型连接和事件订阅驻留在单个 API 进程内。重启后需重建会话。生产环境须在反向代理做访问控制，启用 HTTPS、WebSocket Upgrade、SSE 禁用缓冲。共享管理员入口没有用户级数据隔离。
-5. 在 `src/clients/web` 运行 `npm run build`，将同一次构建的首页、记忆页、视频页和静态资源一并发布到网站根目录。旧的 `/platform/` 链接重定向到首页。分开部署后端时，将 `/api/v2/` 反代到平台服务的 `/v2/`，其他 `/api/` 流量转发到保留历史数据的服务。公开首页仅需放行平台的 `health`、`capabilities` 和 `models/check` 三个接口。静态部署见 [客户端说明](../../clients/web/deploy/README.md)。
+1. For already-supported providers, add the model, capabilities, credential env vars, and optional `revision` in [model config](../../../configs/models/default_models.yaml), add presets in [profiles](../../../configs/profiles), and restart. For a new upstream protocol, implement connect, observe, streaming response, and cleanup in `harnesses/api_stream`, then register the provider.
+2. For a new algorithm, implement the [Harness contract](../contracts/harness.py) and register a factory and capabilities through the plugin entry point below. Optional memory and task capabilities are described by separate protocols. Devices and transports only normalize input into `Observation` — keep model logic out of route handlers.
+3. `harnesses/em2mem_online` owns memory, retrieval, visual, segmentation, and preprocessing implementations. Run workers via `python -m harnesses.em2mem_online.workers.<module>` and tools via `python -m scripts.<module>`. Legacy routes and services live in `api/em2mem` and `services/em2mem`. Existing `/stream`, Rokid, RTMP, WHIP, and historical-video workflows continue to use their original endpoints.
+4. Active sessions, model connections, and event subscriptions live inside a single API process; restarting requires recreating sessions. In production, enforce access control at the reverse proxy with HTTPS, WebSocket Upgrade, and unbuffered SSE. The shared admin entry does not provide per-user data isolation.
+5. Run `npm run build` in `src/clients/web` and publish the home, memory, video, and static assets from that single build to the site root. Legacy `/platform/` URLs redirect to home. When splitting backends, proxy `/api/v2/` to the platform service's `/v2/` and route other `/api/` traffic to the service holding historical data. A public home page only needs the platform's `health`, `capabilities`, and `models/check` endpoints exposed. See [client deployment notes](../../clients/web/deploy/README.md).
 
-回归命令为后端目录下的 `python -m pytest -q tests ../../tests`，以及 Web 目录下的 `npm test`、`npm run test:history` 和 `npm run test:browser`。完整回归需安装 StreamHarness、pytest、jsonschema、Chromium 和 ffmpeg。
+Run regression tests with `python -m pytest -q tests ../../tests` in `src/backend`, and `npm test`, `npm run test:history`, and `npm run test:browser` in `src/clients/web`. Full regression requires `StreamHarness`, `pytest`, `jsonschema`, Chromium, and `ffmpeg`.
 
-### 独立包与私有部署
+### Standalone Packages & Private Deployments
 
-EM²Mem Online 的实现随本仓库发布。StreamHarness 通过 pip 安装，由本仓库适配器对接。Gemini Live 使用 WebSocket 客户端，OpenAI 兼容 API 使用 HTTP 客户端，两者共用会话和事件逻辑。外部算法包可以在自身的 `pyproject.toml` 声明入口。
+`EM²Mem Online` ships in this repository. `StreamHarness` is installed via `pip` and bridged by this repo's adapter. Gemini Live uses a WebSocket client and OpenAI-compatible APIs use an HTTP client; both share the same session and event logic. External algorithm packages can declare an entry point in their own `pyproject.toml`:
 
 ```toml
 [project.entry-points."lightmem_ego.harnesses"]
 streamharness_auto = "streamharness_auto.integration:registration"
 ```
 
-`registration()` 返回二元组 `(HarnessCapabilities, factory)`，其中能力对象的 `id` 必须等于入口名称。`factory(config)` 接收服务端组装的会话配置并返回 Harness。服务端只加载 `LIGHTMEM_HARNESS_PLUGINS` 中明确列出的入口，多个名称用逗号分隔。缺失、重复、冒用内置名称或能力声明不匹配都会阻止该实例启动。公开服务保持此变量为空，创建会话和预设列表都以服务端注册表为准。
+`registration()` returns a 2-tuple `(HarnessCapabilities, factory)` where `capabilities.id` must equal the entry-point name. `factory(config)` receives the server-assembled session config and returns a `Harness`. The server loads only the entry points explicitly listed in `LIGHTMEM_HARNESS_PLUGINS` (comma-separated). Missing, duplicate, built-in-shadowing, or mismatched declarations prevent the instance from starting. Keep this variable empty on public deployments; session creation and preset lists always follow the server registry.
 
-私有服务单独使用受保护的域名或网关、数据库和媒体目录。启用入口的范围是整个服务实例。若要在同一实例内按用户授权，还需要额外的身份认证和权限策略。不要把私有实例的能力接口或历史记录暴露给公开站点。
+Private services should use a separate protected domain/gateway, database, and media directory. Enabled entry points apply to the entire service instance; per-user authorization within one instance requires additional authentication and policy layers. Do not expose a private instance's capabilities or historical records to a public site.
 
-前端私有构建将相应组件和 `manifest.js` 或 `manifest.ts` 放进 `src/clients/web/src/harness_plugins/<id>/`。例如下面的清单使用私有包提供的组件和配置，公开构建不包含它们。
+For private frontend builds, place components and a `manifest.js` or `manifest.ts` inside `src/clients/web/src/harness_plugins/<id>/`. Public builds exclude them:
 
 ```js
 export default {
@@ -131,12 +133,12 @@ export default {
 }
 ```
 
-场景的 `profile` 对应私有部署的 `configs/profiles/automotive.yaml`，其中 `harness` 与清单 ID 一致。输入组件接收 `session` 和 `onError`，可以通过现有帧接口按不同 `streamId` 送入多路视频。附加面板还接收 `events` 和 `memories`。声明了 `capability` 的面板只在会话返回的 `capabilities.metadata.features` 包含该能力时渲染。前端只加载构建时打包的组件，不执行后端返回的脚本。
+A scenario's `profile` maps to the private deployment's `configs/profiles/automotive.yaml`, whose `harness` matches the manifest ID. Input components receive `session` and `onError` and may send multi-camera feeds via the existing frame endpoint with distinct `streamId` values. Extra panels also receive `events` and `memories`. A panel declaring `capability` renders only when the session's `capabilities.metadata.features` includes that capability. The frontend loads only build-time bundled components and never executes scripts returned by the backend.
 
-### 通过 SSH 转发本地 API
+### Forwarding a Local API over SSH
 
-当 Nginx 和 API 位于不同机器时，可在 API 主机运行 `bash scripts/platform_tunnel.sh 用户名@云端主机 私钥路径 18091`。第三个参数为本地监听端口。需要代理时，将 `LIGHTMEM_TUNNEL_HTTP_PROXY` 设为本机 HTTP CONNECT 代理的回环地址和端口。脚本在每次连接时检查监听端口，如果代理未运行就直接连接。云端需允许 Unix 套接字转发，预先建立目录 `/var/lib/nginx/lightmem-v2`，属主为部署用户，属组为 Nginx 工作进程的组，权限为 `2750`。
+When Nginx and the API run on separate machines, run `bash scripts/platform_tunnel.sh <user>@<cloud-host> <key-path> 18091` on the API host (the third argument is the local listen port). If a proxy is needed, set `LIGHTMEM_TUNNEL_HTTP_PROXY` to the loopback address and port of a local HTTP CONNECT proxy; the script checks the port on each connection and connects directly if the proxy is not running. On the cloud host, enable Unix-socket forwarding and create `/var/lib/nginx/lightmem-v2` owned by the deploy user, group set to the Nginx worker group, with mode `2750`.
 
-将 Nginx 的平台代理目标设为 `proxy_pass http://unix:/var/lib/nginx/lightmem-v2/api.sock:/v2/;`，同时保留访问控制、SSE 和 WebSocket 配置。每次连接都建立独立套接字，远端健康检查通过后原子更新 `api.sock`。旧连接未释放时，新连接仍能接管流量。建议使用进程管理器设置 `Restart=always` 和 `RestartSec=3`。重连不会恢复已经中断的上游模型会话。
+Point Nginx to `proxy_pass http://unix:/var/lib/nginx/lightmem-v2/api.sock:/v2/;` while preserving access control, SSE, and WebSocket headers. Each connection creates a new socket and atomically replaces `api.sock` after a remote health check succeeds, allowing a new connection to take over even if the previous one is still draining. Run it under a process supervisor with `Restart=always` and `RestartSec=3`. Reconnecting does not restore interrupted upstream model sessions.
 
-分别检查 API 主机的 `/v2/health` 和站点的 `/api/v2/health`。仅有本地健康检查成功时，应检查转发服务、远端套接字权限及 Nginx 日志。
+Verify `/v2/health` on the API host and `/api/v2/health` on the site separately. If only the local health check succeeds, inspect the tunnel service, remote socket permissions, and Nginx logs.

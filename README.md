@@ -19,10 +19,13 @@
 </p>
 
 <p align="center">
-  <a href="https://lightmem-ego.zjukg.cn/"><b>🌐 Try in Browser</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>🚀 Quick Start</b></a> &nbsp;·&nbsp;
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><b>🎬 Watch the Demo</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 Glasses APK</b></a>
+</p>
+
+<p align="center">
+  <b>English</b> &nbsp;·&nbsp; <a href="README_zh.md"><b>简体中文</b></a>
 </p>
 
 <p align="center">
@@ -45,36 +48,38 @@
   </picture>
 </div>
 
-<details>
+<details open>
 <summary><b>📑 Table of contents</b></summary>
-
-- [📢 News](#news)
-- [🎬 Demo](#demo)
-- [🎯 Why LightMem-Ego](#why)
-- [🚀 Quick Start](#quick-start)
-- [🧠 Memory Workspace](#workspace)
-- [💬 What You Can Ask](#scenarios)
-- [🏗️ How It Works](#architecture)
-- [📊 Results](#results)
-- [🆚 How It Compares](#comparison)
-- [📦 Repository Layout](#repository-layout)
-- [🗺️ Roadmap](#roadmap)
-- [📄 Citation](#citation)
-- [🔗 Related Projects](#related-works)
-- [⚖️ License](#license)
-- [🔐 Privacy](#privacy)
-
+<ul>
+  <li><a href="#news">📢 News</a></li>
+  <li><a href="#demo">🎬 Demo</a></li>
+  <li><a href="#why">🎯 Why LightMem-Ego</a></li>
+  <li><a href="#quick-start">🚀 Quick Start</a></li>
+  <li><a href="#workspace">🧠 Memory Workspace</a></li>
+  <li><a href="#scenarios">💬 What You Can Ask</a></li>
+  <li><a href="#architecture">🏗️ How It Works</a></li>
+  <li><a href="#results">📊 Results</a></li>
+  <li><a href="#comparison">🆚 How It Compares</a></li>
+  <li><a href="#repository-layout">📦 Repository Layout</a></li>
+  <li><a href="#roadmap">🗺️ Roadmap</a></li>
+  <li><a href="#citation">📄 Citation</a></li>
+  <li><a href="#related-works">🔗 Related Projects</a></li>
+  <li><a href="#license">⚖️ License</a></li>
+  <li><a href="#privacy">🔐 Privacy</a></li>
+</ul>
 </details>
 
 ---
 
-<span id="news"></span>
+<div id="news"></div>
 
 ## 📢 News
 
+- **[2026-12]** 🔌 **CUA MCP Server** — adds persistent, visually verifiable cross-task long-term memory for desktop Computer-Using Agents. See the [MCP guide](src/mcp/README.md).
+- **[2026-12]** 🧩 **Platform v2** — introduces a pluggable multi-harness platform and a redesigned Web **Playground** where you can switch agent harnesses, input sources, and models independently. See the [platform guide](src/backend/docs/platform_v2.md).
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) has been accepted to **AAAI 2027 Demo**!
-- **[2026-11]** 🖥️ The web workspace adds saved-video replay and uploads, a standalone memory browser, administrator-gated editing, and JSON/TXT memory import and JSON export. Online memory updates refine retrieval, timestamped evidence selection, and versioned publication. See the [frontend guide](src/clients/web/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
-- **[2026-09]** ✨ Multi-session support, online memory editing, and streaming answers land in the backend and web UI.
+- **[2026-11]** 🖥️ The web workspace adds **saved-video replay and uploads**, a standalone **memory browser**, administrator-gated **editing**, and JSON/TXT **memory import** and JSON **export**. Online **memory updates** refine retrieval, timestamped **evidence selection**, and versioned publication. See the [frontend guide](src/clients/web/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
+- **[2026-09]** ✨ **Multi-session** support, online memory **editing**, and streaming answers land in the backend and web UI.
 - **[2026-08]** 🎉🎉🎉 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) — the long-term memory engine behind this backend — has been accepted to **EMNLP 2026 Findings**!
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) is released on arXiv.
 - **[2026-07]** 📦 **v1.0.0 released** — [download the Rokid AI Glass APK](https://github.com/zjunlp/LightMem-Ego/releases/tag/v1.0.0) and reproduce the full stack with [Docker](https://github.com/zjunlp/LightMem-Ego/blob/main/deploy/DOCKER.md).
@@ -82,14 +87,11 @@
 
 ---
 
-<span id="demo"></span>
+<div id="demo"></div>
 
 ## 🎬 Demo
 
 Ask the glasses a question in the middle of your day, and get an answer grounded in what you actually saw and heard. Prefer typing? Join the same live session from the web page.
-
-> [!TIP]
-> **No hardware? Try it right now.** The [live web demo](https://lightmem-ego.zjukg.cn/) runs the full LightMem-Ego workflow in your browser — on a phone too, where it captures from the phone's own camera and microphone. No glasses, no local installation.
 
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><img src="./figs/demo_v2.gif" width="85%" alt="The glasses record; the user asks where a plastic bottle was placed; the answer comes back with the timestamped evidence"></a>
@@ -124,6 +126,11 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 </table>
 
 <div align="center">
+  <img src="./figs/web_platform_home.png" width="85%" alt="LightMem-Ego web platform home UI with Playground, Memory Studio, Scenarios, and Devices modules">
+  <br><b>Web platform UI</b> — Playground, Memory Studio, Scenarios, and Devices in one interface
+</div>
+
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./figs/feature_strip_v2_dark.png">
     <img src="./figs/feature_strip_v2.png" width="100%" alt="Runs on glasses and phones; self-hostable; timestamped evidence; three-tier memory">
@@ -134,102 +141,204 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 
 ---
 
-<span id="why"></span>
+<div id="why"></div>
 
 ## 🎯 Why LightMem-Ego
 
 - 🎥 **Always-on egocentric capture** — streams first-person camera frames and microphone audio from Rokid AI Glasses or a phone.
 - 🧠 **Three-tier memory** — a rolling *current* memory, *short-term* micro-events, and consolidated *long-term* episodes, routines, and preferences.
-- ⏱️ **One aligned timeline** — frames, audio chunks, ASR transcripts and metadata all share a single session timeline.
+- ⏱️ **Aligned multimodal timeline** — within each session, frames, audio chunks, ASR transcripts, and metadata share one unified timeline, with full multi-session support.
 - 🔍 **Memory-grounded answers** — every answer ships with the timestamped visual and transcript evidence behind it.
 - 🖥️ **Video and memory workspace** — replay saved videos, upload new ones, inspect memory graphs, and edit event descriptions with versioning and rollback. The pages share Chinese/English, light/dark themes, and font-size preferences.
 - 📂 **Portable text memories** — import JSON/TXT into a new queryable session and export individual memory records as JSON.
 - 👓 **Glasses and web, one session** — start capture on the glasses, keep asking from the web page in the same live session.
-- 🐳 **Self-hostable** — `docker compose up --build` brings up the web UI and the full backend worker pipeline.
+- 🧩 **Pluggable multi-harness platform** — decouples input sources (glasses, browser, videos), agent harnesses, and model backbones so researchers can plug in new memory algorithms or reproduce other papers without rebuilding capture, replay, or UI infrastructure.
+- 🔌 **MCP server for Computer-Using Agents (CUAs)** — ships a lightweight Model Context Protocol (`stdio` / `streamable-http`) server (`src/mcp/`) that gives desktop agents (`cua-driver`, `trycua/cua`, OpenSky, and generic MCP clients) persistent, workspace-isolated, visually verifiable long-term memory.
+- 🔒 **Privacy-first & self-hostable** — all captured media, transcripts, and memories stay on your own machine (`docker compose up --build`), and pointing `OPENAI_BASE_URL`, embeddings, and WhisperX ASR to local models enables a fully offline, zero-cloud-egress deployment. See [Privacy](#privacy) for production hardening.
 
 Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Ego covers all three — the system-by-system table is in [How It Compares](#comparison).
 
 ---
 
-<span id="quick-start"></span>
+<div id="quick-start"></div>
 
 ## 🚀 Quick Start
 
-See the [v2 platform guide (中文)](src/backend/docs/platform_v2.md) for the shared session API, EM²Mem Online, StreamHarness, direct model streaming and deployment.
+Choose your goal first:
 
-The [memory performance guide (中文)](src/backend/docs/memory_performance.md) covers offline benchmarks, cache limits and extension points.
+- **Run the interactive LightMem-Ego system**: follow [Docker](#docker) (recommended) or [Building from source](#building-from-source) below.
+- **Reproduce offline paper benchmarks**: see [`research/em2mem/README.md`](research/em2mem/README.md) for the EM²Mem benchmarks (EgoLifeQA, Ego-R1 Bench, Video-MME (L)) and the [Google Drive reproduction artifacts](https://drive.google.com/drive/folders/1YZCp8O7Sje-kh3mFpcwnzz19x0tUvELD) for the LightMem-Ego end-to-end evaluation dataset.
 
 > [!IMPORTANT]
-> The default EM²Mem stack uses an OpenAI-compatible LLM endpoint (base URL, API key, model names) and [Xfyun](https://www.xfyun.cn/) ASR credentials for speech. The default stack also expects `Qwen3-Embedding-4B` weights under `docker-data/models/`.
+> **Prerequisites**
+> - **LLM (required)**: an OpenAI-compatible **vision-capable LLM (VLM)** endpoint (base URL, API key, and model name).
+> - **Text embeddings (required)**: either use an API via `EM2MEM_TEXT_EMBED_BACKEND=openai` (zero local weights, CPU-only) **or** download `Qwen/Qwen3-Embedding-4B` into `docker-data/models/Qwen3-Embedding-4B/`. Note that `EM2MEM_TEXT_EMBED_BACKEND=openai` **reuses the same `OPENAI_BASE_URL` and `OPENAI_API_KEY` as the VLM**, so your endpoint must also support `/v1/embeddings` and `EM2MEM_TEXT_EMBED_MODEL` must be a model name offered by that provider (e.g., `text-embedding-3-small` on OpenAI-compatible relays, or `text-embedding-v3` / `text-embedding-v4` on Alibaba Cloud DashScope/Bailian when using `qwen3-vl-plus`). If your VLM endpoint does not serve `/v1/embeddings`, download `Qwen/Qwen3-Embedding-4B` locally instead.
+> - **Speech / ASR (optional)**: uses the [Xfyun](https://www.xfyun.cn/) **Offline Speech Transcription WebAPI (OST / 录音文件转写极速版, `ost-api.xfyun.cn`)** via `EM2MEM_XFYUN_APP_ID`, `EM2MEM_XFYUN_API_KEY`, and `EM2MEM_XFYUN_API_SECRET`. You can disable ASR first — video uploads, camera capture, visual/caption memory construction, and typed Q&A still work normally (without transcripts or voice-question transcription).
+> - **GPU & local weights (optional)**: only required for [visual retrieval](#visual-retrieval) or [local Qwen](#local-qwen).
 
 | Path | Setup | What it adds | GPU |
 | :--- | :--- | :--- | :---: |
-| 🌐 **[Live demo](https://lightmem-ego.zjukg.cn/)** | none | the full hosted workflow | — |
-| 🐳 **[Docker](#docker)** | Docker + your LLM endpoint | the standard self-hosted setup | no |
-| 👁 **[+ visual retrieval](#visual-retrieval)** | `--profile models` + VLM2Vec weights | frame-level visual matching | yes |
-| ⚡ **[+ local Qwen](#local-qwen)** | vLLM server on your GPU | lower first-token latency | yes |
+| 🐳 **[Docker (minimal)](#docker)** | Docker + VLM & embedding API | full self-hosted web UI + `M_cur`/`M_st`/`M_lt` | no |
+| 👁 **[+ visual retrieval](#visual-retrieval)** | `--profile models` + local weights | frame-level visual matching + local text embeddings | yes (NVIDIA) |
+| ⚡ **[+ local Qwen](#local-qwen)** | source deploy + vLLM on GPU | lower first-token latency (`Qwen/Qwen3.5-9B`) | yes (NVIDIA) |
 | 👓 **[Rokid glasses](#rokid-glasses)** | APK + any backend above | hands-free capture, HUD answers | no |
+| 🔌 **[CUA MCP server](#mcp-server)** | `src/mcp` + any backend above | cross-task memory tools for desktop CUA clients | no |
 
 > [!NOTE]
-> The last two are **independent add-ons**, not requirements. The plain Docker setup is what we run day to day — add visual retrieval when caption and transcript evidence is not enough, and local Qwen when a remote API feels slow.
+> Visual retrieval, local Qwen, Rokid glasses, and the CUA MCP server are all **independent add-ons**, not requirements. The plain Docker setup is what we run day to day — add visual retrieval when caption and transcript evidence is not enough, local Qwen when a remote API feels slow, and the MCP server to attach long-term memory to desktop agents.
 
-<span id="docker"></span>
+<div id="docker"></div>
 
-### 🐳 Docker
+### 🐳 Docker (recommended)
+
+Requires Docker Engine and **Docker Compose v2** (use `docker compose`, not legacy `docker-compose` v1).
 
 ```bash
 git clone https://github.com/zjunlp/LightMem-Ego.git
 cd LightMem-Ego
-cp deploy/.env.example .env     # LLM endpoint, keys, model names, Xfyun credentials
+cp deploy/.env.example .env
+```
+
+> [!WARNING]
+> **Edit the matching keys inside the `.env` copied from `deploy/.env.example` — do NOT replace the entire file with only the snippet below.** Clearing the file would lose required defaults such as `EM2MEM_VISUAL_BACKEND=mock` and `EM2MEM_AUTO_*=1`.
+
+Update these keys in `.env` for a **minimal (CPU-only, zero local weights)** setup:
+
+```bash
+# 1. OpenAI-compatible vision-capable LLM (all 4 can use the same VLM)
+OPENAI_API_KEY=your-api-key
+OPENAI_BASE_URL=https://your-openai-compatible-endpoint/v1
+EM2MEM_MEMORY_MODEL=gpt-4o-mini           # or gpt-4.1-mini, qwen3-vl-plus, etc.
+EM2MEM_QUERY_RESPOND_MODEL=gpt-4o-mini
+EM2MEM_MST_REFINE_MODEL=gpt-4o-mini
+EM2MEM_MST_EPISODIC_MODEL=gpt-4o-mini
+
+# 2. Text embeddings via API (reuses OPENAI_BASE_URL & OPENAI_API_KEY above;
+#    skip downloading Qwen3-Embedding-4B)
+EM2MEM_TEXT_EMBED_BACKEND=openai
+EM2MEM_TEXT_EMBED_MODEL=text-embedding-3-small   # DashScope: text-embedding-v3 / text-embedding-v4
+
+# 3. Speech ASR (optional, Xfyun OST / 录音文件转写极速版):
+#    fill these three credentials to enable speech transcription:
+# EM2MEM_XFYUN_APP_ID=your-app-id
+# EM2MEM_XFYUN_API_KEY=your-api-key
+# EM2MEM_XFYUN_API_SECRET=your-api-secret
+#    or disable ASR to test video/text workflows without an Xfyun account:
+EM2MEM_SKIP_ASR=1
+EM2MEM_STREAM_ASR_ENABLED=0
+EM2MEM_AUDIO_ASR_ENABLED=0
+```
+
+- All four `EM2MEM_*_MODEL` entries receive image frames, so they must support vision input (VLM).
+- `EM2MEM_TEXT_EMBED_BACKEND=openai` **reuses `OPENAI_BASE_URL` and `OPENAI_API_KEY`**, so make sure that endpoint supports `/v1/embeddings` and `EM2MEM_TEXT_EMBED_MODEL` matches a model name offered by that provider.
+- `deploy/.env.example` defaults to `EM2MEM_TEXT_EMBED_BACKEND=local` pointing to `/data/em2mem/models/Qwen3-Embedding-4B`; switching to `openai` avoids downloading local weights.
+- **Port conflict?** If `8080` or `8000` is already in use, change `FRONTEND_PORT` and `BACKEND_PORT` in `.env` (and update `EM2MEM_CORS_ORIGINS` if you access the backend directly).
+
+Start the stack:
+
+```bash
 docker compose up --build
 ```
 
 Open **http://localhost:8080**. The web container proxies `/api` to the backend, so no CORS setup is needed. The first build takes a few minutes.
 
-By default `EM2MEM_VISUAL_BACKEND=mock`, so retrieval runs on captions and transcripts. Current memory, short-term micro-events, long-term consolidation and evidence-grounded answers all behave as in the [demo](#demo) — only frame-level visual matching is off.
-
-<span id="visual-retrieval"></span>
-
-### 👁 Add visual retrieval (optional)
-
-Put `VLM2Vec-V2.0` and `Qwen3-Embedding-4B` under `docker-data/models/`, then start the model services:
+To stop the stack later (runtime data in `docker-data/` is preserved):
 
 ```bash
-docker compose --profile models up --build
+docker compose down
 ```
 
-Point the backend at them in `.env`:
+By default `EM2MEM_VISUAL_BACKEND=mock`, so retrieval runs on captions and transcripts. Current memory, short-term micro-events, long-term consolidation and evidence-grounded answers all behave as in the [demo](#demo) — only frame-level visual matching is off.
+
+> [!TIP]
+> **Remote servers & mobile browsers:** Browsers block camera and microphone access (`getUserMedia`) on non-`localhost` plain HTTP URLs (such as `http://<server-ip>:8080`). If you deploy on a remote GPU server, forward the port via SSH (`ssh -L 8080:127.0.0.1:8080 <user>@<server>`) and open `http://localhost:8080` on your laptop, or put HTTPS/TLS in front (required for mobile browsers).
+
+### ✅ Verify your setup
+
+1. **Check backend health:**
+   ```bash
+   curl http://localhost:8000/ping
+   # or through the web proxy:
+   curl http://localhost:8080/api/ping
+   ```
+   Expected JSON response:
+   ```json
+   {"status":"ok","message":"LightMem-Ego Platform API is running"}
+   ```
+   If something looks stuck, inspect container logs with `docker compose logs -f backend-api backend-workers`, or check the key worker logs in `docker-data/logs/` (Docker: `preprocess.log`, `memory.log`, `refine.log`, `query.log`) or `src/backend/logs/workers/` (source).
+2. **Zero-hardware end-to-end test (offline video):** open **http://localhost:8080/history-demo/**, upload a short test video (MP4/MOV/WebM/MKV/AVI, ≤ 95 MiB), and wait for memory and index construction to finish (typically tens of seconds to a couple of minutes for a short clip, depending on VLM API latency). Then ask a question — you should receive an answer with timestamped visual/transcript evidence. *(To test built-in samples right away without uploading, open **`/#/playground`**: `mock-vlm` works offline at zero API cost, whereas Gemini Live requires `GEMINI_API_KEY` and `StreamHarness` requires the optional external `streamharness` package.)*
+3. **Live browser capture test (optional):** open **http://localhost:8080/#/collect**, allow camera/microphone permission (requires `localhost`, SSH port forwarding, or HTTPS), start capture, and ask questions about the ongoing stream.
+4. **Inspect memory graphs:** open **http://localhost:8080/memories/** to browse episodic/semantic graphs and records.
+
+<div id="visual-retrieval"></div>
+
+### 👁 Add visual retrieval & local embeddings (optional, GPU)
+
+Requires an **NVIDIA GPU** with the **NVIDIA Container Toolkit** installed. Running both `VLM2Vec-V2.0` and `Qwen3-Embedding-4B` model containers together works best on a GPU with **≥ 24 GB VRAM**.
+
+> [!NOTE]
+> **Host CUDA / driver requirement:** `docker/model.Dockerfile` is built on `nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04`, so the host needs an NVIDIA driver compatible with **CUDA 13.0** (run `nvidia-smi` to verify the maximum CUDA version your driver supports — typically Linux driver **R580+ / ≥ 580**).
+
+Download the weights into `docker-data/models/`:
+
+```bash
+pip install -U huggingface_hub
+huggingface-cli download Qwen/Qwen3-Embedding-4B --local-dir docker-data/models/Qwen3-Embedding-4B
+huggingface-cli download VLM2Vec/VLM2Vec-V2.0 --local-dir docker-data/models/VLM2Vec-V2.0
+```
+
+*(If Hugging Face is slow in your network, prefix the commands with `HF_ENDPOINT=https://hf-mirror.com`.)*
+
+Point the backend at the Compose model services in `.env` (keep `EM2MEM_VLM2VEC_EMBED_URL=http://vlm2vec:18091` and `EM2MEM_TEXT_EMBED_URL=http://text-embedding:18096`):
 
 ```bash
 EM2MEM_VISUAL_BACKEND=remote
 EM2MEM_TEXT_EMBED_BACKEND=remote
 ```
 
-On a GPU host, add the override so the workers get the GPU as well:
+Start the stack with the GPU model services:
+
+```bash
+docker compose --profile models up --build
+```
+
+This runs `vlm2vec` and `text-embedding` on the GPU while `backend-workers` stays CPU-only (recommended default for GPU hosts). If you also need GPU access directly inside `backend-workers`, add the GPU override:
 
 ```bash
 docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build
 ```
 
-This needs the NVIDIA Container Toolkit and model directories matching the paths in `.env` — see [`deploy/DOCKER.md`](deploy/DOCKER.md) for details.
+Model directories must match the paths in `.env` — see [`deploy/DOCKER.md`](deploy/DOCKER.md) for details.
 
-<span id="local-qwen"></span>
+<div id="local-qwen"></div>
 
-### ⚡ Local Qwen for lower latency (optional)
+### ⚡ Local Qwen3.5-9B for lower latency (optional, GPU, source deployment)
 
-This is where a GPU helps most. Every memory write and every answer otherwise round-trips to a remote API; serving the LLM locally cuts first-token latency noticeably. The scripts build an isolated vLLM environment and switch the backend onto it:
+These helper scripts apply to **Linux GPU source deployments** (not inside the Docker backend container).
+
+> [!IMPORTANT]
+> - **Still requires a remote API:** the `local-qwen35` profile **only serves the answer-generation (query-response) LLM locally** to cut first-token latency. Memory construction, short-term refinement, and retrieval still call your remote OpenAI-compatible endpoint, so `OPENAI_API_KEY` and `OPENAI_BASE_URL` remain required.
+> - **VRAM requirement:** serving `Qwen/Qwen3.5-9B` via vLLM (`--max-model-len 16384`, `--gpu-memory-utilization 0.94`) requires a **dedicated NVIDIA GPU with ≥ 24 GB VRAM** (e.g., RTX 3090 / 4090 / A100). If sharing a GPU with other processes or workers, lower `EM2MEM_LOCAL_LLM_GPU_MEMORY_UTILIZATION` in `src/backend/.env` to avoid OOM.
+
+The scripts create an isolated `.venv_vllm` environment, download `Qwen/Qwen3.5-9B` from ModelScope into `src/backend/models/Qwen3.5-9B`, and default to GPU 2 (`EM2MEM_LOCAL_LLM_CUDA_VISIBLE_DEVICES=2` — change it to a free GPU ID in `src/backend/.env`, e.g. `0` on a single-GPU machine). After downloading, update `EM2MEM_LOCAL_LLM_MODEL_PATH` in `src/backend/.env` from `/path/to/Qwen3.5-9B` to `models/Qwen3.5-9B` (or your actual downloaded path).
 
 ```bash
 cd src/backend
-scripts/setup_local_qwen35_env.sh
-scripts/download_local_qwen35_model.sh
-scripts/select_llm_profile.sh local-qwen35
-scripts/stop_server_and_workers.sh --keep-api --force
+bash scripts/setup_local_qwen35_env.sh
+bash scripts/download_local_qwen35_model.sh
+# Update EM2MEM_LOCAL_LLM_MODEL_PATH=models/Qwen3.5-9B in src/backend/.env
+bash scripts/select_llm_profile.sh local-qwen35
+# If workers are already running, restart them; otherwise run bash scripts/start_api.sh first:
+bash scripts/stop_server_and_workers.sh --keep-api --force
+bash scripts/start_online_all_workers.sh
+# Smoke test:
+bash scripts/local_qwen35_health.sh
+.venv/bin/python scripts/smoke_test_local_qwen35.py
 ```
 
-Details and the smoke test: [`src/backend/README.md`](src/backend/README.md).
+Details and configuration: [`src/backend/README.md`](src/backend/README.md) and [`src/backend/DEPLOYMENT.md`](src/backend/DEPLOYMENT.md).
 
-<span id="rokid-glasses"></span>
+<div id="rokid-glasses"></div>
 
 ### 👓 Rokid AI Glasses
 
@@ -248,52 +357,101 @@ cd src/clients/glasses/rokid
 
 Set `API_BASE_URL` in [`LightMemEgoConfig.kt`](src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) to your own backend — it points at our demo server by default. Details: [`src/clients/glasses/rokid/README.md`](src/clients/glasses/rokid/README.md).
 
-### Building from source
+<div id="mcp-server"></div>
+
+### 🔌 CUA MCP Server for desktop agents (optional)
+
+Give Computer-Using Agents (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or any MCP client) persistent, workspace-isolated, visually verifiable memory (`M_cur → M_st → M_lt`) across tasks. High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), while `lightmem_mcp` exposes **8 lightweight MCP tools** (`start_memory_session`, `record_observation`, `finish_memory_session`, `get_memory_build_status`, `search_screen_memory`, `get_recent_events`, `get_semantic_routines`, and `get_evidence_frames`) over `stdio` or `streamable-http` with signed, session-scoped `evidence_refs`.
+
+```bash
+cd src/mcp
+pip install -e .
+# Local stdio transport (recommended for desktop CUA clients):
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
+  python -m lightmem_mcp --transport stdio
+# Or remote streamable-http transport:
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
+  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765
+```
+
+Client configs, dual-MCP demos, and deterministic cross-task trajectory replay benchmark: [`src/mcp/README.md`](src/mcp/README.md).
+
+<div id="building-from-source"></div>
+
+### Building from source (without Docker)
+
+The source helper scripts (`scripts/*.sh`) are Linux/macOS bash scripts; on Windows, use [Docker](#docker) or WSL2. Start the **Backend** first, then the **Web frontend**.
 
 <details>
-<summary><b>Web frontend</b> (Node.js + npm)</summary>
-
-```bash
-cd src/clients/web
-npm install
-npm run dev
-```
-
-Point it at your backend by creating `src/clients/web/.env.local`:
-
-```bash
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
-
-Details: [`src/clients/web/README.md`](src/clients/web/README.md)
-
+<summary><b>1. Backend</b> (Python 3.10+, ffmpeg/ffprobe)</summary>
+<pre><code>cd src/backend
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install --upgrade pip &amp;&amp; python -m pip install -e .
+cp .env.example .env</code></pre>
+<p><b>Important:</b> unlike <code>deploy/.env.example</code>, <code>src/backend/.env.example</code> defaults to local GPU <code>whisperx</code> ASR, <code>EM2MEM_VISUAL_BACKEND=remote</code>, placeholder <code>/path/to/...</code> model paths, and <code>start_online_all_workers.sh</code> pins workers to GPUs 0–3 by default. <b>Edit the matching keys in <code>src/backend/.env</code> — do NOT overwrite the entire file with only the snippet below.</b></p>
+<p>For a minimal CPU / API-only run using just <code>pip install -e .</code>, update these keys in <code>src/backend/.env</code>:</p>
+<pre><code>OPENAI_API_KEY=your-api-key
+OPENAI_BASE_URL=https://your-openai-compatible-endpoint/v1
+EM2MEM_MEMORY_MODEL=gpt-4o-mini
+EM2MEM_QUERY_RESPOND_MODEL=gpt-4o-mini
+EM2MEM_MST_REFINE_MODEL=gpt-4o-mini
+EM2MEM_MST_EPISODIC_MODEL=gpt-4o-mini
+EM2MEM_VISUAL_BACKEND=mock
+# Text embeddings reuse OPENAI_BASE_URL &amp; OPENAI_API_KEY above
+EM2MEM_TEXT_EMBED_BACKEND=openai
+EM2MEM_TEXT_EMBED_MODEL=text-embedding-3-small   # DashScope: text-embedding-v3 / text-embedding-v4
+# ASR (optional, Xfyun OST / 录音文件转写极速版): fill credentials and set backend=xfyun,
+# EM2MEM_XFYUN_APP_ID=your-app-id
+# EM2MEM_XFYUN_API_KEY=your-api-key
+# EM2MEM_XFYUN_API_SECRET=your-api-secret
+# or disable ASR &amp; skip WhisperX preload to test video/text first:
+EM2MEM_SKIP_ASR=1
+EM2MEM_STREAM_ASR_ENABLED=0
+EM2MEM_AUDIO_ASR_ENABLED=0
+EM2MEM_STREAM_ASR_BACKEND=xfyun
+EM2MEM_AUDIO_ASR_BACKEND=xfyun
+EM2MEM_WHISPERX_PRELOAD=0</code></pre>
+<p><b>GPU &amp; port selection:</b> on a single-GPU host or a shared multi-GPU server (e.g. if GPU 0 is busy), override the worker GPU IDs in <code>src/backend/.env</code>: <code>EM2MEM_ASR_CUDA_VISIBLE_DEVICES</code>, <code>EM2MEM_STREAM_ASR_CUDA_VISIBLE_DEVICES</code>, <code>EM2MEM_TEXT_EMBED_CUDA_VISIBLE_DEVICES</code>, and <code>EM2MEM_QUERY_CUDA_VISIBLE_DEVICES</code> (e.g. all <code>0</code> on a single-GPU machine, or free GPU IDs on a shared host). If port <code>8000</code> is occupied, set <code>EM2MEM_API_PORT</code> in <code>src/backend/.env</code> and pass <code>LIGHTMEM_BACKEND_URL=http://127.0.0.1:&lt;port&gt;</code> when starting Vite.</p>
+<p>Start the API and workers (both scripts launch background daemons and write logs to <code>src/backend/logs/</code>):</p>
+<pre><code>bash scripts/start_api.sh
+bash scripts/start_online_all_workers.sh
+python -m scripts.monitor_online_pipeline --watch   # healthy workers show status=ready, pid=True, last_error=-
+bash scripts/stop_server_and_workers.sh             # stop all</code></pre>
+<p>Details: <a href="src/backend/README.md"><code>src/backend/README.md</code></a> and <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>.</p>
 </details>
 
 <details>
-<summary><b>Backend</b> (Python 3.10+, ffmpeg/ffprobe)</summary>
-
-```bash
-cd src/backend
-python -m venv .venv && source .venv/bin/activate
-python -m pip install --upgrade pip && python -m pip install -e .
-cp .env.example .env            # configure model paths and API credentials
-scripts/start_api.sh
-scripts/start_online_all_workers.sh
-```
-
-Details: [`src/backend/README.md`](src/backend/README.md) and [`DEPLOYMENT.md`](src/backend/DEPLOYMENT.md).
-
+<summary><b>2. Web frontend</b> (Node.js 20+ and npm)</summary>
+<pre><code>cd src/clients/web
+npm ci
+npm run dev</code></pre>
+<p>Open the URL Vite prints (default <code>http://localhost:5173</code>). Vite already proxies <code>/api</code> to <code>http://127.0.0.1:8000</code> by default (run <code>LIGHTMEM_BACKEND_URL=http://127.0.0.1:8001 npm run dev</code> to target another backend port).</p>
+<p>To call the backend directly without the dev proxy, create <code>src/clients/web/.env.local</code> and ensure <code>EM2MEM_CORS_ORIGINS</code> in <code>src/backend/.env</code> allows <code>http://localhost:5173</code>:</p>
+<pre><code>VITE_API_BASE_URL=http://127.0.0.1:8000</code></pre>
+<p>Details: <a href="src/clients/web/README.md"><code>src/clients/web/README.md</code></a></p>
 </details>
+
+### 📚 Further platform & research guides
+
+- [v2 platform guide](src/backend/docs/platform_v2.md) — shared session API, EM²Mem Online, StreamHarness, direct model streaming (Gemini Live), and deployment.
+- [Memory performance guide (中文)](src/backend/docs/memory_performance.md) — offline benchmarks, cache limits, and extension points.
 
 ---
 
-<span id="workspace"></span>
+<div id="workspace"></div>
 
 ## 🧠 Memory Workspace
 
 An answer is only as good as the memory behind it, so the web UI ships a memory workspace: the same sessions, opened up — so you can see what was stored, fix what is wrong, and move memory in and out.
 
 One Web build serves the four modules on Home and two direct links to memory and replay. See the [Harness and deployment guide](src/backend/docs/platform_v2.md).
+
+> [!TIP]
+> **Which page should I open first?**
+> - **Live browser camera/mic capture & Q&A:** open **`/#/collect`**.
+> - **Upload or replay a saved video:** open **`/history-demo/`**.
+> - **Standalone memory archive (graphs, editing, JSON/TXT import/export):** open **`/memories/`**. *(By contrast, **`/#/memory`** shows active Playground sessions side-by-side with the archived catalog.)*
+> - **Try built-in samples or compare backends:** open **`/#/playground`**. A **Harness** is simply a pluggable runtime/memory strategy (e.g., `em2mem_online` for LightMem-Ego's three-tier memory pipeline, or direct model streaming such as Gemini Live); the **cockpit** preset in `/#/scenarios` is an optional multi-view simulated driving demo. Note that `mock-vlm` works offline at zero API cost, whereas **Gemini Live** requires `GEMINI_API_KEY` and **StreamHarness** requires the optional external `streamharness` package.
 
 | Page | Use it to |
 | :--- | :--- |
@@ -314,7 +472,7 @@ One Web build serves the four modules on Home and two direct links to memory and
 - 🎨 **Reads the way you like** — light and dark themes, English or 中文, and three text sizes, remembered per browser on every page.
 
 > [!NOTE]
-> Administrator mode unlocks editing controls in the browser tab. Backend editability, version, and idempotency checks still apply.
+> Administrator mode unlocks editing controls in the browser tab (default local code: `lightmem-admin`, configurable via `window.__LIGHTMEM_ADMIN_CODE__`). Backend editability, version, and idempotency checks still apply.
 
 <div align="center">
   <picture>
@@ -367,7 +525,7 @@ and task states.
 
 ---
 
-<span id="scenarios"></span>
+<div id="scenarios"></div>
 
 ## 💬 What You Can Ask
 
@@ -381,7 +539,7 @@ and task states.
 
 ---
 
-<span id="architecture"></span>
+<div id="architecture"></div>
 
 ## 🏗️ How It Works
 
@@ -409,9 +567,34 @@ The backend divides each session into short event anchors and stores multimodal 
 
 *EM²Mem in one picture. A video is segmented into 30-second event anchors, and each anchor becomes a memory cell holding dense captions, transcripts, keyframes, and metadata. Episodic and semantic graphs link those cells, and retrieval reads grounded evidence from them instead of re-aligning raw fragments at query time.*
 
+### 🧩 Pluggable Platform Architecture (v2)
+
+The refactored Platform v2 turns LightMem-Ego from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
+
+```text
+Clients (Rokid Glasses / Web / Video / CUA MCP)
+    ─► Unified Protocols & Ingress   (src/protocols/, ingress/)
+    ─► Session Services & Registries (services/, registries/, configs/)
+    ─► Pluggable Agent Harness       (em2mem_online | api_stream | external entry-point plugins)
+    ─► Model Backbones               (OpenAI-compatible VLMs / local vLLM / Gemini Live)
+    ─► Unified Events & Memory Workspace
+```
+
+- **Reproduce & integrate other papers without rebuilding an app:** implement the Python `Harness` contract ([`src/backend/contracts/harness.py`](src/backend/contracts/harness.py)), or register an external package via `[project.entry-points."lightmem_ego.harnesses"]`, to reuse live camera/glasses capture, video replay, unified observation ingress, SSE/WebSocket streaming, and the memory UI directly.
+- **Fair, side-by-side evaluation in Playground:** independently select **Agent Harness**, **Input Source**, and **Model** on the exact same video or live feed, while the UI dynamically adapts controls and capability badges from `GET /v2/capabilities`.
+- **Config-driven model & profile registry:** register new OpenAI-compatible VLMs, local vLLM servers, or native streaming models in [`configs/models/default_models.yaml`](configs/models/default_models.yaml) and [`configs/profiles/`](configs/profiles/) without changing routing or frontend code.
+
+<div align="center">
+  <img src="./figs/web_playground.jpg" width="95%" alt="LightMem-Ego Playground UI with independent Agent Harness, Input Source, and Model selectors plus dynamic capability badges">
+</div>
+
+*The Playground workspace: switch Agent Harness, Input Source, and Model independently on the same video or live stream, with dynamic capability badges (`Visual understanding`, `Memory QA`, `Event retrieval`, `Memory editing`) driven by the selected backend.*
+
+See [`src/backend/docs/platform_v2.md`](src/backend/docs/platform_v2.md) for the full extension contract, plugin entry-points, and API reference.
+
 ---
 
-<span id="results"></span>
+<div id="results"></div>
 
 ## 📊 Results
 
@@ -480,7 +663,7 @@ EM²Mem moves multimodal alignment and graph organization into offline memory co
 
 ---
 
-<span id="comparison"></span>
+<div id="comparison"></div>
 
 ## 🆚 How It Compares
 
@@ -504,21 +687,24 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 
 ---
 
-<span id="repository-layout"></span>
+<div id="repository-layout"></div>
 
 ## 📦 Repository Layout
 
 | Path | What's inside | Docs |
 | :--- | :--- | :--- |
+| [`configs/`](configs/) | Declarative model, harness, device, and profile registries (`models/`, `harnesses/`, `devices/`, `profiles/`, `app.yaml`) | [`default_models.yaml`](configs/models/default_models.yaml) |
+| [`src/protocols/`](src/protocols/) | Cross-client observation, session, and event protocol schemas | — |
+| [`src/backend/`](src/backend/) | Platform v2 FastAPI service (`api/`, `ingress/`, `services/`, `registries/`, `contracts/`, `harnesses/`, `storage/`) and EM²Mem Online workers | [README](src/backend/README.md) · [Platform v2](src/backend/docs/platform_v2.md) |
+| [`src/clients/web/`](src/clients/web/) | Web platform UI (Home, Playground, Memory Studio, Scenarios, Devices, replay/uploads, graphs, editing, import/export) | [README](src/clients/web/README.md) |
 | [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Android app for Rokid AI Glasses (Kotlin, Jetpack Compose, CameraX) | [README](src/clients/glasses/rokid/README.md) |
-| [`src/clients/web/`](src/clients/web/) | Web pages for capture, replay/uploads, QA, graphs, memory management, and import/export | [README](src/clients/web/README.md) |
-| [`src/backend/`](src/backend/) | FastAPI service and workers for ASR, memory construction, retrieval, QA, versioned editing, and import/export | [README](src/backend/README.md) |
+| [`src/mcp/`](src/mcp/) | CUA MCP server (`lightmem_mcp`), `DesktopCaptureBridge`, client configs, and cross-task demos | [README](src/mcp/README.md) |
 | [`research/em2mem/`](research/em2mem/) | Offline EM²Mem research implementation, preprocessing, and evaluation code | [README](research/em2mem/README.md) |
 | [`compose.yaml`](compose.yaml), [`deploy/`](deploy/) | Docker Compose stack and deployment notes | [DOCKER.md](deploy/DOCKER.md) |
 
 ---
 
-<span id="roadmap"></span>
+<div id="roadmap"></div>
 
 ## 🗺️ Roadmap
 
@@ -531,7 +717,7 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 
 ---
 
-<span id="citation"></span>
+<div id="citation"></div>
 
 ## 📄 Citation
 
@@ -559,7 +745,7 @@ The long-term memory tier (`M_lt`) of the backend is built by **EM²Mem**, which
 
 ---
 
-<span id="related-works"></span>
+<div id="related-works"></div>
 
 ## 🔗 Related Projects
 
@@ -571,7 +757,7 @@ This repository belongs to the ZJUNLP **LightMem** series, which targets context
 
 ---
 
-<span id="acknowledgements"></span>
+<div id="acknowledgements"></div>
 
 ## 🙏 Acknowledgements
 
@@ -579,7 +765,7 @@ LightMem-Ego builds on the broader line of work on memory-augmented agents, egoc
 
 ---
 
-<span id="license"></span>
+<div id="license"></div>
 
 ## ⚖️ License
 
@@ -587,7 +773,7 @@ Released under the [MIT License](LICENSE).
 
 ---
 
-<span id="privacy"></span>
+<div id="privacy"></div>
 
 ## 🔐 Privacy
 
@@ -595,7 +781,7 @@ LightMem-Ego processes camera frames, microphone audio, transcripts, and generat
 
 ---
 
-<span id="star-history"></span>
+<div id="star-history"></div>
 
 ## ⭐ Star History
 

@@ -258,6 +258,6 @@ else
   echo "[start_online_all_workers] Visual embedding worker: disabled by EM2MEM_AUTO_VISUAL_EMBEDDING=0"
 fi
 start_worker memory bash scripts/start_online_memory_worker.sh
-CUDA_VISIBLE_DEVICES=0 start_worker query bash scripts/start_online_query_worker.sh
+CUDA_VISIBLE_DEVICES="${EM2MEM_QUERY_CUDA_VISIBLE_DEVICES:-0}" start_worker query bash scripts/start_online_query_worker.sh
 
 echo "[start_online_all_workers] started. Monitor with: python -m scripts.monitor_online_pipeline --watch"

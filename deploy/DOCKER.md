@@ -1,30 +1,32 @@
-# Docker 复现说明
+# Docker Reproduction Guide
 
-## 1. 准备环境
+**English** · [简体中文](DOCKER_zh.md)
 
-安装 Docker Engine 和 Docker Compose Plugin。首次运行前复制配置：
+## 1. Prepare the Environment
+
+Install Docker Engine and the Docker Compose plugin (v2). Copy the example environment file before your first run:
 
 ```bash
 cp deploy/.env.example .env
 ```
 
-然后在 `.env` 中填写自己的 OpenAI 兼容接口地址、API Key 和模型名。
+Edit `.env` with your OpenAI-compatible base URL, API key, and model names.
 
-镜像不包含任何密钥、用户录音录像或模型权重。`MODEL_DIR` 指向的目录只会以只读方式挂载到容器。
+Images contain no secrets, user recordings, or model weights. The directory pointed to by `MODEL_DIR` is mounted read-only into containers.
 
-## 2. 启动网页和后端
+## 2. Start the Web UI and Backend
 
 ```bash
 docker compose up --build
 ```
 
-打开 <http://localhost:8080>。API 通过网页容器的 `/api` 路径代理到后端，因此通常不需要额外配置浏览器跨域。
+Open <http://localhost:8080>. API requests are proxied through `/api` on the web container, so no extra CORS configuration is normally needed.
 
-## 3. 模型服务
+## 3. Model Services
 
-默认配置使用远程 LLM，视觉 embedding 使用 `mock`，文本 embedding 使用 `local`，这样没有模型时也不会在启动阶段等待不存在的服务。要运行完整的文本和视觉检索，需要提供自己的模型：
+The default template uses a remote LLM, `mock` visual embeddings, and `local` text embeddings so startup does not wait for unavailable services. To run full text and visual retrieval, supply your own model weights:
 
-默认后端镜像安装 CPU 版 PyTorch，不会下载 CUDA 运行库；GPU 推理由 `models` profile 中的独立模型服务负责。
+The default backend image installs CPU-only PyTorch and does not pull CUDA runtimes; GPU inference is handled by the separate model-service containers in the `models` profile.
 
 ```text
 docker-data/models/
@@ -32,45 +34,45 @@ docker-data/models/
 └── VLM2Vec-V2.0/
 ```
 
-启动 Compose 中的 GPU 模型服务：
+Start the Compose GPU model services:
 
 ```bash
 docker compose --profile models up --build
 ```
 
-模型服务 profile 会启动 `vlm2vec` 和 `text-embedding` 两个容器。启用它们时，把 `.env` 中的 `EM2MEM_TEXT_EMBED_BACKEND` 改为 `remote`、`EM2MEM_VISUAL_BACKEND` 改为 `remote`，并保留对应的 Compose 服务地址；随后 `backend-workers` 会通过 Compose 服务名访问它们。
+The `models` profile launches `vlm2vec` and `text-embedding`. When enabling them, set `EM2MEM_TEXT_EMBED_BACKEND=remote` and `EM2MEM_VISUAL_BACKEND=remote` in `.env` while keeping the corresponding Compose service URLs; `backend-workers` will reach them by Compose service name.
 
-需要同时让后端 worker 使用 NVIDIA GPU 时，使用 GPU 覆盖配置：
+To also expose an NVIDIA GPU inside `backend-workers`, layer the GPU override file:
 
 ```bash
 docker compose -f compose.yaml -f compose.gpu.yaml --profile models up --build
 ```
 
-这要求宿主机安装 NVIDIA Container Toolkit，并且模型目录结构与 `.env` 中的路径一致。也可以不启动这些容器，直接把 `EM2MEM_TEXT_EMBED_URL` 或 `EM2MEM_VLM2VEC_EMBED_URL` 改成自己的远程服务地址。
+This requires the NVIDIA Container Toolkit on the host and a model directory layout matching `.env`. Alternatively, skip these containers and point `EM2MEM_TEXT_EMBED_URL` or `EM2MEM_VLM2VEC_EMBED_URL` to your own remote endpoints.
 
-ASR 默认使用讯飞（Xfyun）WebAPI，不使用 WhisperX 模型。请在本地未提交的 `.env` 中填写自己的 `EM2MEM_XFYUN_APP_ID`、`EM2MEM_XFYUN_API_KEY` 和 `EM2MEM_XFYUN_API_SECRET`；这些凭据不会写入镜像或 Git。录制视频、音频窗口、实时流和语音提问的 ASR 后端均由对应的 `*_ASR_BACKEND=xfyun` 配置控制。
+ASR defaults to the Xfyun WebAPI rather than WhisperX. Provide your own `EM2MEM_XFYUN_APP_ID`, `EM2MEM_XFYUN_API_KEY`, and `EM2MEM_XFYUN_API_SECRET` in your untracked local `.env`; credentials are never baked into images or Git. Video preprocessing, rolling audio windows, realtime streams, and voice questions are all controlled by their corresponding `*_ASR_BACKEND=xfyun` settings.
 
-Docker 镜像不需要安装 WhisperX 依赖，也不包含任何 ASR 模型权重。若未填写讯飞凭据，容器仍可启动，但处理需要转写的音视频任务时会报告缺少凭据。讯飞 WebAPI 需要宿主机能够访问其 HTTPS 服务。
+The Docker image does not install WhisperX dependencies or bundle ASR weights. Without Xfyun credentials the containers still start, but audio/video tasks requiring transcription will report missing credentials. Xfyun WebAPI requires outbound HTTPS access from the host.
 
-## 4. 实时流（可选）
+## 4. Live Streaming (Optional)
 
-只有使用 RTMP/WebRTC 时才启动 SRS：
+Start SRS only if you need RTMP/WebRTC ingest:
 
 ```bash
 docker compose --profile live up --build
 ```
 
-生产环境仍需在 Docker 外配置 HTTPS、域名、访问控制和防火墙。
+Production deployments still require HTTPS, a domain, access control, and firewall rules outside Docker.
 
-## 5. 数据持久化
+## 5. Data Persistence
 
-运行时数据位于 `docker-data/`：
+Runtime data is stored under `docker-data/`:
 
-- `sessions/`：音视频、记忆和索引
-- `tasks/`：异步任务队列
-- `tasks-aborted/`：被取消或清理的任务记录
-- `runtime/`：worker 状态
-- `logs/`：API 和 worker 日志
-- `models/`：宿主机提供的模型权重
+- `sessions/`: media, memories, and indexes
+- `tasks/`: asynchronous task queues
+- `tasks-aborted/`: canceled or cleaned-up task records
+- `runtime/`: worker status
+- `logs/`: API and worker logs
+- `models/`: host-provided model weights
 
-删除容器不会删除这些目录。请把它们加入备份和隐私管理范围。
+Removing containers does not delete these directories. Include them in your backup and privacy management policies.
