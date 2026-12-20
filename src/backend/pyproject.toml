@@ -7,7 +7,7 @@ name = "em2mem-online-server"
 version = "0.1.0"
 description = "Online long-video and realtime multimodal memory QA server."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 license = { text = "MIT" }
 dependencies = [
   "fastapi==0.136.3",
