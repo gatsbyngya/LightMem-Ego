@@ -20,9 +20,11 @@
 
 <p align="center">
   <a href="#quick-start"><b>🚀 Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#documentation"><b>📚 Documentation</b></a> &nbsp;·&nbsp;
+  <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a> &nbsp;·&nbsp;
+  <a href="research/README.md"><b>🔬 Research &amp; Results</b></a> &nbsp;·&nbsp;
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><b>🎬 Watch the Demo</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 Glasses APK</b></a> &nbsp;·&nbsp;
-  <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a>
+  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 Glasses APK</b></a>
 </p>
 
 <p align="center">
@@ -43,34 +45,22 @@
   <b>LightMem-Ego</b> is the end-to-end system; its long-term tier (<code>M_lt</code>) is powered by <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a> (EMNLP 2026 Findings), part of the ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> project family.
 </p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/research_strip_dark.png">
-    <img src="./figs/research_strip.png" width="88%" alt="EM²Mem versus the strongest baseline: 76.8 Video-MME (L), 67.7 Ego-R1 Bench, 66.0 EgoLifeQA, 4.67 times faster per query">
-  </picture>
-</div>
+---
 
-<details open>
-<summary><b>📑 Table of contents</b></summary>
-<ul>
-  <li><a href="#news">📢 News</a></li>
-  <li><a href="#demo">🎬 Demo</a></li>
-  <li><a href="#why">🎯 Why LightMem-Ego</a></li>
-  <li><a href="#scenarios">💬 What You Can Ask</a></li>
-  <li><a href="#quick-start">🚀 Quick Start</a></li>
-  <li><a href="#mcp-server">🔌 CUA MCP Server</a></li>
-  <li><a href="#workspace">🧠 Memory Workspace</a></li>
-  <li><a href="#architecture">🏗️ How It Works</a></li>
-  <li><a href="#results">📊 Results</a></li>
-  <li><a href="#comparison">🆚 How It Compares</a></li>
-  <li><a href="#repository-layout">📦 Repository Layout</a></li>
-  <li><a href="#roadmap">🗺️ Roadmap</a></li>
-  <li><a href="#citation">📄 Citation</a></li>
-  <li><a href="#related-works">🔗 Related Projects</a></li>
-  <li><a href="#license">⚖️ License</a></li>
-  <li><a href="#privacy">🔐 Privacy</a></li>
-</ul>
-</details>
+<div id="documentation"></div>
+
+## 📚 Documentation
+
+Navigate directly to the guide you need:
+
+| Topic | Guide | What's inside |
+| :--- | :--- | :--- |
+| **Quick Start & Deployment** | [Quick Start](#quick-start) · [Docker Guide](deploy/DOCKER.md) | Minimal CPU Docker setup, verification, source build, optional visual retrieval & local Qwen3.5-9B |
+| **CUA MCP Server** | [Overview](#mcp-server) · [`src/mcp/README.md`](src/mcp/README.md) | Persistent, visually verifiable cross-task memory for desktop Computer-Using Agents |
+| **Scenarios** | [Rokid AI Glasses](docs/scenarios/glasses.md) | Hardware APK / source build, controls, and web companion mode for glasses |
+| **Memory Management** | [Memory Workspace](docs/memory_workspace.md) · [Import / Export](src/backend/docs/memory_import_export.md) | Web UI routes, episodic/semantic graphs, versioned editing & rollback, JSON/TXT import/export |
+| **Research & Benchmarks** | [Research Overview](research/README.md) · [EM²Mem](research/em2mem/README.md) · [StreamHarness](research/streamharness/README.md) | System design, EM²Mem architecture figure, pluggable platform, experimental results, comparison table, reproduction |
+| **Platform & Developer Docs** | [Platform v2 & Harnesses](src/backend/docs/platform_v2.md) · [Backend](src/backend/README.md) · [Web Frontend](src/clients/web/README.md) | Unified session API, Harness plugins, backend config, frontend workflows |
 
 ---
 
@@ -81,7 +71,7 @@
 - **[2026-12]** 🔌 **CUA MCP Server** — adds persistent, visually verifiable cross-task long-term memory for desktop Computer-Using Agents. See the [MCP guide](src/mcp/README.md).
 - **[2026-12]** 🧩 **Modular Platform Refactor** — refactors the system into a pluggable multi-harness platform with a redesigned Web **Playground** where you can switch agent harnesses, input sources, and models independently. See the [platform guide](src/backend/docs/platform_v2.md).
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) has been accepted to **AAAI 2027 Demo**!
-- **[2026-11]** 🖥️ The web workspace adds **saved-video replay and uploads**, a standalone **memory browser**, administrator-gated **editing**, and JSON/TXT **memory import** and JSON **export**. Online **memory updates** refine retrieval, timestamped **evidence selection**, and versioned publication. See the [frontend guide](src/clients/web/README.md) and [backend update notes](src/backend/docs/online_memory_upgrade.md).
+- **[2026-11]** 🖥️ The web workspace adds **saved-video replay and uploads**, a standalone **memory browser**, administrator-gated **editing**, and JSON/TXT **memory import** and JSON **export**. Online **memory updates** refine retrieval, timestamped **evidence selection**, and versioned publication. See the [Memory Workspace guide](docs/memory_workspace.md), [frontend guide](src/clients/web/README.md), and [backend update notes](src/backend/docs/online_memory_upgrade.md).
 - **[2026-09]** ✨ **Multi-session** support, online memory **editing**, and streaming answers land in the backend and web UI.
 - **[2026-08]** 🎉🎉🎉 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) — the long-term memory engine behind this backend — has been accepted to **EMNLP 2026 Findings**!
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) is released on arXiv.
@@ -109,36 +99,16 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
   &nbsp;&nbsp;<a href="https://www.bilibili.com/video/BV1oANw62EA3/"><picture><source media="(prefers-color-scheme: dark)" srcset="./figs/watch_bilibili_dark.png"><img src="./figs/watch_bilibili.png" height="34" alt="Watch the full demo on Bilibili"></picture></a>
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <img src="./src/clients/glasses/rokid/assets/glass_1_01.png" width="250" alt="Asking a question on Rokid AI Glasses">
-      <br><b>Hands-free on Rokid AI Glasses</b><br>Ask by voice or preset question
-    </td>
-    <td align="center" width="50%">
-      <img src="./src/clients/glasses/rokid/assets/demo_slide7_cropped_for_emnlp_01.png" width="250" alt="Memory-grounded answer over a real-world scene">
-      <br><b>Answers grounded in memory</b><br>Timestamps + visual evidence
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <img src="./src/clients/glasses/rokid/assets/frontend_rokid.png" width="620" alt="Asking typed questions about the same live session from the web">
-      <br><b>Same session on the web</b><br>Type questions when speaking isn't convenient
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-  <img src="./figs/web_platform_home.png" width="85%" alt="LightMem-Ego web platform home UI with Playground, Memory Studio, Scenarios, and Devices modules">
-  <br><b>Web platform UI</b> — Playground, Memory Studio, Scenarios, and Devices in one interface
-</div>
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./figs/feature_strip_v2_dark.png">
     <img src="./figs/feature_strip_v2.png" width="100%" alt="Runs on glasses and phones; self-hostable; timestamped evidence; three-tier memory">
   </picture>
 </div>
+
+<p align="center">
+  See more screenshots in the <a href="docs/scenarios/glasses.md"><b>Rokid AI Glasses guide</b></a> and the <a href="docs/memory_workspace.md"><b>Memory Workspace guide</b></a>.
+</p>
 
 <h5 align="center">⭐ If LightMem-Ego is useful to you, a star helps more people find it.</h5>
 
@@ -152,14 +122,14 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 - 🧠 **Three-tier memory** — a rolling *current* memory, *short-term* micro-events, and consolidated *long-term* episodes, routines, and preferences.
 - ⏱️ **Aligned multimodal timeline** — within each session, frames, audio chunks, ASR transcripts, and metadata share one unified timeline, with full multi-session support.
 - 🔍 **Memory-grounded answers** — every answer ships with the timestamped visual and transcript evidence behind it.
-- 🖥️ **Video and memory workspace** — replay saved videos, upload new ones, inspect memory graphs, and edit event descriptions with versioning and rollback. The pages share Chinese/English, light/dark themes, and font-size preferences.
+- 🖥️ **Video and memory workspace** — replay saved videos, upload new ones, inspect memory graphs, and edit event descriptions with versioning and rollback. The pages share Chinese/English, light/dark themes, and font-size preferences. See [Memory Workspace](docs/memory_workspace.md).
 - 📂 **Portable text memories** — import JSON/TXT into a new queryable session and export individual memory records as JSON.
 - 👓 **Glasses and web, one session** — start capture on the glasses, keep asking from the web page in the same live session.
 - 🧩 **Pluggable multi-harness platform** — decouples input sources (glasses, browser, videos), agent harnesses, and model backbones so researchers can plug in new memory algorithms or reproduce other papers without rebuilding capture, replay, or UI infrastructure.
-- 🔌 **MCP server for Computer-Using Agents (CUAs)** — ships a lightweight Model Context Protocol (`stdio` / `streamable-http`) server (`src/mcp/`) that gives desktop agents (`cua-driver`, `trycua/cua`, OpenSky, and generic MCP clients) persistent, workspace-isolated, visually verifiable long-term memory.
+- 🔌 **MCP server for Computer-Using Agents (CUAs)** — ships a lightweight Model Context Protocol (`stdio` / `streamable-http`) server (`src/mcp/`) that gives desktop agents (`cua-driver`, `trycua/cua`, OpenSky, and generic MCP clients) persistent, workspace-isolated, visually verifiable long-term memory. See [CUA MCP Server](#mcp-server).
 - 🔒 **Privacy-first & self-hostable** — all captured media, transcripts, and memories stay on your own machine (`docker compose up --build`), and pointing `OPENAI_BASE_URL`, embeddings, and WhisperX ASR to local models enables a fully offline, zero-cloud-egress deployment. See [Privacy](#privacy) for production hardening.
 
-Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Ego covers all three — the system-by-system table is in [How It Compares](#comparison).
+Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Ego covers all three — the system-by-system table is in [How It Compares](research/README.md#comparison).
 
 ---
 
@@ -198,7 +168,7 @@ Choose your goal first:
 | 🐳 **[Docker (minimal)](#docker)** | Docker + VLM & embedding API | full self-hosted web UI + `M_cur`/`M_st`/`M_lt` | no |
 | 👁 **[+ visual retrieval](#visual-retrieval)** | `--profile models` + local weights | frame-level visual matching + local text embeddings | yes (NVIDIA) |
 | ⚡ **[+ local Qwen](#local-qwen)** | source deploy + vLLM on GPU | lower first-token latency (`Qwen/Qwen3.5-9B`) | yes (NVIDIA) |
-| 👓 **[Rokid glasses](#rokid-glasses)** | demo APK, or rebuild from source for self-hosted backend | hands-free capture, HUD answers | no |
+| 👓 **[Rokid glasses](docs/scenarios/glasses.md)** | demo APK, or rebuild from source for self-hosted backend | hands-free capture, HUD answers | no |
 | 🔌 **[CUA MCP server](#mcp-server)** | `src/mcp` + any backend above | cross-task memory tools for desktop CUA clients | no |
 
 > [!NOTE]
@@ -289,45 +259,6 @@ By default `EM2MEM_VISUAL_BACKEND=mock`, so retrieval runs on captions and trans
 3. **Live browser capture test (optional):** open **http://localhost:8080/#/collect**, allow camera/microphone permission (requires `localhost`, SSH port forwarding, or HTTPS), start capture, and ask questions about the ongoing stream.
 4. **Inspect memory graphs:** open **http://localhost:8080/memories/** to browse episodic/semantic graphs and records.
 
-<div id="mcp-server"></div>
-
-### 🔌 CUA MCP Server for desktop agents (optional)
-
-Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Ego's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
-
-| Category | Exposed MCP Tools (8) |
-| :--- | :--- |
-| **Lifecycle & ingestion** | `start_memory_session`, `record_observation`, `finish_memory_session`, `get_memory_build_status` |
-| **Cross-task recall & visual verification** | `search_screen_memory`, `get_recent_events`, `get_semantic_routines`, `get_evidence_frames` |
-
-<details>
-<summary><b>Install &amp; MCP client config</b></summary>
-<pre><code>cd src/mcp
-pip install -e .
-# Local stdio transport (recommended for desktop CUA clients):
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
-  python -m lightmem_mcp --transport stdio
-# Or remote streamable-http transport:
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
-  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
-<p>Add <code>lightmem-ego</code> to your MCP client configuration (see <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a> for a full dual-MCP config with <code>cua-driver</code>):</p>
-<pre><code>{
-  "mcpServers": {
-    "lightmem-ego": {
-      "command": "python",
-      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
-      "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
-        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
-        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
-      }
-    }
-  }
-}</code></pre>
-</details>
-
-Client configs, dual-MCP demos, OpenSky sidecar, and deterministic cross-task trajectory replay benchmark: [`src/mcp/README.md`](src/mcp/README.md).
-
 ### ⚙️ Optional add-ons & source deployment
 
 <div id="visual-retrieval"></div>
@@ -382,16 +313,6 @@ bash scripts/local_qwen35_health.sh
 <p>Details and configuration: <a href="src/backend/README.md"><code>src/backend/README.md</code></a> and <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>.</p>
 </details>
 
-<div id="rokid-glasses"></div>
-
-<details>
-<summary><b>👓 Rokid AI Glasses (optional)</b></summary>
-<ul><li><b>Try our hosted demo server (prebuilt APK):</b> the released <code>app-release.apk</code> has <code>API_BASE_URL</code> compiled in pointing to our hosted demo server (<code>https://lightmem-ego.zjukg.cn/api</code>) and cannot be switched to a self-hosted backend at runtime:<pre><code>adb install -r app-release.apk</code></pre></li><li><b>Connect to your own self-hosted backend (build from source, JDK + Android SDK):</b> you must edit <code>API_BASE_URL</code> in <a href="src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt"><code>LightMemEgoConfig.kt</code></a> to your backend URL first, then build and install the debug APK:<pre><code>cd src/clients/glasses/rokid
-./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre></li></ul>
-<p>Details: <a href="src/clients/glasses/rokid/README.md"><code>src/clients/glasses/rokid/README.md</code></a>.</p>
-</details>
-
 <div id="building-from-source"></div>
 
 <details>
@@ -443,241 +364,54 @@ npm run dev</code></pre>
 <p>Details: <a href="src/clients/web/README.md"><code>src/clients/web/README.md</code></a></p>
 </details>
 
-### 📚 Further platform & research guides
+### 📚 Further guides
 
+- [Rokid AI Glasses scenario guide](docs/scenarios/glasses.md) — APK install, self-hosted rebuild, controls, and web companion mode.
+- [Memory Workspace guide](docs/memory_workspace.md) — web pages, interactive graphs, editing/rollback, and import/export.
+- [Research overview](research/README.md) — EM²Mem architecture, pluggable platform, experimental results, and comparison table.
 - [Platform architecture & harness guide](src/backend/docs/platform_v2.md) — shared session API, EM²Mem Online, StreamHarness, direct model streaming (Gemini Live), and deployment.
 - [Memory performance guide (中文)](src/backend/docs/memory_performance.md) — offline benchmarks, cache limits, and extension points.
 
 ---
 
-<div id="workspace"></div>
+<div id="mcp-server"></div>
 
-## 🧠 Memory Workspace
+## 🔌 CUA MCP Server (for Desktop Agents)
 
-An answer is only as good as the memory behind it, so the web UI ships a memory workspace: the same sessions, opened up — so you can see what was stored, fix what is wrong, and move memory in and out.
+Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Ego's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
 
-One Web build serves the four modules on Home and two direct links to memory and replay. See the [Harness and deployment guide](src/backend/docs/platform_v2.md).
-
-> [!TIP]
-> **Which page should I open first?**
-> - **Live browser camera/mic capture & Q&A:** open **`/#/collect`**.
-> - **Upload or replay a saved video:** open **`/history-demo/`**.
-> - **Standalone memory archive (graphs, editing, JSON/TXT import/export):** open **`/memories/`**. *(By contrast, **`/#/memory`** shows active Playground sessions side-by-side with the archived catalog.)*
-> - **Try built-in samples or compare backends:** open **`/#/playground`**. A **Harness** is simply a pluggable runtime/memory strategy (e.g., `em2mem_online` for LightMem-Ego's three-tier memory pipeline, or direct model streaming such as Gemini Live); the **cockpit** preset in `/#/scenarios` is an optional multi-view simulated driving demo. Note that `mock-vlm` works offline at zero API cost, whereas **Gemini Live** requires `GEMINI_API_KEY` and **StreamHarness** requires the optional external `streamharness` package.
-
-| Page | Use it to |
+| Category | Exposed MCP Tools (8) |
 | :--- | :--- |
-| `/#/playground` | Ask about a sample, a camera feed or an observation. Choose the Harness and source independently. Settings opens the model and sampling controls. |
-| `/#/memory` | Inspect active Playground sessions and the archived memory catalog. |
-| `/#/scenarios` | Follow four recorded examples or simulate a trip in the cockpit. |
-| `/#/devices` | Find the Rokid client and browser capture instructions. |
-| `/#/collect` | Use EM²Mem live capture, monitor processing and ask questions. |
-| `/history-demo/` | Select a saved video or upload one, replay it, inspect answer evidence, and jump to that session's memories. |
-| `/memories/` | Browse session memories and graphs, edit 30-second event descriptions, roll back an edit, and import or export text memories. |
+| **Lifecycle & ingestion** | `start_memory_session`, `record_observation`, `finish_memory_session`, `get_memory_build_status` |
+| **Cross-task recall & visual verification** | `search_screen_memory`, `get_recent_events`, `get_semantic_routines`, `get_evidence_frames` |
 
-- 🗂️ **Every tier in one place** — episodic events, semantic facts, visual records and the long-term `M_lt` catalog, browsable per session; open a 30-second cell to read its caption, transcript, keyframes and timestamps.
-- 🕸️ **Walk the graphs** — episodic and semantic graphs as interactive node-link views; click an event, fact or entity to read its description, scene, critical speech, triples and first/last-seen time, with the evidence that links the two graphs.
-- ✏️ **Correct memory in place** — edit a 30-second episodic record and save; coarser summaries, semantic memories, graphs and retrieval indexes regenerate, and the latest supported edit can be rolled back.
-- 🏷️ **Rename sessions** — retitle a session without touching the media behind it when the connected backend supports title updates.
-- 📦 **Export and import** — export individual records from the published memory version, or import a `.json` / `.txt` memory file (≤ 10 MiB, up to 1000 records) into a new session and follow the build task through to a ready query service. JSON transfers text and structured annotations; media files are not included.
-- 🎞️ **Upload a video, then ask** — drop in an MP4/MOV/WebM/MKV/AVI clip (≤ 95 MiB), let the backend build its full memory offline, then replay it and ask. The whole stack, tested without the glasses.
-- 🎨 **Reads the way you like** — light and dark themes, English or 中文, and three text sizes, remembered per browser on every page.
+<details>
+<summary><b>Install &amp; MCP client config</b></summary>
+<pre><code>cd src/mcp
+pip install -e .
+# Local stdio transport (recommended for desktop CUA clients):
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
+  python -m lightmem_mcp --transport stdio
+# Or remote streamable-http transport:
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
+  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
+<p>Add <code>lightmem-ego</code> to your MCP client configuration (see <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a> for a full dual-MCP config with <code>cua-driver</code>):</p>
+<pre><code>{
+  "mcpServers": {
+    "lightmem-ego": {
+      "command": "python",
+      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
+      }
+    }
+  }
+}</code></pre>
+</details>
 
-> [!NOTE]
-> Administrator mode unlocks editing controls in the browser tab (default local code: `lightmem-admin`, configurable via `window.__LIGHTMEM_ADMIN_CODE__`). Backend editability, version, and idempotency checks still apply.
-
-<div align="center">
-  <img src="./figs/web_memory_studio.jpg" width="95%" alt="Memory Studio: global M_lt catalog listing sessions with M_lt, episodic, semantic and visual versions, active Playground sessions switcher, and Import Memory entry">
-</div>
-
-*Memory Studio (`/#/memory`): inspect active Playground sessions alongside the global `M_lt` catalog, import text memories, and open any session's `M_lt`, episodic, semantic and visual versions.*
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/graph_visualize_dark.png">
-    <img src="./figs/graph_visualize.png" width="100%" alt="The episodic graph laid out as an event timeline with entities expanded, beside the semantic graph of facts with support-weighted edges">
-  </picture>
-</div>
-
-*Both graphs at once. The episodic graph lays a session out as an event timeline, and selecting an event expands its entities; the semantic graph holds the stable facts, with edge width showing how much evidence supports each relation.*
-
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="./figs/episodic_dark.png"><img src="./figs/episodic.png" width="100%" alt="An episodic event opened to its description, visual summary, scene and visual objects"></picture>
-      <br><b>Open any event</b><br>Description, visual summary, scene,<br>and the objects it contains
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="./figs/graph_dark.png"><img src="./figs/graph.png" width="100%" alt="Session memory records with per-tier counts, readiness tags and a JSON export button"></picture>
-      <br><b>Read the records</b><br>Per-tier counts, readiness,<br>and one-click JSON export
-    </td>
-  </tr>
-</table>
-**Replay and upload.** Saved-video playback preserves its position and question
-history. For a new video upload, wait for the full-video memory and retrieval
-indexes to finish, then replay and ask. Questions use the session's generated
-memories independently of playback position; include a time range in the question
-when needed. Live capture continues to use the input received so far.
-
-**Memory and evidence updates.** The backend retains `M_cur`, `M_st`, `M_lt`, and
-the interaction cache. Short-term retrieval can combine lexical and text-vector
-search; queries carry time constraints and follow-up context; event narratives
-are preserved before optional detail text; image evidence carries capture times
-and source metadata. Versioned snapshots keep queries on a published memory state
-while an update is being prepared.
-
-See the [frontend guide](src/clients/web/README.md) for page workflows and deployment,
-the [backend guide](src/backend/README.md) for configuration, and the
-[import/export contract](src/backend/docs/memory_import_export.md) for file formats
-and task states.
-
----
-
-<div id="architecture"></div>
-
-## 🏗️ How It Works
-
-<div align="center">
-  <img src="./figs/system_design.png" width="90%" alt="LightMem-Ego system design">
-</div>
-
-```text
-Rokid AI Glasses ─┐
-                  ├─► Stream API ─► M_cur ─► M_st ─► M_lt ─► Retrieval ─► Answer + Evidence
-Browser (web) ────┘                 current  short   long
-```
-
-| Memory tier | Scope | Example |
-| :--- | :--- | :--- |
-| **`M_cur`** current memory | The ongoing scene, updated as frames arrive | "What am I looking at?" |
-| **`M_st`** short-term memory | Recent micro-events, actions, and conversations | "What did she just tell me?" |
-| **`M_lt`** long-term memory | Consolidated episodes, routines, preferences, semantic facts | "What do I usually do on Fridays?" |
-
-The backend divides each session into short event anchors and stores multimodal evidence per anchor. The long-term tier (`M_lt`) is built by **EM²Mem**, our event-centric multimodal memory framework (EMNLP 2026 Findings, [arXiv:2609.00551](https://arxiv.org/abs/2609.00551)): events are the retrieval unit, and episodic and semantic graphs link them across a session. At query time the system retrieves aligned event-level evidence — captions, transcripts, frames, timestamps — instead of reconstructing context at inference.
-
-<div align="center">
-  <img src="./figs/em2mem_architecture.png" width="100%" alt="EM²Mem architecture: event-centric memory schema, event-linked graph construction, and lightweight retrieval">
-</div>
-
-*EM²Mem in one picture. A video is segmented into 30-second event anchors, and each anchor becomes a memory cell holding dense captions, transcripts, keyframes, and metadata. Episodic and semantic graphs link those cells, and retrieval reads grounded evidence from them instead of re-aligning raw fragments at query time.*
-
-### 🧩 Refactored Pluggable Platform Architecture
-
-Our architectural refactor turns LightMem-Ego from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
-
-```text
-Clients (Rokid Glasses / Web / Video / CUA MCP)
-    ─► Unified Protocols & Ingress   (src/protocols/, ingress/)
-    ─► Session Services & Registries (services/, registries/, configs/)
-    ─► Pluggable Agent Harness       (em2mem_online | api_stream | external entry-point plugins)
-    ─► Model Backbones               (OpenAI-compatible VLMs / local vLLM / Gemini Live)
-    ─► Unified Events & Memory Workspace
-```
-
-- **Reproduce & integrate other papers without rebuilding an app:** implement the Python `Harness` contract ([`src/backend/contracts/harness.py`](src/backend/contracts/harness.py)), or register an external package via `[project.entry-points."lightmem_ego.harnesses"]`, to reuse live camera/glasses capture, video replay, unified observation ingress, SSE/WebSocket streaming, and the memory UI directly.
-- **Fair, side-by-side evaluation in Playground:** independently select **Agent Harness**, **Input Source**, and **Model** on the exact same video or live feed, while the UI dynamically adapts controls and capability badges from `GET /v2/capabilities`.
-- **Config-driven model & profile registry:** register new OpenAI-compatible VLMs, local vLLM servers, or native streaming models in [`configs/models/default_models.yaml`](configs/models/default_models.yaml) and [`configs/profiles/`](configs/profiles/) without changing routing or frontend code.
-
-<div align="center">
-  <img src="./figs/web_playground.jpg" width="95%" alt="LightMem-Ego Playground UI with independent Agent Harness, Input Source, and Model selectors plus dynamic capability badges">
-</div>
-
-*The Playground workspace: switch Agent Harness, Input Source, and Model independently on the same video or live stream, with dynamic capability badges (`Visual understanding`, `Memory QA`, `Event retrieval`, `Memory editing`) driven by the selected backend.*
-
-See [`src/backend/docs/platform_v2.md`](src/backend/docs/platform_v2.md) for the full extension contract, plugin entry-points, and API reference.
-
----
-
-<div id="results"></div>
-
-## 📊 Results
-
-### End-to-end system — LightMem-Ego
-
-> [!NOTE]
-> These numbers come from a small, intentionally balanced set — **27 queries (nine per scenario) over five everyday-life videos, about 45.7 minutes of footage** — collected with the **phone and glasses client profiles used in the paper**. In the open-source release the phone client is the web frontend running in a **mobile browser**, capturing from the phone's own camera and microphone — a native app is on the [roadmap](#roadmap). It measures the current prototype rather than a public leaderboard. Reported in the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487).
-
-**Retrieval accuracy** — Recall@k over the retrieved memory entries, with MRR for the first relevant hit:
-
-| Scenario | R@1 | R@3 | R@5 | MRR |
-| :--- | :---: | :---: | :---: | :---: |
-| Object finding | 22.2 | 66.7 | 77.8 | 0.454 |
-| Conversation recall | 44.4 | 55.6 | 55.6 | 0.481 |
-| Life summarization | 88.9 | 100.0 | 100.0 | 0.944 |
-| **Overall** | **51.9** | **74.1** | **77.8** | **0.627** |
-
-**Answer accuracy** — experience QA over daily scenarios:
-
-| Scenario | LLM-Judge | Human |
-| :--- | :---: | :---: |
-| Object finding | 44.4 | 55.6 |
-| Conversation recall | 33.3 | 33.3 |
-| Life summarization | 77.8 | 77.8 |
-| **Overall** | **51.9** | **55.6** |
-
-**Latency** — P50 / P90 across two client profiles:
-
-| Stage | Phone P50 | Phone P90 | Glasses P50 | Glasses P90 |
-| :--- | :---: | :---: | :---: | :---: |
-| *Short-term memory QA* | | | | |
-| Retrieval | 76 ms | 131 ms | 44 ms | 87 ms |
-| Time to first token | 532 ms | 643 ms | 423 ms | 494 ms |
-| Answer generation | 6.13 s | 10.11 s | 6.81 s | 9.14 s |
-| **End-to-end** | **6.42 s** | **10.34 s** | **6.95 s** | **9.31 s** |
-| *Long-term memory QA* | | | | |
-| Retrieval | 2.99 s | 3.84 s | 3.06 s | 3.44 s |
-| Time to first token | 4.64 s | 5.44 s | 4.74 s | 5.07 s |
-| Answer generation | 5.78 s | 9.56 s | 4.37 s | 9.16 s |
-| **End-to-end** | **10.57 s** | **13.93 s** | **8.61 s** | **13.60 s** |
-
-*Glasses columns are the glasses-style client profile. Short-term queries stay near-interactive; long-term ones trade latency for temporal coverage.*
-
-### Long-term memory engine — EM²Mem
-
-The long-term tier (`M_lt`) is built by EM²Mem. Average accuracy (%) across three long-video and egocentric benchmarks, as reported in the EM²Mem paper:
-
-| Method | EgoLifeQA | Ego-R1 Bench | Video-MME (L) |
-| :--- | :---: | :---: | :---: |
-| GPT-5 | 48.6 | 46.3 | 74.3 |
-| HippoRAG | 59.6 | 56.0 | 52.1 |
-| M3-Agent | 53.5 | 52.0 | 55.3 |
-| Ego-R1 | 53.0 | 52.0 | 42.7 |
-| WorldMM | 65.6 | 65.3 | 76.6 |
-| **EM²Mem** | **66.0** | **67.7** | **76.8** |
-
-Against the strongest baseline (WorldMM, reproduced under the same evaluation setting):
-
-| Metric | EM²Mem | WorldMM | Gain |
-| :--- | :---: | :---: | :---: |
-| Avg. latency per query | **98.21 s** | 459.00 s | 4.67× faster |
-| Wall-clock evaluation time | **6,138 s** | 229,502 s | 37.4× faster |
-| Total tokens | **15.27M** | 42.03M | 63.7% fewer |
-
-EM²Mem moves multimodal alignment and graph organization into offline memory construction, so inference reads from pre-built event-indexed memory cells instead of re-aligning isolated fragments. Full per-category tables are in the [EM²Mem research README](research/em2mem/README.md#reported-results); the online backend details are in the [backend README](src/backend/README.md#results).
-
----
-
-<div id="comparison"></div>
-
-## 🆚 How It Compares
-
-Representative commercial assistants, text-based memory systems, and egocentric multimodal assistants. This compares publicly described capabilities rather than measured performance.
-
-| System | Platform & input | Real-time A/V stream | Current / short-term MM memory | Long-term episodic | Long-term semantic | Timestamped evidence |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| ChatGPT Memory | Text chat | — | — | — | Partial | — |
-| Mem0-style memory | Text and agent memory | — | Partial | — | ✓ | Partial |
-| Memories.ai | Video archives and visual memory | Partial | Partial | ✓ | Partial | Partial |
-| Gemini Live | Phone | ✓ | Partial | — | — | — |
-| Ray-Ban Meta AI Glasses | Glasses | Partial | Partial | — | — | — |
-| Vinci | Phone or wearable camera | ✓ | ✓ | Partial | Partial | Partial |
-| VisualClaw | Streaming video with agent workspace | Partial | Partial | — | Partial | Partial |
-| VisionClaw | Smart glasses | ✓ | Partial | — | — | Partial |
-| Egocentric Co-Pilot | Smart glasses with web agents | ✓ | ✓ | Partial | Partial | Partial |
-| EgoButler | AI-glasses egocentric video and audio | Partial | Partial | Partial | Partial | ✓ |
-| **LightMem-Ego** | **Phone and glasses-style client** | **✓** | **✓** | **✓** | **✓** | **✓** |
-
-**✓** implemented as an explicit first-class component · **Partial** limited, implicit, offline, session-level, or modality-restricted · **—** not explicitly supported or not publicly described. Adapted from the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487). *Phone was the paper's evaluation client — the open-source clients are the browser frontend and the Rokid AI Glasses app.*
+Client configs, dual-MCP demos, OpenSky sidecar, and deterministic cross-task trajectory replay benchmark: [`src/mcp/README.md`](src/mcp/README.md).
 
 ---
 
@@ -687,13 +421,14 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 
 | Path | What's inside | Docs |
 | :--- | :--- | :--- |
+| [`docs/`](docs/) | Feature & scenario guides (Memory Workspace, Rokid AI Glasses) | [Memory Workspace](docs/memory_workspace.md) · [Glasses](docs/scenarios/glasses.md) |
+| [`research/`](research/) | Academic overview, architecture & results, offline EM²Mem benchmarks, and StreamHarness reproduction | [Overview](research/README.md) · [EM²Mem](research/em2mem/README.md) · [StreamHarness](research/streamharness/README.md) |
 | [`configs/`](configs/) | Declarative model, harness, device, and profile registries (`models/`, `harnesses/`, `devices/`, `profiles/`, `app.yaml`) | [`default_models.yaml`](configs/models/default_models.yaml) |
-| [`src/protocols/`](src/protocols/) | Cross-client observation, session, and event protocol schemas | — |
+| [`src/protocols/`](src/protocols/) | Cross-client observation, session, and event protocol schemas | [README](src/protocols/README.md) |
 | [`src/backend/`](src/backend/) | Modular FastAPI platform service (`api/`, `ingress/`, `services/`, `registries/`, `contracts/`, `harnesses/`, `storage/`) and EM²Mem Online workers | [README](src/backend/README.md) · [Platform guide](src/backend/docs/platform_v2.md) |
 | [`src/clients/web/`](src/clients/web/) | Web platform UI (Home, Playground, Memory Studio, Scenarios, Devices, replay/uploads, graphs, editing, import/export) | [README](src/clients/web/README.md) |
 | [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Android app for Rokid AI Glasses (Kotlin, Jetpack Compose, CameraX) | [README](src/clients/glasses/rokid/README.md) |
 | [`src/mcp/`](src/mcp/) | CUA MCP server (`lightmem_mcp`), `DesktopCaptureBridge`, client configs, and cross-task demos | [README](src/mcp/README.md) |
-| [`research/em2mem/`](research/em2mem/) | Offline EM²Mem research implementation, preprocessing, and evaluation code | [README](research/em2mem/README.md) |
 | [`compose.yaml`](compose.yaml), [`deploy/`](deploy/) | Docker Compose stack and deployment notes | [DOCKER.md](deploy/DOCKER.md) |
 
 ---

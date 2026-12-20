@@ -20,9 +20,11 @@
 
 <p align="center">
   <a href="#quick-start"><b>🚀 快速开始</b></a> &nbsp;·&nbsp;
+  <a href="#documentation"><b>📚 文档导航</b></a> &nbsp;·&nbsp;
+  <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a> &nbsp;·&nbsp;
+  <a href="research/README_zh.md"><b>🔬 科研与结果</b></a> &nbsp;·&nbsp;
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><b>🎬 观看演示视频</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 眼镜 APK</b></a> &nbsp;·&nbsp;
-  <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a>
+  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 眼镜 APK</b></a>
 </p>
 
 <p align="center">
@@ -43,34 +45,22 @@
   <b>LightMem-Ego</b> 是端到端系统；其长期记忆层（<code>M_lt</code>）由 <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a>（EMNLP 2026 Findings）驱动，隶属于 ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> 项目系列。
 </p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/research_strip_dark.png">
-    <img src="./figs/research_strip.png" width="88%" alt="EM²Mem 对比最强基线：Video-MME (L) 76.8、Ego-R1 Bench 67.7、EgoLifeQA 66.0，单次查询快 4.67 倍">
-  </picture>
-</div>
+---
 
-<details open>
-<summary><b>📑 目录</b></summary>
-<ul>
-  <li><a href="#news">📢 最新动态</a></li>
-  <li><a href="#demo">🎬 效果演示</a></li>
-  <li><a href="#why">🎯 为什么选择 LightMem-Ego</a></li>
-  <li><a href="#scenarios">💬 可以问什么</a></li>
-  <li><a href="#quick-start">🚀 快速开始</a></li>
-  <li><a href="#mcp-server">🔌 CUA MCP Server</a></li>
-  <li><a href="#workspace">🧠 记忆工作台</a></li>
-  <li><a href="#architecture">🏗️ 工作原理</a></li>
-  <li><a href="#results">📊 实验结果</a></li>
-  <li><a href="#comparison">🆚 对比其他系统</a></li>
-  <li><a href="#repository-layout">📦 仓库结构</a></li>
-  <li><a href="#roadmap">🗺️ 路线图</a></li>
-  <li><a href="#citation">📄 引用</a></li>
-  <li><a href="#related-works">🔗 相关项目</a></li>
-  <li><a href="#license">⚖️ 许可证</a></li>
-  <li><a href="#privacy">🔐 隐私说明</a></li>
-</ul>
-</details>
+<div id="documentation"></div>
+
+## 📚 文档导航
+
+按需跳转至对应专题文档：
+
+| 主题 | 文档链接 | 内容简介 |
+| :--- | :--- | :--- |
+| **快速开始与部署** | [快速开始](#quick-start) · [Docker 指南](deploy/DOCKER_zh.md) | 最小化 CPU Docker 部署、验证步骤、源码构建、可选视觉检索与本地 Qwen3.5-9B |
+| **CUA MCP Server** | [简介与配置](#mcp-server) · [`src/mcp/README.md`](src/mcp/README.md) | 为桌面操作智能体（CUA）提供跨任务、视觉可核验的长期记忆 |
+| **应用场景指南** | [Rokid AI 眼镜](docs/scenarios/glasses_zh.md) | 眼镜端 APK/源码编译、按键操作与网页协同模式 |
+| **记忆管理** | [记忆工作台](docs/memory_workspace_zh.md) · [导入导出契约](src/backend/docs/memory_import_export.md) | Web 页面导航、情景/语义图谱、版本化编辑回滚、JSON/TXT 导入导出 |
+| **科研与评测基准** | [科研概览](research/README_zh.md) · [EM²Mem](research/em2mem/README.md) · [StreamHarness](research/streamharness/README.md) | 系统设计、EM²Mem 架构图、可插拔平台架构、实验结果、系统对比表与离线复现 |
+| **平台与开发文档** | [平台 v2 与 Harness](src/backend/docs/platform_v2_zh.md) · [后端](src/backend/README.md) · [Web 前端](src/clients/web/README.md) | 统一会话 API、Harness 插件契约、后端配置与前端页面流程 |
 
 ---
 
@@ -81,7 +71,7 @@
 - **[2026-12]** 🔌 **CUA MCP Server** — 为桌面操作智能体新增跨任务、视觉可核验的长期记忆能力。详见 [MCP 文档](src/mcp/README.md)。
 - **[2026-12]** 🧩 **模块化平台重构** — 将系统重构为可插拔多 Harness 研究平台，并推出全新 Web **Playground**，支持独立切换 Agent Harness、输入源与模型。详见[平台指南](src/backend/docs/platform_v2_zh.md)。
 - **[2026-11]** 🎉🎉🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) 被 **AAAI 2027 Demo** 录用！
-- **[2026-11]** 🖥️ Web 工作台新增**已保存视频回放与上传**、独立**记忆浏览器**、管理员门控**编辑**以及 JSON/TXT **记忆导入**与 JSON **导出**。在线**记忆更新**优化了检索、带时间戳的**证据选择**与版本化发布。详见[前端指南](src/clients/web/README.md)与[后端更新说明](src/backend/docs/online_memory_upgrade.md)。
+- **[2026-11]** 🖥️ Web 工作台新增**已保存视频回放与上传**、独立**记忆浏览器**、管理员门控**编辑**以及 JSON/TXT **记忆导入**与 JSON **导出**。在线**记忆更新**优化了检索、带时间戳的**证据选择**与版本化发布。详见[记忆工作台指南](docs/memory_workspace_zh.md)、[前端指南](src/clients/web/README.md)与[后端更新说明](src/backend/docs/online_memory_upgrade.md)。
 - **[2026-09]** ✨ 后端与 Web UI 新增**多会话**支持、在线记忆**编辑**与流式回答。
 - **[2026-08]** 🎉🎉🎉 后端长期记忆引擎 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) 被 **EMNLP 2026 Findings** 录用！
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) 发布于 arXiv。
@@ -109,36 +99,16 @@
   &nbsp;&nbsp;<a href="https://www.bilibili.com/video/BV1oANw62EA3/"><picture><source media="(prefers-color-scheme: dark)" srcset="./figs/watch_bilibili_dark.png"><img src="./figs/watch_bilibili.png" height="34" alt="在 Bilibili 上观看完整演示"></picture></a>
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <img src="./src/clients/glasses/rokid/assets/glass_1_01.png" width="250" alt="在 Rokid AI 眼镜上提问">
-      <br><b>Rokid AI 眼镜免提使用</b><br>支持语音提问或预设问题
-    </td>
-    <td align="center" width="50%">
-      <img src="./src/clients/glasses/rokid/assets/demo_slide7_cropped_for_emnlp_01.png" width="250" alt="基于真实场景记忆的回答">
-      <br><b>基于记忆的有据回答</b><br>时间戳 + 视觉证据
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <img src="./src/clients/glasses/rokid/assets/frontend_rokid.png" width="620" alt="在网页端针对同一实时会话输入文字提问">
-      <br><b>网页端共享同一会话</b><br>不便说话时可直接打字提问
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-  <img src="./figs/web_platform_home.png" width="85%" alt="LightMem-Ego Web 平台首页界面，包含 Playground、Memory Studio、Scenarios 与 Devices 四个模块">
-  <br><b>新版 Web 平台界面</b> — 集成 Playground、Memory Studio、Scenarios 与 Devices 四个模块
-</div>
-
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./figs/feature_strip_v2_dark.png">
     <img src="./figs/feature_strip_v2.png" width="100%" alt="支持眼镜与手机；可自托管；带时间戳证据；三层记忆">
   </picture>
 </div>
+
+<p align="center">
+  更多实拍与界面截图见 <a href="docs/scenarios/glasses_zh.md"><b>Rokid AI 眼镜指南</b></a> 与 <a href="docs/memory_workspace_zh.md"><b>记忆工作台指南</b></a>。
+</p>
 
 <h5 align="center">⭐ 如果 LightMem-Ego 对你有帮助，欢迎点一个 Star 让更多人发现它。</h5>
 
@@ -152,14 +122,14 @@
 - 🧠 **三层记忆架构** — 滚动更新的*当前记忆*（current）、*短期微事件*（short-term），以及汇总后的*长期情景、习惯与偏好*（long-term）。
 - ⏱️ **多模态统一时间轴** — 支持多会话，每个会话内的视频帧、音频分块、ASR 转写与元数据共享同一条对齐的时间轴。
 - 🔍 **有据可查的记忆问答** — 每个回答都附带支撑该结论的带时间戳视觉与转写证据。
-- 🖥️ **视频与记忆工作台** — 回放已保存视频、上传新视频、浏览记忆图谱，并支持带版本控制和回滚的事件描述编辑。各页面共享中/英文、明/暗主题与字号偏好。
+- 🖥️ **视频与记忆工作台** — 回放已保存视频、上传新视频、浏览记忆图谱，并支持带版本控制和回滚的事件描述编辑。各页面共享中/英文、明/暗主题与字号偏好。详见[记忆工作台](docs/memory_workspace_zh.md)。
 - 📂 **可移植的文本记忆** — 支持将 JSON/TXT 导入为可查询的新会话，也支持将单条记忆记录导出为 JSON。
 - 👓 **眼镜与网页共享会话** — 在眼镜端开始采集，即可在网页端加入同一实时会话继续提问。
 - 🧩 **可插拔多 Harness 研究平台** — 将输入源（眼镜、浏览器、视频）、Agent Harness 与底座模型彻底解耦，研究人员接入新记忆算法或复现其他论文时，无需重写采集、回放与 UI 基础设施。
-- 🔌 **面向桌面智能体（CUA）的 MCP Server** — 内置轻量 Model Context Protocol（`stdio` / `streamable-http`）服务（`src/mcp/`），为桌面智能体（`cua-driver`、`trycua/cua`、OpenSky 及通用 MCP 客户端）提供跨任务、工作区隔离、视觉可核验的长期记忆。
+- 🔌 **面向桌面智能体（CUA）的 MCP Server** — 内置轻量 Model Context Protocol（`stdio` / `streamable-http`）服务（`src/mcp/`），为桌面智能体（`cua-driver`、`trycua/cua`、OpenSky 及通用 MCP 客户端）提供跨任务、工作区隔离、视觉可核验的长期记忆。详见 [CUA MCP Server](#mcp-server)。
 - 🔒 **隐私优先、可全本地部署** — 所有采集的音视频、转写与记忆均保留在你自己的设备上（`docker compose up --build` 一键自托管）；将 `OPENAI_BASE_URL`、Embedding 与 WhisperX ASR 全部指向本地模型时，可实现数据不出内网的完全离线运行。生产环境安全加固见[隐私说明](#privacy)。
 
-纯文本记忆系统只知道你输入过的文字，实时助手只看到当前画面，而视频系统只能事后检索。LightMem-Ego 同时覆盖了这三类能力——逐系统对比见[对比其他系统](#comparison)。
+纯文本记忆系统只知道你输入过的文字，实时助手只看到当前画面，而视频系统只能事后检索。LightMem-Ego 同时覆盖了这三类能力——逐系统对比见[对比其他系统](research/README_zh.md#comparison)。
 
 ---
 
@@ -198,7 +168,7 @@
 | 🐳 **[Docker（最小化）](#docker)** | Docker + VLM 与 Embedding API | 完整自托管 Web UI + `M_cur`/`M_st`/`M_lt` | 否 |
 | 👁 **[+ 视觉检索](#visual-retrieval)** | `--profile models` + 本地权重 | 帧级视觉匹配 + 本地文本 Embedding | 是（NVIDIA） |
 | ⚡ **[+ 本地 Qwen](#local-qwen)** | 源码部署 + GPU 上的 vLLM | 更低首字延迟（`Qwen/Qwen3.5-9B`） | 是（NVIDIA） |
-| 👓 **[Rokid 眼镜](#rokid-glasses)** | 演示 APK，或改配置重编接入自托管后端 | 免提采集、HUD 显示回答 | 否 |
+| 👓 **[Rokid 眼镜](docs/scenarios/glasses_zh.md)** | 演示 APK，或改配置重编接入自托管后端 | 免提采集、HUD 显示回答 | 否 |
 | 🔌 **[CUA MCP Server](#mcp-server)** | `src/mcp` + 以上任意后端 | 为桌面 CUA 客户端提供跨任务记忆工具 | 否 |
 
 > [!NOTE]
@@ -289,45 +259,6 @@ docker compose down
 3. **浏览器实时采集测试（可选）：** 打开 **http://localhost:8080/#/collect**，允许摄像头/麦克风权限（需 `localhost`、SSH 端口转发或 HTTPS），开始采集并对当前视频流提问。
 4. **查看记忆图谱：** 打开 **http://localhost:8080/memories/** 浏览情景/语义图谱及记录。
 
-<div id="mcp-server"></div>
-
-### 🔌 面向桌面智能体的 CUA MCP Server（可选）
-
-将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Ego 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
-
-| 分类 | 暴露的 MCP 工具（8 个） |
-| :--- | :--- |
-| **生命周期与写入巩固** | `start_memory_session`、`record_observation`、`finish_memory_session`、`get_memory_build_status` |
-| **跨任务召回与视觉核验** | `search_screen_memory`、`get_recent_events`、`get_semantic_routines`、`get_evidence_frames` |
-
-<details>
-<summary><b>安装与 MCP 客户端配置</b></summary>
-<pre><code>cd src/mcp
-pip install -e .
-# 本地 stdio 传输（推荐桌面 CUA 客户端使用）：
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
-  python -m lightmem_mcp --transport stdio
-# 或远程 streamable-http 传输：
-LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
-  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
-<p>在 MCP 客户端配置中加入 <code>lightmem-ego</code>（与 <code>cua-driver</code> 联调的完整双 MCP 配置见 <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a>）：</p>
-<pre><code>{
-  "mcpServers": {
-    "lightmem-ego": {
-      "command": "python",
-      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
-      "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
-        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
-        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
-      }
-    }
-  }
-}</code></pre>
-</details>
-
-客户端配置、双 MCP 联调演示、OpenSky sidecar 及确定性跨任务轨迹回放基准见：[`src/mcp/README.md`](src/mcp/README.md)。
-
 ### ⚙️ 可选扩展与源码部署
 
 <div id="visual-retrieval"></div>
@@ -382,16 +313,6 @@ bash scripts/local_qwen35_health.sh
 <p>详情与配置说明：<a href="src/backend/README.md"><code>src/backend/README.md</code></a> 与 <a href="src/backend/DEPLOYMENT.md"><code>src/backend/DEPLOYMENT.md</code></a>。</p>
 </details>
 
-<div id="rokid-glasses"></div>
-
-<details>
-<summary><b>👓 Rokid AI 眼镜（可选）</b></summary>
-<ul><li><b>体验官方演示服务器（预编译 APK）：</b>发布的 <code>app-release.apk</code> 在编译时已写死指向我们的演示服务器（<code>https://lightmem-ego.zjukg.cn/api</code>），运行时无法切换到自托管后端：<pre><code>adb install -r app-release.apk</code></pre></li><li><b>连接你自己部署的后端（从源码编译，需 JDK + Android SDK）：</b>必须先将 <a href="src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt"><code>LightMemEgoConfig.kt</code></a> 中的 <code>API_BASE_URL</code> 改为你自己的后端地址，再重新编译并安装：<pre><code>cd src/clients/glasses/rokid
-./gradlew assembleDebug        # Windows: .\gradlew.bat assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre></li></ul>
-<p>详见 <a href="src/clients/glasses/rokid/README.md"><code>src/clients/glasses/rokid/README.md</code></a>。</p>
-</details>
-
 <div id="building-from-source"></div>
 
 <details>
@@ -443,230 +364,54 @@ npm run dev</code></pre>
 <p>详情见 <a href="src/clients/web/README.md"><code>src/clients/web/README.md</code></a></p>
 </details>
 
-### 📚 更多平台与研究指南
+### 📚 更多指南
 
+- [Rokid AI 眼镜场景指南](docs/scenarios/glasses_zh.md) — APK 安装、自托管重编、按键操作与网页协同模式。
+- [记忆工作台指南](docs/memory_workspace_zh.md) — Web 页面说明、交互式图谱、编辑回滚与导入导出。
+- [科研与研究概览](research/README_zh.md) — EM²Mem 架构图、可插拔平台设计、实验结果与对比分析。
 - [平台架构与 Harness 指南](src/backend/docs/platform_v2_zh.md) — 共享会话 API、EM²Mem Online、StreamHarness、模型直连流式（Gemini Live）与部署说明。
 - [记忆性能指南](src/backend/docs/memory_performance.md) — 离线基准测试、缓存限制与扩展点。
 
 ---
 
-<div id="workspace"></div>
+<div id="mcp-server"></div>
 
-## 🧠 记忆工作台
+## 🔌 面向桌面智能体的 CUA MCP Server
 
-回答质量取决于背后的记忆质量，因此 Web UI 内置了一个记忆工作台：打开同一批会话，即可查看存了什么、修正错误内容，以及导入导出记忆。
+将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Ego 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
 
-一次 Web 构建同时提供首页上的四个模块，以及记忆浏览和视频回放两个直达入口。详见 [Harness 与部署指南](src/backend/docs/platform_v2_zh.md)。
-
-> [!TIP]
-> **第一次打开应该点哪个页面？**
-> - **浏览器摄像头/麦克风实时采集与问答：** 打开 **`/#/collect`**。
-> - **上传或回放已保存视频：** 打开 **`/history-demo/`**。
-> - **独立记忆归档（图谱、编辑、JSON/TXT 导入导出）：** 打开 **`/memories/`**。*（相比之下，**`/#/memory`** 会将当前活跃的 Playground 会话与历史归档目录并列展示。）*
-> - **试用内置样例或对比不同后端：** 打开 **`/#/playground`**。这里的 **Harness** 指可插拔的运行时/记忆策略（例如 `em2mem_online` 对应 LightMem-Ego 三层记忆流水线，或 Gemini Live 等模型直连流式模式）；`/#/scenarios` 中的 **cockpit（座舱）** 是可选的多视角模拟驾驶预设。注意：`mock-vlm` 可离线零成本运行，**Gemini Live** 需要 `GEMINI_API_KEY`，**StreamHarness** 需要安装可选的外部包 `streamharness`。
-
-| 页面 | 用途 |
+| 分类 | 暴露的 MCP 工具（8 个） |
 | :--- | :--- |
-| `/#/playground` | 针对样例、摄像头画面或观测输入提问。可独立选择 Harness 与输入源，点击 Settings 打开模型与采样设置。 |
-| `/#/memory` | 查看活跃的 Playground 会话及历史归档记忆目录。 |
-| `/#/scenarios` | 浏览四个录制示例，或在座舱（cockpit）中模拟一次行程。 |
-| `/#/devices` | 查看 Rokid 客户端下载与浏览器采集指引。 |
-| `/#/collect` | 使用 EM²Mem 进行实时采集、监控处理进度并提问。 |
-| `/history-demo/` | 选择已保存视频或上传新视频，回放视频、查看回答证据并跳转到该会话的记忆。 |
-| `/memories/` | 浏览会话记忆与图谱、编辑 30 秒事件描述、回滚修改，以及导入或导出文本记忆。 |
+| **生命周期与写入巩固** | `start_memory_session`、`record_observation`、`finish_memory_session`、`get_memory_build_status` |
+| **跨任务召回与视觉核验** | `search_screen_memory`、`get_recent_events`、`get_semantic_routines`、`get_evidence_frames` |
 
-- 🗂️ **所有层级集中呈现** — 按会话浏览情景事件、语义事实、视觉记录与长期 `M_lt` 目录；点开任意 30 秒单元即可查看其描述、转写、关键帧与时间戳。
-- 🕸️ **交互式图谱浏览** — 以节点-连线视图展示情景图谱与语义图谱；点击事件、事实或实体可查看描述、场景、关键语音、三元组、首次/末次出现时间，以及连接两张图谱的证据。
-- ✏️ **就地修正记忆** — 编辑 30 秒情景记录并保存；更粗粒度的摘要、语义记忆、图谱与检索索引会自动重建，且支持回滚最近一次可回滚编辑。
-- 🏷️ **重命名会话** — 当所连后端支持标题更新时，可修改会话标题而不影响底层媒体。
-- 📦 **导入与导出** — 支持从已发布记忆版本导出单条记录，或将 `.json` / `.txt` 记忆文件（≤ 10 MiB，最多 1000 条记录）导入为新会话，并跟踪构建任务直至查询就绪。JSON 仅传输文本与结构化标注，不含媒体文件。
-- 🎞️ **上传视频即可提问** — 拖入 MP4/MOV/WebM/MKV/AVI 片段（≤ 95 MiB），等待后端离线构建完整记忆后即可回放与提问。无需眼镜也能测试整条流水线。
-- 🎨 **个性化阅读体验** — 所有页面共用明/暗主题、中/英文与三档字号设置，并按浏览器记忆。
+<details>
+<summary><b>安装与 MCP 客户端配置</b></summary>
+<pre><code>cd src/mcp
+pip install -e .
+# 本地 stdio 传输（推荐桌面 CUA 客户端使用）：
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
+  python -m lightmem_mcp --transport stdio
+# 或远程 streamable-http 传输：
+LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
+  python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
+<p>在 MCP 客户端配置中加入 <code>lightmem-ego</code>（与 <code>cua-driver</code> 联调的完整双 MCP 配置见 <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a>）：</p>
+<pre><code>{
+  "mcpServers": {
+    "lightmem-ego": {
+      "command": "python",
+      "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
+      "env": {
+        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
+        "LIGHTMEM_WORKSPACE_ID": "desktop_default"
+      }
+    }
+  }
+}</code></pre>
+</details>
 
-> [!NOTE]
-> 管理员模式会在当前浏览器标签页解锁编辑控件（默认本地口令：`lightmem-admin`，可通过 `window.__LIGHTMEM_ADMIN_CODE__` 配置）。后端的可编辑性、版本与幂等校验依然生效。
-
-<div align="center">
-  <img src="./figs/web_memory_studio.jpg" width="95%" alt="Memory Studio 界面：展示全局 M_lt 目录中各会话的 M_lt、情景、语义与视觉版本、活跃 Playground 会话入口及 Import Memory 导入按钮">
-</div>
-
-*Memory Studio（`/#/memory`）：集中查看活跃 Playground 会话与全局 `M_lt` 归档目录、导入文本记忆，并按会话打开各自的 `M_lt`、情景、语义与视觉版本。*
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/graph_visualize_dark.png">
-    <img src="./figs/graph_visualize.png" width="100%" alt="情景图谱按事件时间轴展开并显示实体，右侧为边宽体现支持度的语义事实图谱">
-  </picture>
-</div>
-
-*双图并行展示。情景图谱按事件时间轴布局，选中事件即可展开相关实体；语义图谱保存稳定事实，连线粗细表示支持该关系的证据量。*
-
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="./figs/episodic_dark.png"><img src="./figs/episodic.png" width="100%" alt="展开后的情景事件：包含描述、视觉摘要、场景与视觉对象"></picture>
-      <br><b>展开任意事件</b><br>描述、视觉摘要、场景<br>以及所含对象
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="./figs/graph_dark.png"><img src="./figs/graph.png" width="100%" alt="会话记忆记录：显示各层级计数、就绪状态与 JSON 导出按钮"></picture>
-      <br><b>查看记忆记录</b><br>各层级数量、就绪标签<br>与一键 JSON 导出
-    </td>
-  </tr>
-</table>
-
-**回放与上传。** 已保存视频回放会保留播放进度与提问历史。对于新上传的视频，请等待完整视频记忆与检索索引构建完毕后再回放和提问。提问会基于会话已生成的记忆独立作答，不受当前播放进度影响；如需限定时段，可在问题中写明时间范围。实时采集仍基于截至当前已接收到的输入。
-
-**记忆与证据更新。** 后端维护 `M_cur`、`M_st`、`M_lt` 及交互缓存。短期检索可结合词法与文本向量检索；查询携带时间约束与追问上下文；事件叙述优先于可选细节文本保留；图像证据附带采集时间与来源元数据。版本化快照确保在更新准备期间，查询仍稳定读取已发布的记忆状态。
-
-页面流程与部署见[前端指南](src/clients/web/README.md)，配置见[后端指南](src/backend/README.md)，文件格式与任务状态见[导入导出契约](src/backend/docs/memory_import_export.md)。
-
----
-
-<div id="architecture"></div>
-
-## 🏗️ 工作原理
-
-<div align="center">
-  <img src="./figs/system_design.png" width="90%" alt="LightMem-Ego 系统设计">
-</div>
-
-```text
-Rokid AI Glasses ─┐
-                  ├─► Stream API ─► M_cur ─► M_st ─► M_lt ─► Retrieval ─► Answer + Evidence
-Browser (web) ────┘                 current  short   long
-```
-
-| 记忆层 | 范围 | 示例 |
-| :--- | :--- | :--- |
-| **`M_cur`** 当前记忆 | 随画面实时更新的当前场景 | "我现在在看什么？" |
-| **`M_st`** 短期记忆 | 近期微事件、动作与对话 | "她刚才跟我说了什么？" |
-| **`M_lt`** 长期记忆 | 整合后的情景、习惯、偏好与语义事实 | "我周五通常做什么？" |
-
-后端将每段会话切分为短事件锚点，并按锚点存储多模态证据。长期记忆层（`M_lt`）由 **EM²Mem**（EMNLP 2026 Findings，[arXiv:2609.00551](https://arxiv.org/abs/2609.00551)）构建：以事件为检索单元，通过情景图谱与语义图谱将整段会话关联起来。查询时，系统直接检索对齐好的事件级证据——画面描述、转写文本、关键帧、时间戳——而无需在推理阶段重新对齐零散片段。
-
-<div align="center">
-  <img src="./figs/em2mem_architecture.png" width="100%" alt="EM²Mem 架构：以事件为中心的多模态记忆模式、事件关联图谱构建与轻量检索">
-</div>
-
-*一张图看懂 EM²Mem。视频被切分为 30 秒事件锚点，每个锚点成为一个保存密集描述、转写、关键帧与元数据的记忆单元。情景图谱与语义图谱将这些单元连接起来，检索阶段直接从中读取有据证据，避免查询时重新对齐原始碎片。*
-
-### 🧩 重构后的可插拔平台架构
-
-架构重构将 LightMem-Ego 从单一流水线记忆应用升级为模块化、可插拔的多模态智能体研究平台：
-
-```text
-Clients (Rokid Glasses / Web / Video / CUA MCP)
-    ─► Unified Protocols & Ingress   (src/protocols/, ingress/)
-    ─► Session Services & Registries (services/, registries/, configs/)
-    ─► Pluggable Agent Harness       (em2mem_online | api_stream | 外部 entry-point 插件)
-    ─► Model Backbones               (OpenAI 兼容 VLM / 本地 vLLM / Gemini Live)
-    ─► Unified Events & Memory Workspace
-```
-
-- **无需重造应用即可复现与接入其他论文：** 实现 Python `Harness` 契约（[`src/backend/contracts/harness.py`](src/backend/contracts/harness.py)），或在外部包中通过 `[project.entry-points."lightmem_ego.harnesses"]` 注册入口，即可直接复用眼镜/摄像头实时采集、视频回放、统一观测接入、SSE/WebSocket 流式推送与记忆 UI。
-- **Playground 同源公平对比：** 在同一段视频或实时画面上独立切换 **Agent Harness**、**Input Source** 与 **Model**，界面控件与能力标签通过 `GET /v2/capabilities` 动态适配。
-- **配置驱动的模型与 Profile 注册：** 新增 OpenAI 兼容 VLM、本地 vLLM 服务或原生流式模型时，只需在 [`configs/models/default_models.yaml`](configs/models/default_models.yaml) 与 [`configs/profiles/`](configs/profiles/) 注册，无需修改路由或前端代码。
-
-<div align="center">
-  <img src="./figs/web_playground.jpg" width="95%" alt="LightMem-Ego Playground 界面：支持独立选择 Agent Harness、Input Source 与模型，并动态展示当前后端能力标签">
-</div>
-
-*Playground 工作台：可在同一视频或实时流上独立切换 Agent Harness、Input Source 与模型，底部能力标签（`Visual understanding`、`Memory QA`、`Event retrieval`、`Memory editing`）会随所选后端自动变化。*
-
-完整的扩展契约、插件入口与 API 参考详见 [`src/backend/docs/platform_v2_zh.md`](src/backend/docs/platform_v2_zh.md)。
-
----
-
-<div id="results"></div>
-
-## 📊 实验结果
-
-### 端到端系统 — LightMem-Ego
-
-> [!NOTE]
-> 以下数据来自一个规模较小、刻意均衡的测试集——**5 段日常生活视频（总计约 45.7 分钟）上的 27 个查询（每个场景 9 个）**——采集自**论文使用的手机与眼镜客户端配置**。在开源版本中，手机端为运行在**手机浏览器**中的 Web 前端（调用手机自身摄像头和麦克风），原生 App 见[路线图](#roadmap)。这些数字用于衡量当前原型表现，而非公开榜单。结果报告自 [LightMem-Ego 论文](https://arxiv.org/abs/2607.11487)。
-
-**检索准确率** — 检索记忆条目的 Recall@k 以及首个相关命中的 MRR：
-
-| 场景 | R@1 | R@3 | R@5 | MRR |
-| :--- | :---: | :---: | :---: | :---: |
-| Object finding（物品查找） | 22.2 | 66.7 | 77.8 | 0.454 |
-| Conversation recall（对话回顾） | 44.4 | 55.6 | 55.6 | 0.481 |
-| Life summarization（生活总结） | 88.9 | 100.0 | 100.0 | 0.944 |
-| **Overall（总计）** | **51.9** | **74.1** | **77.8** | **0.627** |
-
-**回答准确率** — 日常场景经历问答：
-
-| 场景 | LLM-Judge | Human |
-| :--- | :---: | :---: |
-| Object finding（物品查找） | 44.4 | 55.6 |
-| Conversation recall（对话回顾） | 33.3 | 33.3 |
-| Life summarization（生活总结） | 77.8 | 77.8 |
-| **Overall（总计）** | **51.9** | **55.6** |
-
-**延迟** — 两种客户端配置下的 P50 / P90：
-
-| 阶段 | Phone P50 | Phone P90 | Glasses P50 | Glasses P90 |
-| :--- | :---: | :---: | :---: | :---: |
-| *短期记忆问答* | | | | |
-| Retrieval（检索） | 76 ms | 131 ms | 44 ms | 87 ms |
-| Time to first token（首字延迟） | 532 ms | 643 ms | 423 ms | 494 ms |
-| Answer generation（回答生成） | 6.13 s | 10.11 s | 6.81 s | 9.14 s |
-| **End-to-end（端到端）** | **6.42 s** | **10.34 s** | **6.95 s** | **9.31 s** |
-| *长期记忆问答* | | | | |
-| Retrieval（检索） | 2.99 s | 3.84 s | 3.06 s | 3.44 s |
-| Time to first token（首字延迟） | 4.64 s | 5.44 s | 4.74 s | 5.07 s |
-| Answer generation（回答生成） | 5.78 s | 9.56 s | 4.37 s | 9.16 s |
-| **End-to-end（端到端）** | **10.57 s** | **13.93 s** | **8.61 s** | **13.60 s** |
-
-*Glasses 列为眼镜端配置。短期查询保持近交互式延迟；长期查询以延迟换取更长的时间覆盖范围。*
-
-### 长期记忆引擎 — EM²Mem
-
-长期记忆层（`M_lt`）由 EM²Mem 构建。下表为 EM²Mem 论文报告的三个长视频与第一视角基准的平均准确率（%）：
-
-| 方法 | EgoLifeQA | Ego-R1 Bench | Video-MME (L) |
-| :--- | :---: | :---: | :---: |
-| GPT-5 | 48.6 | 46.3 | 74.3 |
-| HippoRAG | 59.6 | 56.0 | 52.1 |
-| M3-Agent | 53.5 | 52.0 | 55.3 |
-| Ego-R1 | 53.0 | 52.0 | 42.7 |
-| WorldMM | 65.6 | 65.3 | 76.6 |
-| **EM²Mem** | **66.0** | **67.7** | **76.8** |
-
-与最强基线（相同评测设置下复现的 WorldMM）对比：
-
-| 指标 | EM²Mem | WorldMM | 提升 |
-| :--- | :---: | :---: | :---: |
-| 单次查询平均延迟 | **98.21 s** | 459.00 s | 提速 4.67× |
-| 评测总挂钟时间 | **6,138 s** | 229,502 s | 提速 37.4× |
-| 总 Token 消耗 | **15.27M** | 42.03M | 减少 63.7% |
-
-EM²Mem 将多模态对齐与图谱组织前移到离线记忆构建阶段，因此推理时可直接读取预构建的事件索引记忆单元，无需重新对齐孤立片段。完整的分类别表格见 [EM²Mem 研究 README](research/em2mem/README.md#reported-results)；在线后端详情见[后端 README](src/backend/README.md#results)。
-
----
-
-<div id="comparison"></div>
-
-## 🆚 对比其他系统
-
-代表性商业助手、纯文本记忆系统与第一视角多模态助手的能力对比（基于公开描述，而非实测性能）：
-
-| 系统 | 平台与输入 | 实时音视频流 | 当前/短期多模态记忆 | 长期情景记忆 | 长期语义记忆 | 带时间戳证据 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| ChatGPT Memory | 文本对话 | — | — | — | Partial | — |
-| Mem0-style memory | 文本与智能体记忆 | — | Partial | — | ✓ | Partial |
-| Memories.ai | 视频归档与视觉记忆 | Partial | Partial | ✓ | Partial | Partial |
-| Gemini Live | 手机 | ✓ | Partial | — | — | — |
-| Ray-Ban Meta AI Glasses | 眼镜 | Partial | Partial | — | — | — |
-| Vinci | 手机或可穿戴相机 | ✓ | ✓ | Partial | Partial | Partial |
-| VisualClaw | 流式视频 + Agent 工作台 | Partial | Partial | — | Partial | Partial |
-| VisionClaw | 智能眼镜 | ✓ | Partial | — | — | Partial |
-| Egocentric Co-Pilot | 智能眼镜 + Web Agent | ✓ | ✓ | Partial | Partial | Partial |
-| EgoButler | AI 眼镜第一视角音视频 | Partial | Partial | Partial | Partial | ✓ |
-| **LightMem-Ego** | **手机与眼镜风格客户端** | **✓** | **✓** | **✓** | **✓** | **✓** |
-
-**✓** 作为显式一等组件实现 · **Partial** 有限、隐式、离线、会话级或模态受限 · **—** 未明确支持或未公开描述。改编自 [LightMem-Ego 论文](https://arxiv.org/abs/2607.11487)。*Phone 为论文评测客户端——开源客户端为浏览器前端与 Rokid AI 眼镜 App。*
+客户端配置、双 MCP 联调演示、OpenSky sidecar 及确定性跨任务轨迹回放基准见：[`src/mcp/README.md`](src/mcp/README.md)。
 
 ---
 
@@ -676,13 +421,14 @@ EM²Mem 将多模态对齐与图谱组织前移到离线记忆构建阶段，因
 
 | 路径 | 内容说明 | 文档 |
 | :--- | :--- | :--- |
+| [`docs/`](docs/) | 功能与场景使用指南（记忆工作台、Rokid AI 眼镜） | [记忆工作台](docs/memory_workspace_zh.md) · [眼镜](docs/scenarios/glasses_zh.md) |
+| [`research/`](research/) | 科研概览、架构创新与实验结果、EM²Mem 离线基准及 StreamHarness 复现 | [概览](research/README_zh.md) · [EM²Mem](research/em2mem/README.md) · [StreamHarness](research/streamharness/README.md) |
 | [`configs/`](configs/) | 声明式模型、Harness、设备与 Profile 注册配置（`models/`、`harnesses/`、`devices/`、`profiles/`、`app.yaml`） | [`default_models.yaml`](configs/models/default_models.yaml) |
-| [`src/protocols/`](src/protocols/) | 跨端统一的观测、会话与事件协议定义 | — |
+| [`src/protocols/`](src/protocols/) | 跨端统一的观测、会话与事件协议定义 | [README](src/protocols/README.md) |
 | [`src/backend/`](src/backend/) | 模块化 FastAPI 平台服务（`api/`、`ingress/`、`services/`、`registries/`、`contracts/`、`harnesses/`、`storage/`）及 EM²Mem Online Workers | [README](src/backend/README.md) · [平台指南](src/backend/docs/platform_v2_zh.md) |
 | [`src/clients/web/`](src/clients/web/) | Web 平台前端（首页、Playground、Memory Studio、Scenarios、Devices、回放/上传、图谱、编辑与导入导出） | [README](src/clients/web/README.md) |
 | [`src/clients/glasses/rokid/`](src/clients/glasses/rokid/) | Rokid AI 眼镜 Android 应用（Kotlin、Jetpack Compose、CameraX） | [README](src/clients/glasses/rokid/README.md) |
 | [`src/mcp/`](src/mcp/) | CUA MCP Server（`lightmem_mcp`）、`DesktopCaptureBridge`、客户端配置与跨任务演示 | [README](src/mcp/README.md) |
-| [`research/em2mem/`](research/em2mem/) | 离线 EM²Mem 研究实现、预处理与评测代码 | [README](research/em2mem/README.md) |
 | [`compose.yaml`](compose.yaml)、[`deploy/`](deploy/) | Docker Compose 栈与部署说明 | [DOCKER_zh.md](deploy/DOCKER_zh.md) |
 
 ---

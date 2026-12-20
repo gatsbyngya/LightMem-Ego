@@ -239,7 +239,7 @@ Evaluated on a small, intentionally balanced set — 27 queries (nine per scenar
 | Answer generation | 5.78 s | 9.56 s | 4.37 s | 9.16 s |
 | **End-to-end** | **10.57 s** | **13.93 s** | **8.61 s** | **13.60 s** |
 
-Answer accuracy is 51.9% (LLM-judge) and 55.6% (human) overall — see the [main README](../../README.md#results) for the per-scenario breakdown.
+Answer accuracy is 51.9% (LLM-judge) and 55.6% (human) overall — see the [research overview](../../research/README.md#results) for the per-scenario breakdown.
 
 ### Long-term memory engine — EM²Mem
 
