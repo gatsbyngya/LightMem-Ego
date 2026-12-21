@@ -14,7 +14,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.content.ContextCompat
 import cn.zjukg.lightmem.glass.BuildConfig
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoDiagnostics
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniDiagnostics
 
 typealias BareKeyHandler = (BareKeyEvent) -> Boolean
 
@@ -219,7 +219,7 @@ class BareGlassesInputDispatcher(context: Context) {
     }
 
     private fun logConsumedKey(label: String) {
-        LightMemEgoDiagnostics.log(
+        LightMemOmniDiagnostics.log(
             appContext,
             "input-key-consumed",
             "source=${label.toLogValue()} uptimeMs=${SystemClock.uptimeMillis()}",
@@ -234,7 +234,7 @@ class BareGlassesInputDispatcher(context: Context) {
         dropped: Boolean,
         error: String = "",
     ) {
-        LightMemEgoDiagnostics.log(
+        LightMemOmniDiagnostics.log(
             appContext,
             "input-action",
             inputActionLogDetail(

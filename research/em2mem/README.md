@@ -18,11 +18,11 @@
   <b>EM²Mem</b> organizes long videos into event-indexed multimodal memory cells, then retrieves a compact, evidence-grounded view for large language models.
 </p>
 
-This directory is the **offline research and reproduction implementation** of EM²Mem, maintained inside the [LightMem-Ego](https://github.com/zjunlp/LightMem-Ego) repository. It is intentionally separate from the online glasses runtime. The product backend lives under [`src/backend`](../../src/backend/), while this directory contains dataset preprocessing, memory construction, visual indexing, and benchmark evaluation.
+This directory is the **offline research and reproduction implementation** of EM²Mem, maintained inside the [LightMem-Omni](https://github.com/zjunlp/LightMem-Omni) repository. It is intentionally separate from the online glasses runtime. The product backend lives under [`src/backend`](../../src/backend/), while this directory contains dataset preprocessing, memory construction, visual indexing, and benchmark evaluation.
 
 The [Google Drive reproduction artifacts](https://drive.google.com/drive/folders/1YZCp8O7Sje-kh3mFpcwnzz19x0tUvELD) folder contains the artifacts and result files provided for reproduction, including generated outputs and evaluation results. Dataset files and model weights may be subject to their original distribution terms.
 
-> **Snapshot status.** This research snapshot was migrated from EM2Mem commit `13dc3bbefbf2001b046eb5ce02f62bcf8b5da2a0`. The migration does not change the LightMem-Ego backend, frontend, Android app, or deployment stack.
+> **Snapshot status.** This research snapshot was migrated from EM2Mem commit `13dc3bbefbf2001b046eb5ce02f62bcf8b5da2a0`. The migration does not change the LightMem-Omni backend, frontend, Android app, or deployment stack.
 
 ## Why EM²Mem
 
@@ -172,10 +172,10 @@ The efficiency comparison below uses the strongest baseline reproduced under the
 - An OpenAI-compatible LLM endpoint for captioning, graph construction, and answer generation
 - `ffmpeg`/video decoding support for the selected dataset
 
-The research environment is separate from the LightMem-Ego backend environment. Run all commands from this directory:
+The research environment is separate from the LightMem-Omni backend environment. Run all commands from this directory:
 
 ```bash
-cd LightMem-Ego/research/em2mem
+cd LightMem-Omni/research/em2mem
 ```
 
 Set the LLM credentials before running the pipeline:
@@ -283,7 +283,7 @@ The two EM²Mem directories serve different purposes:
 | Location | Role |
 | :--- | :--- |
 | `research/em2mem/` | Offline experiments, paper reproduction, preprocessing, and benchmark evaluation |
-| `src/backend/src/em2mem/` | Online runtime implementation used by LightMem-Ego's memory workers and query service |
+| `src/backend/src/em2mem/` | Online runtime implementation used by LightMem-Omni's memory workers and query service |
 
 They are not currently a single importable package. Do not add `research/em2mem/src` to the production backend `PYTHONPATH`; this prevents research dependencies and runtime behavior from being mixed accidentally.
 
@@ -300,8 +300,8 @@ If you use EM²Mem, please cite:
 }
 ```
 
-When using the complete LightMem-Ego system, please also cite the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487).
+When using the complete LightMem-Omni system, please also cite the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487).
 
 ## License and acknowledgements
 
-EM²Mem is released under the [MIT License](LICENSE) as part of the ZJUNLP LightMem-Ego project. The repository includes components derived from other open-source projects; retain their notices and consult the bundled licenses before redistribution. The visual embedding implementation includes its own upstream Apache license at [`src/em2mem/embedding/VLM2Vec/LICENSE`](src/em2mem/embedding/VLM2Vec/LICENSE).
+EM²Mem is released under the [MIT License](LICENSE) as part of the ZJUNLP LightMem-Omni project. The repository includes components derived from other open-source projects; retain their notices and consult the bundled licenses before redistribution. The visual embedding implementation includes its own upstream Apache license at [`src/em2mem/embedding/VLM2Vec/LICENSE`](src/em2mem/embedding/VLM2Vec/LICENSE).

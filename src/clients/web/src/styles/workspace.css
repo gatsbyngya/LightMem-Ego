@@ -1,4 +1,4 @@
-/* Final visual layer for the LightMem-Ego workspace. */
+/* Final visual layer for the LightMem-Omni workspace. */
 .app-shell { padding-inline: 28px; }
 .app-topbar {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

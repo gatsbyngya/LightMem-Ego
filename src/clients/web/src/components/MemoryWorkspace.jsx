@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useCallback } from 'react'
 import { LanguageContext, translateText } from '../i18n.jsx'
 import SiteHeader from './SiteHeader.jsx'
 
-const LANGUAGE_KEY = 'lightmem-ego.ui-language.v1'
+const LANGUAGE_KEY = 'lightmem-omni.ui-language.v1'
 function initialLanguage() {
   try { return localStorage.getItem(LANGUAGE_KEY) === 'zh' ? 'zh' : 'en' }
   catch { return 'en' }
@@ -17,7 +17,7 @@ export default function MemoryWorkspace() {
   const t = useMemo(() => (text, params) => translateText(language, text, params), [language])
   useEffect(() => {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
-    document.title = `${t('Memories')} · LightMem-Ego`
+    document.title = `${t('Memories')} · LightMem-Omni`
     try { localStorage.setItem(LANGUAGE_KEY, language) } catch {}
   }, [language, t])
   useEffect(() => {

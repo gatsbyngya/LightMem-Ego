@@ -1,14 +1,14 @@
-package cn.zjukg.lightmem.glass.lightmem_ego
+package cn.zjukg.lightmem.glass.lightmem_omni
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class LightMemEgoApiClientQuestionResultTest {
+class LightMemOmniApiClientQuestionResultTest {
     @Test
     fun audioQuestionTextIsParsedAsQuestionNotAnswer() {
-        val result = LightMemEgoApiClient().parseAudioQuestionSubmitResult(
+        val result = LightMemOmniApiClient().parseAudioQuestionSubmitResult(
             JSONObject()
                 .put("status", "queued")
                 .put("task_id", "task-1")
@@ -22,7 +22,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun nestedTextIsNotTreatedAsTaskAnswer() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put(
@@ -37,7 +37,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun topLevelAnswerIsAccepted() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put("answer", "There is a laptop on the desk."),
@@ -48,7 +48,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun nestedResultAnswerIsAccepted() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put(
@@ -63,7 +63,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun topLevelAnswerAudioUrlIsAccepted() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put("answer", "Done.")
@@ -75,7 +75,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun nestedAnswerAudioUrlIsAccepted() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put(
@@ -91,7 +91,7 @@ class LightMemEgoApiClientQuestionResultTest {
 
     @Test
     fun legacyResponseFieldIsNotTreatedAsAnswer() {
-        val result = LightMemEgoApiClient().parseQueryTaskResult(
+        val result = LightMemOmniApiClient().parseQueryTaskResult(
             JSONObject()
                 .put("status", "done")
                 .put("response", "This should not be used as an answer."),

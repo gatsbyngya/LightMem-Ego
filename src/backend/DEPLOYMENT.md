@@ -5,7 +5,7 @@ This guide describes how to deploy the Em2Mem Online Server on a new GPU server 
 ## Target Layout
 
 ```text
-lightmem_ego-online-server-release/
+lightmem_omni-online-server-release/
   .venv/             general API, query, memory, visual, and live ingest runtime
   .venv_whisperx/    ASR/preprocess runtime with WhisperX and CUDA packages
   .env               local secrets and deployment configuration
@@ -37,8 +37,8 @@ sudo apt-get install -y python3 python3-venv python3-dev build-essential ffmpeg 
 
 ```bash
 cd /opt/em2mem
-unzip /path/to/lightmem_ego-online-server-release.zip
-cd lightmem_ego-online-server-release
+unzip /path/to/lightmem_omni-online-server-release.zip
+cd lightmem_omni-online-server-release
 ```
 
 Any path is fine. Avoid placing model weights or runtime data inside git-tracked directories unless they are ignored.

@@ -47,7 +47,7 @@ done
 | --- | --- |
 | 修改存储、接入限制、跨域和公开配额 | [app.yaml](../../../configs/app.yaml) 由 [settings.py](../settings.py) 解析。[PlaygroundPolicy](../playground_policy.py) 统一处理公开列表和配额。公开模式仅允许模拟座舱，私有插件仍受后端限制。 |
 | 添加模型或切换默认值 | 在 [models](../../../configs/models/) 描述模型与环境变量名，在 [harnesses](../../../configs/harnesses/) 设置默认模型和运行参数。会话明确传入的值优先于指定的 profile，再使用对应 Harness 默认值。公开部署可用 `LIGHTMEM_HOSTED_MODELS` 覆盖托管列表。 |
-| 添加外部 Harness | 在独立包的 `lightmem_ego.harnesses` entry point 返回能力描述和工厂，通过 `LIGHTMEM_HARNESS_PLUGINS` 启用。内置适配器由 [builtins.py](../registries/builtins.py) 装配。能力来自适配器，YAML 负责显示信息与默认参数。 |
+| 添加外部 Harness | 在独立包的 `lightmem_omni.harnesses` entry point 返回能力描述和工厂，通过 `LIGHTMEM_HARNESS_PLUGINS` 启用。内置适配器由 [builtins.py](../registries/builtins.py) 装配。能力来自适配器，YAML 负责显示信息与默认参数。 |
 | 修改角色对应的模型 | [model_policy.py](../harnesses/em2mem_online/model_policy.py) 管理旧环境变量的优先级。[config_values.py](../config_values.py) 处理类型和别名。查询使用会话的只读凭据，后台工作进程使用部署配置。 |
 | 调整问答流程 | [query](../harnesses/em2mem_online/query/) 下的 question_intent 判断意图，query_time 处理时钟，session_state 读取版本，memory_completeness 评估证据，answer_prompts 构造提示词，generation 处理重试和流，stream_answer 标注流式证据，timing 记录耗时。query_engine 负责编排和长期引擎。 |
 | 改工作台的数据加载 | [catalog.js](../../clients/web/src/pages/playground/catalog.js) 选择模型和输入源。[usePanelData.js](../../clients/web/src/pages/playground/usePanelData.js) 按可见面板读取数据，切换时取消请求，对密集通知合并刷新。 |

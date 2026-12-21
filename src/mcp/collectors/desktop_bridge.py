@@ -62,7 +62,7 @@ class DesktopCaptureBridge:
         caption: str | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Upload one sampled desktop screenshot directly to LightMem-Ego HTTP frames endpoint."""
+        """Upload one sampled desktop screenshot directly to LightMem-Omni HTTP frames endpoint."""
         if sequence_id is None:
             self._seq += 1
             seq = self._seq

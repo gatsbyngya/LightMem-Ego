@@ -1,22 +1,22 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../../../figs/lockup_compact_dark.png">
-    <img src="../../../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../../../figs/lockup_compact_omni_dark.png">
+    <img src="../../../../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
-# LightMem-Ego · Rokid AI Glasses App
+# LightMem-Omni · Rokid AI Glasses App
 
 <p>
-  <a href="../../../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
-  <a href="https://github.com/zjunlp/LightMem-Ego/releases/tag/v1.0.0">Download APK</a> &nbsp;·&nbsp;
-  <a href="https://lightmem-ego.zjukg.cn/">Live Demo</a> &nbsp;·&nbsp;
+  <a href="../../../../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
+  <a href="https://github.com/zjunlp/LightMem-Omni/releases/tag/v1.0.0">Download APK</a> &nbsp;·&nbsp;
+  <a href="https://lightmem-omni.zjukg.cn/">Live Demo</a> &nbsp;·&nbsp;
   <a href="../../../backend/README.md">Backend</a>
 </p>
 
-The wearable client for [LightMem-Ego](../../../../README.md). The app captures first-person camera frames and microphone audio from Rokid AI Glass, uploads them to a LightMem-Ego backend over HTTP, and displays memory-grounded answers on the glasses screen. It demonstrates what an always-on personal AI assistant looks like at the edge.
+The wearable client for [LightMem-Omni](../../../../README.md). The app captures first-person camera frames and microphone audio from Rokid AI Glass, uploads them to a LightMem-Omni backend over HTTP, and displays memory-grounded answers on the glasses screen. It demonstrates what an always-on personal AI assistant looks like at the edge.
 
-Users can ask a preset question with a touchpad click or record a voice question with the physical button. When speaking isn't convenient, the same live session can be joined from the [web page](https://lightmem-ego.zjukg.cn/) and queried by typing instead.
+Users can ask a preset question with a touchpad click or record a voice question with the physical button. When speaking isn't convenient, the same live session can be joined from the [web page](https://lightmem-omni.zjukg.cn/) and queried by typing instead.
 
 The app uses standard Android APIs — Jetpack Compose UI, CameraX frame capture, `AudioRecord` microphone capture, and HTTP multipart upload — and needs no phone-side SDK at runtime.
 
@@ -25,11 +25,11 @@ The app uses standard Android APIs — Jetpack Compose UI, CameraX frame capture
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/demo_slide7_cropped_for_emnlp_01.png" alt="Rokid AI Glass demo view showing a LightMem-Ego answer over the user's real-world scene" width="300" />
+      <img src="assets/demo_slide7_cropped_for_emnlp_01.png" alt="Rokid AI Glass demo view showing a LightMem-Omni answer over the user's real-world scene" width="300" />
       <br><b>User perspective</b><br>An answer over the real-world scene
     </td>
     <td align="center" width="50%">
-      <img src="assets/glass_1_01.png" alt="LightMem-Ego glasses UI showing an audio question, answer page, latency, and touch controls" width="300" />
+      <img src="assets/glass_1_01.png" alt="LightMem-Omni glasses UI showing an audio question, answer page, latency, and touch controls" width="300" />
       <br><b>Glasses app UI</b><br>Question, answer page, latency, and touch controls
     </td>
   </tr>
@@ -39,7 +39,7 @@ The app uses standard Android APIs — Jetpack Compose UI, CameraX frame capture
 
 ### Option 1 — Download the released APK
 
-Grab `app-release.apk` from the [v1.0.0 release](https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk), then install it over ADB:
+Grab `app-release.apk` from the [v1.0.0 release](https://github.com/zjunlp/LightMem-Omni/releases/download/v1.0.0/app-release.apk), then install it over ADB:
 
 ```bash
 adb devices                       # confirm the glasses are visible
@@ -67,7 +67,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Rokid AI Glass, with ADB enabled.
 - Android Studio, or the Android SDK command-line tools.
 - A JDK compatible with the Android Gradle Plugin used by this project.
-- A reachable LightMem-Ego backend API.
+- A reachable LightMem-Omni backend API.
 
 ## 🕹️ Using The App
 
@@ -85,7 +85,7 @@ After launching, you first see the welcome screen:
 
 <img src="assets/welcome_page.png" alt="Welcome page of the app" width="260" />
 
-Press and hold the touchpad to start a session. When the small text below the **“LightMem-Ego”** title shows a specific number of days, the app has connected to the backend; once the Answer section is ready, you can start asking questions:
+Press and hold the touchpad to start a session. When the small text below the **“LightMem-Omni”** title shows a specific number of days, the app has connected to the backend; once the Answer section is ready, you can start asking questions:
 
 <img src="assets/start_session.png" alt="After starting a session" width="260" />
 
@@ -95,7 +95,7 @@ There are two ways to ask:
 - **Voice questions** — push the physical button to start recording, then push it again to stop and submit.
 
 > [!TIP]
-> Speaking isn't the only way in. Open the [web page](https://lightmem-ego.zjukg.cn/), select the **Rokid** mode (not *Rokid RTMP*, which is for testing other functions) and start — it joins the same live session running on the glasses, so you can type instead:
+> Speaking isn't the only way in. Open the [web page](https://lightmem-omni.zjukg.cn/), select the **Rokid** mode (not *Rokid RTMP*, which is for testing other functions) and start — it joins the same live session running on the glasses, so you can type instead:
 
 <img src="assets/frontend_rokid.png" alt="Asking questions about the live glasses session from the web page" />
 
@@ -113,11 +113,11 @@ There are two ways to ask:
 
 Backend endpoint, input mode, preset questions, and capture rates live in one file:
 
-[`app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt`](app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt)
+[`app/src/main/java/cn/zjukg/lightmem/glass/lightmem_omni/LightMemOmniConfig.kt`](app/src/main/java/cn/zjukg/lightmem/glass/lightmem_omni/LightMemOmniConfig.kt)
 
 | Setting | Default | Notes |
 | :--- | :--- | :--- |
-| `API_BASE_URL` | `https://lightmem-ego.zjukg.cn/api` | Change this to your own backend. |
+| `API_BASE_URL` | `https://lightmem-omni.zjukg.cn/api` | Change this to your own backend. |
 | `INPUT_MODE` | `rokid_frame_audio` | Matches the backend's Rokid adapter path. |
 | `PRESET_QUESTIONS` | Four everyday questions | Edit the list to suit your scenario. |
 | `FRAME_INTERVAL_MS` | `1000` | Frame upload cadence. |
@@ -135,12 +135,12 @@ The backend must be started with `input_mode=rokid_frame_audio`, and it never ca
 src/clients/glasses/rokid/
   app/src/main/java/cn/zjukg/lightmem/glass/
     activities/main/            # Android entry activity
-    activities/lightmem_ego/    # Glasses UI and session state
+    activities/lightmem_omni/    # Glasses UI and session state
     camera/                     # CameraX binding helper
     input/                      # Rokid key and touchpad input dispatcher
     ui/design/                  # Glasses-oriented UI components
     ui/theme/                   # Compose theme
-    lightmem_ego/               # API client, audio/image helpers
+    lightmem_omni/               # API client, audio/image helpers
   app/src/main/AndroidManifest.xml
   gradle/libs.versions.toml
 ```

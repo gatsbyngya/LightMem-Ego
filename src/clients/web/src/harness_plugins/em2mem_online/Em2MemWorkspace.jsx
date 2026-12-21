@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AskPanel from '../../components/AskPanel.jsx'
 import LiveView from '../../components/LiveView.jsx'
 import { BackendFeaturesProvider, useBackendFeatures } from '../../components/BackendFeatures.jsx'
-import { getSessionTitle } from '../../api/lightmem_egoApi.js'
-import { useAskLightMemEgo } from '../../hooks/useAskLightMemEgo.js'
+import { getSessionTitle } from '../../api/lightmem_omniApi.js'
+import { useAskLightMemOmni } from '../../hooks/useAskLightMemOmni.js'
 import { useRealtimeStream } from '../../hooks/useRealtimeStream.js'
 import { useLanguage } from '../../i18n.jsx'
 import MemoryStudioPage from '../../pages/memory_studio/MemoryStudioPage.jsx'
@@ -21,7 +21,7 @@ function Workspace({ route }) {
   const [sessionTitles, setSessionTitles] = useState({})
   const titleLoadGenerationRef = useRef(0)
   const stream = useRealtimeStream()
-  const ask = useAskLightMemEgo(stream.sessionId, {
+  const ask = useAskLightMemOmni(stream.sessionId, {
     syncBeforeAsk: stream.syncBeforeAsk,
     isDemoMode: stream.isDemoMode,
     askBaseUrl: stream.askBaseUrl,

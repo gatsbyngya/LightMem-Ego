@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createMemoryImport, formatMemoryImportError, getMemoryImportTask, retryAfterMs, validateImportFile } from '../api/memoryImportApi.js'
 
-export const IMPORT_STORAGE_KEY = 'lightmem-ego.memory-import.v1'
+export const IMPORT_STORAGE_KEY = 'lightmem-omni.memory-import.v1'
 export const IMPORT_POLL_WINDOW_MS = 30 * 60 * 1000
 
 function restoreTask() {

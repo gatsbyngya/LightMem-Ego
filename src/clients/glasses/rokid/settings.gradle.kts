@@ -48,5 +48,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LightMem-Ego"
+rootProject.name = "LightMem-Omni"
 include(":app")

@@ -1,19 +1,19 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_dark.png">
-    <img src="../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_omni_dark.png">
+    <img src="../../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
   <a href="../../README.md#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <b>English</b> &nbsp;·&nbsp; <a href="glasses_zh.md"><b>简体中文</b></a>
 </p>
 
 # 👓 Scenario Guide: Rokid AI Glasses
 
-The **Rokid AI Glasses** client brings always-on, hands-free egocentric memory to wearable hardware. It captures first-person camera frames and microphone audio directly on the glasses via standard Android APIs (`CameraX`, `AudioRecord`, Jetpack Compose), uploads them to a LightMem-Ego backend over HTTP, and displays memory-grounded answers on the glasses HUD. When speaking isn't convenient, you can join the exact same live session from the web UI and ask typed questions instead.
+The **Rokid AI Glasses** client brings always-on, hands-free egocentric memory to wearable hardware. It captures first-person camera frames and microphone audio directly on the glasses via standard Android APIs (`CameraX`, `AudioRecord`, Jetpack Compose), uploads them to a LightMem-Omni backend over HTTP, and displays memory-grounded answers on the glasses HUD. When speaking isn't convenient, you can join the exact same live session from the web UI and ask typed questions instead.
 
 <table align="center">
   <tr>
@@ -41,7 +41,7 @@ The **Rokid AI Glasses** client brings always-on, hands-free egocentric memory t
 
 ### Option 1 — Try our hosted demo server (prebuilt APK)
 
-Download `app-release.apk` from the [v1.0.0 release](https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk) and install it over ADB:
+Download `app-release.apk` from the [v1.0.0 release](https://github.com/zjunlp/LightMem-Omni/releases/download/v1.0.0/app-release.apk) and install it over ADB:
 
 ```bash
 adb devices                       # confirm the glasses are visible
@@ -49,13 +49,13 @@ adb install -r app-release.apk
 ```
 
 > [!WARNING]
-> The released `app-release.apk` has `API_BASE_URL` compiled in pointing to our hosted demo server (`https://lightmem-ego.zjukg.cn/api`) and **cannot** be switched to a self-hosted backend at runtime.
+> The released `app-release.apk` has `API_BASE_URL` compiled in pointing to our hosted demo server (`https://lightmem-omni.zjukg.cn/api`) and **cannot** be switched to a self-hosted backend at runtime.
 
 ### Option 2 — Connect to your own self-hosted backend (build from source)
 
 Requires a JDK compatible with the project's Android Gradle Plugin and the Android SDK (or Android Studio).
 
-1. Edit `API_BASE_URL` in [`LightMemEgoConfig.kt`](../../src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) to point to your self-hosted backend URL.
+1. Edit `API_BASE_URL` in [`LightMemOmniConfig.kt`](../../src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_omni/LightMemOmniConfig.kt) to point to your self-hosted backend URL.
 2. Build and install the debug APK:
 
 ```bash

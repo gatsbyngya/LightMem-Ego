@@ -21,7 +21,7 @@ export default function HomePage() {
         <MemoryFlow/>
         <div className="hero-copy">
           <div className="kicker"><i/> ZJUNLP <b>/</b> {zh ? '多模态智能体研究' : 'Multimodal Agents'}</div>
-          <h1>LightMem-Ego</h1>
+          <h1>LightMem-Omni</h1>
           <h2>{zh ? '让智能体记住你眼中的世界。' : 'Memory for the world you see.'}</h2>
           <p>{zh ? '将第一视角的视频和声音转化为可检索的长期记忆。回看过去的细节，追溯回答的依据，让智能体在合适的时刻主动提醒你。' : 'Turn first-person video and audio into searchable memories. Recall past moments, see the evidence behind each answer and get timely reminders as events unfold.'}</p>
           <div className="hero-actions">
@@ -50,7 +50,7 @@ export default function HomePage() {
           <FileText size={20}/><strong>{name}</strong><span>{detail}</span><small>arXiv <ArrowUpRight size={16}/></small>
         </a>)}
       </section>
-      <footer><span>LightMem-Ego · ZJUNLP</span><a href={repository}><Github size={16}/> GitHub</a></footer>
+      <footer><span>LightMem-Omni · ZJUNLP</span><a href={repository}><Github size={16}/> GitHub</a></footer>
     </div>
   </div>
 }

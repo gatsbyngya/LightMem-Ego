@@ -1,4 +1,4 @@
-# LightMem-Ego v2 工作台
+# LightMem-Omni v2 工作台
 
 [English](platform_v2.md) · **简体中文**
 
@@ -106,7 +106,7 @@ curl -fsS -X POST "$api/sessions/$sid/stop"
 EM²Mem Online 的实现随本仓库发布。StreamHarness 通过 pip 安装，由本仓库适配器对接。Gemini Live 使用 WebSocket 客户端，OpenAI 兼容 API 使用 HTTP 客户端，两者共用会话和事件逻辑。外部算法包可以在自身的 `pyproject.toml` 声明入口。
 
 ```toml
-[project.entry-points."lightmem_ego.harnesses"]
+[project.entry-points."lightmem_omni.harnesses"]
 streamharness_auto = "streamharness_auto.integration:registration"
 ```
 

@@ -1,5 +1,5 @@
 app:
-  name: LightMem-Ego Platform
+  name: LightMem-Omni Platform
   version: 0.2.0
   default_profile: ego_memory
   storage:
@@ -14,7 +14,7 @@ app:
     - http://127.0.0.1:5173
     - http://localhost:4173
     - http://127.0.0.1:4173
-    - https://lightmem-ego.zjukg.cn
+    - https://lightmem-omni.zjukg.cn
   platform_extra_origins:
     - http://localhost:8080
   playground:

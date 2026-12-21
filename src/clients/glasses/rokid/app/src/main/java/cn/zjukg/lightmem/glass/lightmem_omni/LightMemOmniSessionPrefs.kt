@@ -1,36 +1,36 @@
-package cn.zjukg.lightmem.glass.lightmem_ego
+package cn.zjukg.lightmem.glass.lightmem_omni
 
 import android.content.Context
 
-data class LightMemEgoSavedSession(
+data class LightMemOmniSavedSession(
     val sessionId: String,
     val displayDayLabel: String,
     val dayIndex: Int,
 )
 
-enum class LightMemEgoSessionStartMode {
+enum class LightMemOmniSessionStartMode {
     NewSession,
     ContinueLast,
 }
 
-object LightMemEgoSessionPrefs {
-    private const val PREFS_NAME = "lightmem_ego_session"
+object LightMemOmniSessionPrefs {
+    private const val PREFS_NAME = "lightmem_omni_session"
     private const val KEY_SESSION_ID = "last_session_id"
     private const val KEY_DISPLAY_DAY_LABEL = "last_display_day_label"
     private const val KEY_DAY_INDEX = "last_day_index"
 
-    fun loadLastSession(context: Context): LightMemEgoSavedSession? {
+    fun loadLastSession(context: Context): LightMemOmniSavedSession? {
         val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val sessionId = prefs.getString(KEY_SESSION_ID, "").orEmpty().trim()
         if (sessionId.isBlank()) return null
-        return LightMemEgoSavedSession(
+        return LightMemOmniSavedSession(
             sessionId = sessionId,
             displayDayLabel = prefs.getString(KEY_DISPLAY_DAY_LABEL, "").orEmpty(),
             dayIndex = prefs.getInt(KEY_DAY_INDEX, 0),
         )
     }
 
-    fun saveLastSession(context: Context, result: LightMemEgoStartResult) {
+    fun saveLastSession(context: Context, result: LightMemOmniStartResult) {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
             .putString(KEY_SESSION_ID, result.sessionId)

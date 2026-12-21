@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "lightmem-ego-stdio": {
+    "lightmem-omni-stdio": {
       "command": "python",
       "args": [
         "-m",
@@ -13,7 +13,7 @@
         "my_desktop"
       ]
     },
-    "lightmem-ego-http": {
+    "lightmem-omni-http": {
       "url": "http://127.0.0.1:8765/mcp"
     }
   }

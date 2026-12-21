@@ -1,4 +1,4 @@
-import { snakeToCamelDeep } from './lightmem_egoApi.js'
+import { snakeToCamelDeep } from './lightmem_omniApi.js'
 
 export const IMPORT_MAX_BYTES = 10485760
 const STATES = new Set(['queued', 'processing', 'parsing', 'normalizing', 'building_memory', 'building_retrieval', 'warming_query', 'ready', 'failed'])

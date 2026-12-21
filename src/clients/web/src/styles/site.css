@@ -11,7 +11,7 @@
   --wordmark-ink:#eef6ff; --wordmark-teal:#5ce8e0;
   --wordmark-blue:#73b8ff; --wordmark-violet:#c2abff;
 }
-.site-wordmark {width:152px;height:auto;transform:translateY(1px)}
+.site-wordmark {width:167px;height:auto;transform:translateY(1px)}
 @media (forced-colors:active) {
   .site-wordmark g {stroke:LinkText}
 }
@@ -37,7 +37,7 @@
   .site-bar {min-height:60px; gap:4px; width:95%}
   .site-brand {gap:6px;flex-shrink:1;min-width:0}
   .site-brand>svg:first-child {width:31px;flex:none}
-  .site-wordmark {width:min(32vw,127px);min-width:0}
+  .site-wordmark {width:min(34vw,138px);min-width:0}
   .site-tools {gap:0}
   .site-tools>a {display:none}
   .site-tools>button:not(.admin-mode-button) {padding:4px}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/stream.schema.json",
+  "$id": "https://lightmem-omni.zjukg.cn/schemas/v1/stream.schema.json",
   "title": "StreamIngestAck",
   "type": "object",
   "required": ["accepted", "status", "session_id", "stream_id", "sequence_id"],

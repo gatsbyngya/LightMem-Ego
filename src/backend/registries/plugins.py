@@ -10,7 +10,9 @@ def register_plugins(registry: HarnessRegistry, allowlist: str) -> None:
     if not enabled:
         return
 
-    installed = entry_points(group="lightmem_ego.harnesses")
+    installed = list(entry_points(group="lightmem_omni.harnesses")) + list(
+        entry_points(group="lightmem_ego.harnesses")
+    )
     for name in sorted(enabled):
         candidates = [ep for ep in installed if ep.name == name]
         if registry.has(name) or len(candidates) != 1:

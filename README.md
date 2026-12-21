@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_dark.png">
-    <img src="./figs/hero_lockup.png" width="100%" alt="LightMem-Ego: Your AI Memory for Everyday Life">
+    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_omni_dark.png">
+    <img src="./figs/hero_lockup_omni.png" width="100%" alt="LightMem-Omni: Your AI Memory for Everyday Life">
   </picture>
 </div>
 
@@ -15,7 +15,7 @@
   <a href="https://huggingface.co/papers/2607.11487"><img src="https://img.shields.io/badge/HuggingFace-Paper-yellow?logo=huggingface&logoColor=white" alt="Hugging Face Paper"></a>
   <a href="https://arxiv.org/abs/2609.00551"><img src="https://img.shields.io/badge/EM%C2%B2Mem-2609.00551-b31b1b?logo=arxiv&logoColor=white" alt="EM²Mem paper"></a>
   <img src="https://img.shields.io/badge/EMNLP%202026%20Findings-Accepted-blueviolet" alt="EMNLP 2026 Findings">
-  <a href="https://github.com/zjunlp/LightMem-Ego/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
   <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a> &nbsp;·&nbsp;
   <a href="research/README.md"><b>🔬 Research &amp; Results</b></a> &nbsp;·&nbsp;
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><b>🎬 Watch the Demo</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 Glasses APK</b></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni/releases/download/v1.0.0/app-release.apk"><b>📱 Glasses APK</b></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <b>LightMem-Ego</b> is the end-to-end system; its long-term tier (<code>M_lt</code>) is powered by <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a> (EMNLP 2026 Findings), part of the ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> project family.
+  <b>LightMem-Omni</b> (formerly <b>LightMem-Ego</b>) is the end-to-end system; its long-term tier (<code>M_lt</code>) is powered by <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a> (EMNLP 2026 Findings), part of the ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> project family.
 </p>
 
 ---
@@ -75,8 +75,8 @@ Navigate directly to the guide you need:
 - **[2026-09]** ✨ **Multi-session** support, online memory **editing**, and streaming answers land in the backend and web UI.
 - **[2026-08]** 🎉🎉🎉 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) — the long-term memory engine behind this backend — has been accepted to **EMNLP 2026 Findings**!
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) is released on arXiv.
-- **[2026-07]** 📦 **v1.0.0 released** — [download the Rokid AI Glass APK](https://github.com/zjunlp/LightMem-Ego/releases/tag/v1.0.0) and reproduce the full stack with [Docker](https://github.com/zjunlp/LightMem-Ego/blob/main/deploy/DOCKER.md).
-- **[2026-05]** 🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://github.com/zjunlp/LightMem-Ego) is open-sourced.
+- **[2026-07]** 📦 **v1.0.0 released** — [download the Rokid AI Glass APK](https://github.com/zjunlp/LightMem-Omni/releases/tag/v1.0.0) and reproduce the full stack with [Docker](https://github.com/zjunlp/LightMem-Omni/blob/main/deploy/DOCKER.md).
+- **[2026-05]** 🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://github.com/zjunlp/LightMem-Omni) is open-sourced.
 
 ---
 
@@ -110,13 +110,13 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
   See more screenshots in the <a href="docs/scenarios/glasses.md"><b>Rokid AI Glasses guide</b></a> and the <a href="docs/memory_workspace.md"><b>Memory Workspace guide</b></a>.
 </p>
 
-<h5 align="center">⭐ If LightMem-Ego is useful to you, a star helps more people find it.</h5>
+<h5 align="center">⭐ If LightMem-Omni is useful to you, a star helps more people find it.</h5>
 
 ---
 
 <div id="why"></div>
 
-## 🎯 Why LightMem-Ego
+## 🎯 Why LightMem-Omni
 
 - 🎥 **Always-on egocentric capture** — streams first-person camera frames and microphone audio from Rokid AI Glasses or a phone.
 - 🧠 **Three-tier memory** — a rolling *current* memory, *short-term* micro-events, and consolidated *long-term* episodes, routines, and preferences.
@@ -129,7 +129,7 @@ Ask the glasses a question in the middle of your day, and get an answer grounded
 - 🔌 **MCP server for Computer-Using Agents (CUAs)** — ships a lightweight Model Context Protocol (`stdio` / `streamable-http`) server (`src/mcp/`) that gives desktop agents (`cua-driver`, `trycua/cua`, OpenSky, and generic MCP clients) persistent, workspace-isolated, visually verifiable long-term memory. See [CUA MCP Server](#mcp-server).
 - 🔒 **Privacy-first & self-hostable** — all captured media, transcripts, and memories stay on your own machine (`docker compose up --build`), and pointing `OPENAI_BASE_URL`, embeddings, and WhisperX ASR to local models enables a fully offline, zero-cloud-egress deployment. See [Privacy](#privacy) for production hardening.
 
-Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Ego covers all three — the system-by-system table is in [How It Compares](research/README.md#comparison).
+Text memory systems only know what you typed, live assistants only know the current scene, and video systems only let you search afterwards. LightMem-Omni covers all three — the system-by-system table is in [How It Compares](research/README.md#comparison).
 
 ---
 
@@ -153,7 +153,7 @@ Text memory systems only know what you typed, live assistants only know the curr
 
 Choose your goal first:
 
-- **Run the interactive LightMem-Ego system**: follow [Docker](#docker) (recommended) or [Building from source](#building-from-source) below.
+- **Run the interactive LightMem-Omni system**: follow [Docker](#docker) (recommended) or [Building from source](#building-from-source) below.
 - **Reproduce offline paper benchmarks**: see [`research/em2mem/README.md`](research/em2mem/README.md) for the EM²Mem benchmarks (EgoLifeQA, Ego-R1 Bench, Video-MME (L)) and the [Google Drive reproduction artifacts](https://drive.google.com/drive/folders/1YZCp8O7Sje-kh3mFpcwnzz19x0tUvELD) for the LightMem-Ego end-to-end evaluation dataset.
 
 > [!IMPORTANT]
@@ -181,8 +181,8 @@ Choose your goal first:
 Requires Docker Engine and **Docker Compose v2** (use `docker compose`, not legacy `docker-compose` v1).
 
 ```bash
-git clone https://github.com/zjunlp/LightMem-Ego.git
-cd LightMem-Ego
+git clone https://github.com/zjunlp/LightMem-Omni.git
+cd LightMem-Omni
 cp deploy/.env.example .env
 ```
 
@@ -378,7 +378,7 @@ npm run dev</code></pre>
 
 ## 🔌 CUA MCP Server (for Desktop Agents)
 
-Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Ego's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
+Connect any MCP-compatible Computer-Using Agent (`QwenLM/open-computer-use` / `cua-driver`, `trycua/cua`, OpenSky, or generic MCP clients) to LightMem-Omni's persistent, workspace-isolated multimodal memory (`M_cur → M_st → M_lt`). Beyond recording CUA action trajectories across tasks, `lightmem_mcp` bridges egocentric and screen experiences (including glasses/web sessions) into desktop agents—surfacing recurring habits from the semantic graph (`get_semantic_routines`) and returning verifiable original screenshots on demand via signed, session-scoped `evidence_refs` (`get_evidence_frames`). High-frequency desktop screenshots bypass MCP over HTTP multipart via `DesktopCaptureBridge` (`POST /v2/sessions/{sid}/frames`), keeping the MCP channel lightweight (`stdio` or `streamable-http`).
 
 | Category | Exposed MCP Tools (8) |
 | :--- | :--- |
@@ -395,14 +395,14 @@ LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
 # Or remote streamable-http transport:
 LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
   python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
-<p>Add <code>lightmem-ego</code> to your MCP client configuration (see <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a> for a full dual-MCP config with <code>cua-driver</code>):</p>
+<p>Add <code>lightmem-omni</code> to your MCP client configuration (see <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a> for a full dual-MCP config with <code>cua-driver</code>):</p>
 <pre><code>{
   "mcpServers": {
-    "lightmem-ego": {
+    "lightmem-omni": {
       "command": "python",
       "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
       "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "PYTHONPATH": "/path/to/LightMem-Omni/src/mcp",
         "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
         "LIGHTMEM_WORKSPACE_ID": "desktop_default"
       }
@@ -451,7 +451,7 @@ Client configs, dual-MCP demos, OpenSky sidecar, and deterministic cross-task tr
 
 ## 📄 Citation
 
-If you find LightMem-Ego useful, please cite our paper:
+If you find LightMem-Omni useful, please cite our paper:
 
 ```bibtex
 @article{chen2026lightmemego,
@@ -491,7 +491,7 @@ This repository belongs to the ZJUNLP **LightMem** series, which targets context
 
 ## 🙏 Acknowledgements
 
-LightMem-Ego builds on the broader line of work on memory-augmented agents, egocentric multimodal understanding, and wearable AI assistants. We thank all contributors and collaborators who helped develop the system.
+LightMem-Omni builds on the broader line of work on memory-augmented agents, egocentric multimodal understanding, and wearable AI assistants. We thank all contributors and collaborators who helped develop the system.
 
 ---
 
@@ -507,7 +507,7 @@ Released under the [MIT License](LICENSE).
 
 ## 🔐 Privacy
 
-LightMem-Ego processes camera frames, microphone audio, transcripts, and generated memories. It is released for research and demonstration; a production deployment needs HTTPS, access control, encryption at rest, a data retention/deletion policy, and explicit user consent. Runtime media and memory are written to local, Git-ignored directories.
+LightMem-Omni processes camera frames, microphone audio, transcripts, and generated memories. It is released for research and demonstration; a production deployment needs HTTPS, access control, encryption at rest, a data retention/deletion policy, and explicit user consent. Runtime media and memory are written to local, Git-ignored directories.
 
 ---
 
@@ -516,9 +516,9 @@ LightMem-Ego processes camera frames, microphone audio, transcripts, and generat
 ## ⭐ Star History
 
 <p align="center">
-  <a href="https://github.com/zjunlp/LightMem-Ego"><img src="https://img.shields.io/github/stars/zjunlp/LightMem-Ego?style=social" alt="GitHub Stars"></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni"><img src="https://img.shields.io/github/stars/zjunlp/LightMem-Omni?style=social" alt="GitHub Stars"></a>
 </p>
 
 <div align="center">
-  <a href="https://star-history.com/#zjunlp/LightMem-Ego&Date"><img src="https://api.star-history.com/svg?repos=zjunlp/LightMem-Ego&type=Date" width="70%" alt="Star history chart"></a>
+  <a href="https://star-history.com/#zjunlp/LightMem-Omni&Date"><img src="https://api.star-history.com/svg?repos=zjunlp/LightMem-Omni&type=Date" width="70%" alt="Star history chart"></a>
 </div>

@@ -1,4 +1,4 @@
-# Integrating OpenSky (`saadkamal/opensky`) with LightMem-Ego MCP
+# Integrating OpenSky (`saadkamal/opensky`) with LightMem-Omni MCP
 
 ## Architectural Assessment
 
@@ -9,7 +9,7 @@ Inspecting `saadkamal/opensky` (`app/main.js`, `app/headless/runner.js`, `app/he
 
 ### Pattern 1 (Works Today — Zero Fork Required): Sidecar Capture + Context Brief
 Use [`opensky_memory_sidecar.py`](opensky_memory_sidecar.py):
-1. **During Task A (recording)**: Run the sidecar in `record` mode alongside OpenSky so sampled desktop frames stream via HTTP (`DesktopCaptureBridge`) to LightMem-Ego and consolidate into `M_lt` when the task ends:
+1. **During Task A (recording)**: Run the sidecar in `record` mode alongside OpenSky so sampled desktop frames stream via HTTP (`DesktopCaptureBridge`) to LightMem-Omni and consolidate into `M_lt` when the task ends:
    ```bash
    python src/mcp/examples/opensky_memory_sidecar.py record \
      --base-url http://127.0.0.1:8000 \
@@ -26,7 +26,7 @@ Use [`opensky_memory_sidecar.py`](opensky_memory_sidecar.py):
    ```
 
 ### Pattern 2 (Dual-MCP Orchestration — When OpenSky MCP Server Mode Is Enabled)
-Once OpenSky exposes its MCP server interface, mount both `opensky` and `lightmem-ego` in the same MCP host (identical to the verified [`cua_driver_dual_mcp_demo.py`](cua_driver_dual_mcp_demo.py) workflow):
-- External orchestrator queries `lightmem-ego` (`search_screen_memory`, `get_semantic_routines`, `get_evidence_frames`) before planning actions,
+Once OpenSky exposes its MCP server interface, mount both `opensky` and `lightmem-omni` in the same MCP host (identical to the verified [`cua_driver_dual_mcp_demo.py`](cua_driver_dual_mcp_demo.py) workflow):
+- External orchestrator queries `lightmem-omni` (`search_screen_memory`, `get_semantic_routines`, `get_evidence_frames`) before planning actions,
 - Dispatches desktop actions to `opensky` (with OpenSky's local approval guardrails),
-- Streams pre/post-action frames to LightMem-Ego HTTP `/frames` and logs structured outcomes via `record_observation`.
+- Streams pre/post-action frames to LightMem-Omni HTTP `/frames` and logs structured outcomes via `record_observation`.

@@ -1,7 +1,7 @@
 import { useLanguage } from '../../i18n.jsx'
 import { ImageOff, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { buildApiUrl } from '../../api/lightmem_egoApi.js'
+import { buildApiUrl } from '../../api/lightmem_omniApi.js'
 import { formatTimelineSeconds } from '../../utils/memoryGraphUtils.js'
 
 export default function KeyframeGrid({ keyframes = [] }) {

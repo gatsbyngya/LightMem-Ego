@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { buildEvidenceFrameUrl } from '../../api/lightmem_egoApi.js'
+import { buildEvidenceFrameUrl } from '../../api/lightmem_omniApi.js'
 
 const DEMO_TEST_AUTO_QUESTIONS = [
   {

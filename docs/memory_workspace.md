@@ -1,12 +1,12 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_dark.png">
-    <img src="../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_dark.png">
+    <img src="../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
   <b>English</b> &nbsp;·&nbsp; <a href="memory_workspace_zh.md"><b>简体中文</b></a>
 </p>
 
@@ -21,7 +21,7 @@ One Web build serves the four modules on Home and two direct links to memory and
 > - **Live browser camera/mic capture & Q&A:** open **`/#/collect`**.
 > - **Upload or replay a saved video:** open **`/history-demo/`**.
 > - **Standalone memory archive (graphs, editing, JSON/TXT import/export):** open **`/memories/`**. *(By contrast, **`/#/memory`** shows active Playground sessions side-by-side with the archived catalog.)*
-> - **Try built-in samples or compare backends:** open **`/#/playground`**. A **Harness** is simply a pluggable runtime/memory strategy (e.g., `em2mem_online` for LightMem-Ego's three-tier memory pipeline, or direct model streaming such as Gemini Live); the **cockpit** preset in `/#/scenarios` is an optional multi-view simulated driving demo. Note that `mock-vlm` works offline at zero API cost, whereas **Gemini Live** requires `GEMINI_API_KEY` and **StreamHarness** requires the optional external `streamharness` package.
+> - **Try built-in samples or compare backends:** open **`/#/playground`**. A **Harness** is simply a pluggable runtime/memory strategy (e.g., `em2mem_online` for LightMem-Omni's three-tier memory pipeline, or direct model streaming such as Gemini Live); the **cockpit** preset in `/#/scenarios` is an optional multi-view simulated driving demo. Note that `mock-vlm` works offline at zero API cost, whereas **Gemini Live** requires `GEMINI_API_KEY` and **StreamHarness** requires the optional external `streamharness` package.
 
 | Page | Use it to |
 | :--- | :--- |

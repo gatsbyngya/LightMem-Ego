@@ -1,4 +1,4 @@
-export const FONT_SCALE_STORAGE_KEY = 'lightmem-ego.ui-font-size.v1'
+export const FONT_SCALE_STORAGE_KEY = 'lightmem-omni.ui-font-size.v1'
 export const FONT_SCALE_VALUES = ['small', 'normal', 'large']
 
 export function readFontScalePreference() {

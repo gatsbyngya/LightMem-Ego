@@ -38,7 +38,7 @@ export default function DevicesPage() {
   }
 
   return <div className="interior devices platform-page">
-    <header className="intro-title"><div><p className="kicker">LightMem-Ego / Capture</p><h1>{zh ? '设备' : 'Devices'}</h1>
+    <header className="intro-title"><div><p className="kicker">LightMem-Omni / Capture</p><h1>{zh ? '设备' : 'Devices'}</h1>
       <p className="platform-muted">{zh ? '选择采集方式，或管理已注册的客户端。' : 'Choose a capture method or manage registered clients.'}</p></div></header>
     <div className="platform-grid two-col">
       <section className="platform-card">

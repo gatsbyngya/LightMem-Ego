@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-"""Dual-MCP Orchestration Demo: cua-driver (QwenLM/open-computer-use) + LightMem-Ego MCP.
+"""Dual-MCP Orchestration Demo: cua-driver (QwenLM/open-computer-use) + LightMem-Omni MCP.
 
 Connects to TWO standard MCP servers at the same time:
   1. `cua-driver`: observes desktop state (`get_desktop_state`, `list_windows`) and performs desktop control.
-  2. `lightmem-ego`: stores shared-source screenshots (via HTTP DesktopCaptureBridge) + structured CUA actions,
+  2. `lightmem-omni`: stores shared-source screenshots (via HTTP DesktopCaptureBridge) + structured CUA actions,
      consolidates them into long-term memory (M_lt), and recalls cross-task memories & evidence frames.
 
 Usage example:
@@ -79,7 +79,7 @@ async def run_dual_mcp_demo(
             await lm_mcp.initialize()
             await cua_mcp.initialize()
 
-            # 1. Start / resume persistent LightMem-Ego workspace session
+            # 1. Start / resume persistent LightMem-Omni workspace session
             start = _extract_json(
                 await lm_mcp.call_tool(
                     "start_memory_session",
@@ -143,7 +143,7 @@ async def run_dual_mcp_demo(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run cua-driver + LightMem-Ego dual-MCP demo.")
+    parser = argparse.ArgumentParser(description="Run cua-driver + LightMem-Omni dual-MCP demo.")
     parser.add_argument("--lightmem-url", default=os.getenv("LIGHTMEM_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--workspace-id", default="cua_dual_mcp_demo")
     parser.add_argument("--cua-command", required=True, help="Command line launching the cua-driver MCP stdio server.")

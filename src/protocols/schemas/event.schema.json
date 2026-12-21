@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/event.schema.json",
+  "$id": "https://lightmem-omni.zjukg.cn/schemas/v1/event.schema.json",
   "title": "AgentEvent",
   "type": "object",
   "required": ["event_id", "session_id", "event_type", "timestamp_ns", "version", "payload"],

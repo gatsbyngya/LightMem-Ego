@@ -9,7 +9,7 @@ def build_health_router() -> APIRouter:
         container = request.app.state.platform
         return {
             "status": "ok",
-            "platform": "LightMem-Ego",
+            "platform": "LightMem-Omni",
             "version": "0.2.0",
             "protocol_version": "1.0.0",
             "active_sessions": len(container.session_router.active_session_ids()),

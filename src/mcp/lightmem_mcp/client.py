@@ -78,7 +78,7 @@ class FetchedEvidenceFrame:
 
 
 class LightMemBackendClient:
-    """Thin async HTTP client adapting LightMem-Ego Platform v2 APIs for MCP tools."""
+    """Thin async HTTP client adapting LightMem-Omni Platform v2 APIs for MCP tools."""
 
     def __init__(
         self,
@@ -143,12 +143,12 @@ class LightMemBackendClient:
         except httpx.TimeoutException as exc:
             raise LightMemBackendError(
                 "backend_timeout",
-                f"LightMem-Ego backend timed out calling {method} {path}.",
+                f"LightMem-Omni backend timed out calling {method} {path}.",
             ) from exc
         except httpx.HTTPError as exc:
             raise LightMemBackendError(
                 "backend_unreachable",
-                f"Could not reach LightMem-Ego backend at {self.config.base_url}: {exc}",
+                f"Could not reach LightMem-Omni backend at {self.config.base_url}: {exc}",
             ) from exc
 
     async def _resolve_session_id(

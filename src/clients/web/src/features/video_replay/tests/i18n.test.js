@@ -9,7 +9,7 @@ test('UI translations preserve dynamic identifiers, timestamps and raw errors', 
   assert.equal(translate('en','Unrecognized remote message: trace-42'),'Unrecognized remote message: trace-42');
 });
 test('language preference shares the React storage key and tolerates unavailable storage', () => {
-  assert.equal(LANGUAGE_STORAGE_KEY,'lightmem-ego.ui-language.v1');
+  assert.equal(LANGUAGE_STORAGE_KEY,'lightmem-omni.ui-language.v1');
   assert.equal(readLanguage({getItem:()=> 'en'}),'en');
   assert.equal(readLanguage({getItem:()=> 'zh'}),'zh');
   assert.equal(readLanguage({getItem:()=>{throw new Error('blocked');}}),'zh');

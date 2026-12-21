@@ -360,7 +360,7 @@ try {
   assert.ok((await page.locator('#conversation').innerText()).includes('真实回答 7'));
   await page.locator('#theme-toggle').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('lightmem-ego.ui-theme.v1')),'dark');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('lightmem-omni.ui-theme.v1')),'dark');
   // A new upload is not a question and remains gated while memory is building.
   await page.locator('#show-upload').click();
   await page.locator('#video-upload-file').setInputFiles(clip);

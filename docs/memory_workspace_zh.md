@@ -1,12 +1,12 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_dark.png">
-    <img src="../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_dark.png">
+    <img src="../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../README_zh.md">← 返回 LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../README_zh.md">← 返回 LightMem-Omni</a> &nbsp;·&nbsp;
   <a href="memory_workspace.md"><b>English</b></a> &nbsp;·&nbsp; <b>简体中文</b>
 </p>
 
@@ -21,7 +21,7 @@
 > - **浏览器摄像头/麦克风实时采集与问答：** 打开 **`/#/collect`**。
 > - **上传或回放已保存视频：** 打开 **`/history-demo/`**。
 > - **独立记忆归档（图谱、编辑、JSON/TXT 导入导出）：** 打开 **`/memories/`**。*（相比之下，**`/#/memory`** 会将当前活跃的 Playground 会话与历史归档目录并列展示。）*
-> - **试用内置样例或对比不同后端：** 打开 **`/#/playground`**。这里的 **Harness** 指可插拔的运行时/记忆策略（例如 `em2mem_online` 对应 LightMem-Ego 三层记忆流水线，或 Gemini Live 等模型直连流式模式）；`/#/scenarios` 中的 **cockpit（座舱）** 是可选的多视角模拟驾驶预设。注意：`mock-vlm` 可离线零成本运行，**Gemini Live** 需要 `GEMINI_API_KEY`，**StreamHarness** 需要安装可选的外部包 `streamharness`。
+> - **试用内置样例或对比不同后端：** 打开 **`/#/playground`**。这里的 **Harness** 指可插拔的运行时/记忆策略（例如 `em2mem_online` 对应 LightMem-Omni 三层记忆流水线，或 Gemini Live 等模型直连流式模式）；`/#/scenarios` 中的 **cockpit（座舱）** 是可选的多视角模拟驾驶预设。注意：`mock-vlm` 可离线零成本运行，**Gemini Live** 需要 `GEMINI_API_KEY`，**StreamHarness** 需要安装可选的外部包 `streamharness`。
 
 | 页面 | 用途 |
 | :--- | :--- |

@@ -3,7 +3,7 @@ import {
   fetchLongTermMemoryGraph,
   updateThirtySecondMemories,
   rollbackThirtySecondMemories
-} from '../api/lightmem_egoApi.js'
+} from '../api/lightmem_omniApi.js'
 
 const RETRY_DELAYS = [2000, 5000, 10000, 30000]
 const REBUILD_ERRORS = new Set(['semantic_rebuild_unavailable', 'memory_derivation_failed'])

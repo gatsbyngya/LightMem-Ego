@@ -26,7 +26,7 @@ import {
   uploadDemoTestVideos,
   uploadAudioChunk,
   uploadFrame
-} from '../api/lightmem_egoApi.js'
+} from '../api/lightmem_omniApi.js'
 import {
   assertWebRtcSecureContext,
   publishWhip,
@@ -929,7 +929,7 @@ export function useRealtimeStream() {
   const bindPeerConnectionState = useCallback((peerConnection, epoch) => {
     const handleFailure = (message) => {
       if (!isCurrentEpoch(epoch)) return
-      console.warn('[LightMem-Ego WHIP] peer connection reported failure', {
+      console.warn('[LightMem-Omni WHIP] peer connection reported failure', {
         message,
         iceConnectionState: peerConnection.iceConnectionState,
         connectionState: peerConnection.connectionState,
@@ -1339,7 +1339,7 @@ export function useRealtimeStream() {
 
       await waitForPeerConnectionConnected(publication.peerConnection, 20000)
       if (!isCurrentEpoch(epoch)) return
-      console.info('[LightMem-Ego WHIP] peer connected; starting live ingest', {
+      console.info('[LightMem-Omni WHIP] peer connected; starting live ingest', {
         sessionId: currentSession.sessionId,
         iceConnectionState: publication.peerConnection.iceConnectionState,
         connectionState: publication.peerConnection.connectionState

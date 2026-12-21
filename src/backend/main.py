@@ -57,7 +57,7 @@ def create_app(
     db_path: Path | None = None,
 ) -> FastAPI:
     """
-    Creates the unified LightMem-Ego Platform FastAPI application.
+    Creates the unified LightMem-Omni Platform FastAPI application.
     - When `include_legacy=True` (default), reuses and extends the legacy EM²Mem Online routes
       so existing Web / Rokid / Docker clients continue working with zero breakage.
     - Always attaches the modular v2 Platform API (`/v2/*`).
@@ -66,13 +66,13 @@ def create_app(
         from api.em2mem import app as em2mem_app
 
         # Do not mutate the global legacy app or reuse another container's paths.
-        app = FastAPI(title="LightMem-Ego Platform API", version="0.2.0",
+        app = FastAPI(title="LightMem-Omni Platform API", version="0.2.0",
                       middleware=list(em2mem_app.user_middleware))
         app.include_router(em2mem_app.router)
         attach_platform_to_app(app, repo_root=repo_root, db_path=db_path)
         return app
 
-    app = FastAPI(title="LightMem-Ego Platform API", version="0.2.0")
+    app = FastAPI(title="LightMem-Omni Platform API", version="0.2.0")
     container = attach_platform_to_app(app, repo_root=repo_root, db_path=db_path)
     app.add_middleware(
         CORSMiddleware,
@@ -84,7 +84,7 @@ def create_app(
 
     @app.get("/ping")
     async def ping() -> dict[str, Any]:
-        return {"status": "ok", "message": "LightMem-Ego Platform API is running"}
+        return {"status": "ok", "message": "LightMem-Omni Platform API is running"}
 
     return app
 

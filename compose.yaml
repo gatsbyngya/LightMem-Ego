@@ -1,4 +1,4 @@
-name: lightmem-ego
+name: lightmem-omni
 
 services:
   backend-api:

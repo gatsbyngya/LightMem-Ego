@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-"""Non-invasive LightMem-Ego memory sidecar for OpenSky (saadkamal/opensky).
+"""Non-invasive LightMem-Omni memory sidecar for OpenSky (saadkamal/opensky).
 
 Because OpenSky currently runs as a standalone Electron desktop agent (without a built-in
-external MCP client), this sidecar integrates LightMem-Ego in two complementary ways:
-  1. `context` mode: Queries LightMem-Ego over MCP (`search_screen_memory` + `get_semantic_routines`)
+external MCP client), this sidecar integrates LightMem-Omni in two complementary ways:
+  1. `context` mode: Queries LightMem-Omni over MCP (`search_screen_memory` + `get_semantic_routines`)
      and outputs a concise memory brief ready for OpenSky's Custom Instructions / task prompt.
   2. `record` mode: Captures low-frequency desktop screenshots over HTTP (`DesktopCaptureBridge`)
      while OpenSky executes a desktop task, records task metadata via MCP, and consolidates into M_lt.
@@ -68,7 +68,7 @@ async def build_opensky_context(
             routines = _extract_json(await mcp.call_tool("get_semantic_routines", {"limit": 8}))
 
             lines = [
-                f"# LightMem-Ego Prior Memory Brief (workspace={workspace_id})",
+                f"# LightMem-Omni Prior Memory Brief (workspace={workspace_id})",
                 f"Query: {query}",
                 f"Recalled Summary: {recall.get('answer', 'No matching memory.')}",
             ]
@@ -152,7 +152,7 @@ async def record_opensky_session(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="LightMem-Ego memory sidecar for OpenSky.")
+    parser = argparse.ArgumentParser(description="LightMem-Omni memory sidecar for OpenSky.")
     parser.add_argument("mode", choices=["context", "record"])
     parser.add_argument("--base-url", default=os.getenv("LIGHTMEM_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--workspace-id", default="opensky_desktop")

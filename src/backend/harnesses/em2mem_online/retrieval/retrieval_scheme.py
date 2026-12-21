@@ -13,6 +13,8 @@ _SCHEME_ALIASES = {
     "em2_memory": "em2memory",
     "lightmem_ego": "em2memory",
     "lightmem_ego_legacy": "em2memory",
+    "lightmem_omni": "em2memory",
+    "lightmem_omni_legacy": "em2memory",
     "dense": "em2memory",
     "dense_rag": "em2memory",
     "event_dense": "em2memory",

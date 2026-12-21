@@ -1,6 +1,6 @@
-# LightMem-Ego Frontend Deployment
+# LightMem-Omni Frontend Deployment
 
-This document describes how to deploy the LightMem-Ego web frontend as static files behind Nginx.
+This document describes how to deploy the LightMem-Omni web frontend as static files behind Nginx.
 
 ## Build Output
 
@@ -41,14 +41,14 @@ npm run build
 Copy the generated files to the web root:
 
 ```bash
-sudo mkdir -p /var/www/lightmem-ego
-sudo rsync -a web/dist/ /var/www/lightmem-ego/
+sudo mkdir -p /var/www/lightmem-omni
+sudo rsync -a web/dist/ /var/www/lightmem-omni/
 ```
 
 Install the example Nginx config:
 
 ```bash
-sudo cp deploy/nginx-online-web.conf.example /etc/nginx/conf.d/lightmem-ego.conf
+sudo cp deploy/nginx-online-web.conf.example /etc/nginx/conf.d/lightmem-omni.conf
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -67,12 +67,12 @@ Browser camera, microphone, and WebRTC features require a secure context in prod
 The backend must allow the frontend origin in its CORS configuration. For example, if the site is served from:
 
 ```text
-https://lightmem-ego.zjukg.cn
+https://lightmem-omni.zjukg.cn
 ```
 
 then the backend CORS allowlist must include that origin.
 
-The frontend expects the backend to expose the LightMem-Ego stream and query APIs:
+The frontend expects the backend to expose the LightMem-Omni stream and query APIs:
 
 ```text
 POST /stream/start

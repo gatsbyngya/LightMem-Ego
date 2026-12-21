@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lightmem-ego-mcp"
+name = "lightmem-omni-mcp"
 version = "0.1.0"
-description = "Lightweight MCP server and CUA capture bridge exposing LightMem-Ego long-term episodic, semantic, and visual screen memory."
+description = "Lightweight MCP server and CUA capture bridge exposing LightMem-Omni long-term episodic, semantic, and visual screen memory."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

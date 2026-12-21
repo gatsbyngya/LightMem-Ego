@@ -6,7 +6,7 @@ import {
   normalizeEvidenceFrames,
   pollQueryTask,
   streamAskQuestion
-} from '../api/lightmem_egoApi.js'
+} from '../api/lightmem_omniApi.js'
 
 export const ANSWER_MODES = {
   LEGACY: 'legacy',
@@ -35,7 +35,7 @@ const initialAskState = {
   lastAskedAt: null
 }
 
-export function useAskLightMemEgo(sessionId, options = {}) {
+export function useAskLightMemOmni(sessionId, options = {}) {
   const queryEpochRef = useRef(0)
   const sessionIdRef = useRef(sessionId)
   const answerModeRef = useRef(ANSWER_MODES.LEGACY)
@@ -171,7 +171,7 @@ export function useAskLightMemEgo(sessionId, options = {}) {
       }, {
         baseUrl: askBaseUrlRef.current
       }).catch((error) => {
-        console.warn('[LightMem-Ego ask] scripted QA history append failed', error)
+        console.warn('[LightMem-Omni ask] scripted QA history append failed', error)
       })
 
       setState((current) => ({
@@ -396,7 +396,7 @@ export function useAskLightMemEgo(sessionId, options = {}) {
         lastEvent: error.raw?.lastEvent || lastStreamEvent,
         requestPayload: error.raw?.requestPayload || buildAskDebugPayload(finalQuestion, requestOptions)
       }
-      console.warn('[LightMem-Ego ask stream] request failed or closed before done', diagnostic)
+      console.warn('[LightMem-Omni ask stream] request failed or closed before done', diagnostic)
       error.raw = diagnostic
       throw error
     }
@@ -409,7 +409,7 @@ export function useAskLightMemEgo(sessionId, options = {}) {
         lastEvent: streamDiagnostics?.lastEvent || lastStreamEvent,
         requestPayload: streamDiagnostics?.requestPayload || buildAskDebugPayload(finalQuestion, requestOptions)
       }
-      console.warn('[LightMem-Ego ask stream] connection closed before done', diagnostic)
+      console.warn('[LightMem-Omni ask stream] connection closed before done', diagnostic)
       const error = new Error('Streaming answer ended before a done event was received. Please retry.')
       error.raw = diagnostic
       error.retryable = true

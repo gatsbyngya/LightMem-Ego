@@ -8,7 +8,7 @@ vi.mock('../hooks/useRealtimeStream.js', () => ({ useRealtimeStream: () => { thr
 afterEach(() => { cleanup(); localStorage.clear() })
 
 it('opens a dedicated memory workspace with catalog and return links', () => {
-  localStorage.setItem('lightmem-ego.ui-language.v1', 'zh')
+  localStorage.setItem('lightmem-omni.ui-language.v1', 'zh')
   render(<MemoryWorkspace />)
   expect(screen.getByTestId('memory-catalog').textContent).toBe('true')
   expect(screen.getByRole('link', { name: /视频提问|视频回看/ }).getAttribute('href')).toBe('/history-demo/')

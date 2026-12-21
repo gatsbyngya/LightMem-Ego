@@ -33,7 +33,7 @@ export async function publishWhip(whipUrl, localStream, options = {}) {
     if (!localDescription?.sdp) {
       throw new Error('WHIP publish failed: local SDP offer is missing')
     }
-    console.info('[LightMem-Ego WHIP] posting SDP offer', {
+    console.info('[LightMem-Omni WHIP] posting SDP offer', {
       whipUrl,
       candidates: countSdpCandidates(localDescription.sdp),
       sdpLength: localDescription.sdp.length
@@ -50,7 +50,7 @@ export async function publishWhip(whipUrl, localStream, options = {}) {
         signal: options.signal
       })
     } catch (error) {
-      console.error('[LightMem-Ego WHIP] HTTP request failed before response', {
+      console.error('[LightMem-Omni WHIP] HTTP request failed before response', {
         message: error.message || 'network request failed'
       })
       throw new Error(`WHIP publish failed: ${error.message || 'network request failed'}`)
@@ -58,14 +58,14 @@ export async function publishWhip(whipUrl, localStream, options = {}) {
 
     const answerSdp = await response.text()
     if (!response.ok) {
-      console.error('[LightMem-Ego WHIP] HTTP failed', {
+      console.error('[LightMem-Omni WHIP] HTTP failed', {
         status: response.status,
         statusText: response.statusText,
         body: answerSdp
       })
       throw new Error(`WHIP publish failed: ${response.status} ${answerSdp || response.statusText}`.trim())
     }
-    console.info('[LightMem-Ego WHIP] received SDP answer', {
+    console.info('[LightMem-Omni WHIP] received SDP answer', {
       status: response.status,
       candidates: countSdpCandidates(answerSdp),
       sdpLength: answerSdp.length
@@ -196,7 +196,7 @@ function bindPeerConnectionLogging(peerConnection) {
 }
 
 function logPeerConnectionState(peerConnection, label) {
-  console.info('[LightMem-Ego WHIP] peer state', {
+  console.info('[LightMem-Omni WHIP] peer state', {
     label,
     iceConnectionState: peerConnection.iceConnectionState,
     connectionState: peerConnection.connectionState,

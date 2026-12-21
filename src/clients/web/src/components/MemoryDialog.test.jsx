@@ -7,7 +7,7 @@ import MemoryDialog, { MemoryRecordCard } from './MemoryDialog.jsx'
 
 const memoryApi = vi.hoisted(() => ({ fetchLongTermMemories: vi.fn() }))
 
-vi.mock('../api/lightmem_egoApi.js', async (importOriginal) => ({
+vi.mock('../api/lightmem_omniApi.js', async (importOriginal) => ({
   ...await importOriginal(),
   ...memoryApi
 }))

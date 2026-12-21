@@ -1,4 +1,4 @@
-# LightMem-Ego v2 Platform
+# LightMem-Omni v2 Platform
 
 **English** · [简体中文](platform_v2_zh.md)
 
@@ -106,7 +106,7 @@ Run regression tests with `python -m pytest -q tests ../../tests` in `src/backen
 `EM²Mem Online` ships in this repository. `StreamHarness` is installed via `pip` and bridged by this repo's adapter. Gemini Live uses a WebSocket client and OpenAI-compatible APIs use an HTTP client; both share the same session and event logic. External algorithm packages can declare an entry point in their own `pyproject.toml`:
 
 ```toml
-[project.entry-points."lightmem_ego.harnesses"]
+[project.entry-points."lightmem_omni.harnesses"]
 streamharness_auto = "streamharness_auto.integration:registration"
 ```
 

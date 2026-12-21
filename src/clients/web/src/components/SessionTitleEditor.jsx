@@ -1,6 +1,6 @@
 import { Check, LoaderCircle, Pencil, RefreshCw, RotateCcw, X } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { getSessionTitle, updateSessionTitle, validateSessionTitle } from '../api/lightmem_egoApi.js'
+import { getSessionTitle, updateSessionTitle, validateSessionTitle } from '../api/lightmem_omniApi.js'
 import { useLanguage } from '../i18n.jsx'
 import { useBackendFeatures } from './BackendFeatures.jsx'
 

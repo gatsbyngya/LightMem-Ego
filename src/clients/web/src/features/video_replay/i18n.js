@@ -1,4 +1,4 @@
-export const LANGUAGE_STORAGE_KEY='lightmem-ego.ui-language.v1';
+export const LANGUAGE_STORAGE_KEY='lightmem-omni.ui-language.v1';
 export function readLanguage(storage=globalThis.localStorage){
   try{return storage.getItem(LANGUAGE_STORAGE_KEY)==='en'?'en':'zh';}catch{return 'zh';}
 }
@@ -6,7 +6,7 @@ export function readLanguage(storage=globalThis.localStorage){
 // Only interface text is passed to this module. Questions, answers, session
 // titles, memory content and evidence descriptions always stay verbatim.
 const english={
-  '已有视频演示 · LightMem-Ego':'Video & Ask · LightMem-Ego',
+  '已有视频演示 · LightMem-Omni':'Video & Ask · LightMem-Omni',
   '已有视频演示':'Video & Ask',
   '回看发生过的事，向记忆继续提问。':'Replay your videos and ask about what happened.',
   '平台':'Platform','采集与提问':'Collect & Ask','记忆':'Memories','视频回看':'Video & Ask',

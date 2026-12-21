@@ -1,12 +1,12 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_dark.png">
-    <img src="../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_dark.png">
+    <img src="../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
   <b>English</b> &nbsp;·&nbsp; <a href="README_zh.md"><b>简体中文</b></a>
 </p>
 
@@ -20,7 +20,7 @@
 
 # 🔬 Research Overview: Architecture, Innovations & Results
 
-This page gathers the academic and research content behind **LightMem-Ego** (AAAI 2027 Demo, [arXiv:2607.11487](https://arxiv.org/abs/2607.11487)) and its long-term memory engine **EM²Mem** (EMNLP 2026 Findings, [arXiv:2609.00551](https://arxiv.org/abs/2609.00551)).
+This page gathers the academic and research content behind **LightMem-Omni** (formerly **LightMem-Ego**, AAAI 2027 Demo, [arXiv:2607.11487](https://arxiv.org/abs/2607.11487)) and its long-term memory engine **EM²Mem** (EMNLP 2026 Findings, [arXiv:2609.00551](https://arxiv.org/abs/2609.00551)).
 
 <div align="center">
   <picture>
@@ -48,7 +48,7 @@ This page gathers the academic and research content behind **LightMem-Ego** (AAA
 ## 🏗️ How It Works & Core Innovations
 
 <div align="center">
-  <img src="../figs/system_design.png" width="90%" alt="LightMem-Ego system design">
+  <img src="../figs/system_design.png" width="90%" alt="LightMem-Omni system design">
 </div>
 
 ```text
@@ -77,7 +77,7 @@ The backend divides each session into short event anchors and stores multimodal 
 
 ## 🧩 Refactored Pluggable Platform Architecture
 
-Our architectural refactor turns LightMem-Ego from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
+Our architectural refactor turns LightMem-Omni from a single-pipeline memory app into a modular, pluggable multimodal agent platform:
 
 ```text
 Clients (Rokid Glasses / Web / Video / CUA MCP)
@@ -88,12 +88,12 @@ Clients (Rokid Glasses / Web / Video / CUA MCP)
     ─► Unified Events & Memory Workspace
 ```
 
-- **Reproduce & integrate other papers without rebuilding an app:** implement the Python `Harness` contract ([`src/backend/contracts/harness.py`](../src/backend/contracts/harness.py)), or register an external package via `[project.entry-points."lightmem_ego.harnesses"]`, to reuse live camera/glasses capture, video replay, unified observation ingress, SSE/WebSocket streaming, and the memory UI directly.
+- **Reproduce & integrate other papers without rebuilding an app:** implement the Python `Harness` contract ([`src/backend/contracts/harness.py`](../src/backend/contracts/harness.py)), or register an external package via `[project.entry-points."lightmem_omni.harnesses"]`, to reuse live camera/glasses capture, video replay, unified observation ingress, SSE/WebSocket streaming, and the memory UI directly.
 - **Fair, side-by-side evaluation in Playground:** independently select **Agent Harness**, **Input Source**, and **Model** on the exact same video or live feed, while the UI dynamically adapts controls and capability badges from `GET /v2/capabilities`.
 - **Config-driven model & profile registry:** register new OpenAI-compatible VLMs, local vLLM servers, or native streaming models in [`configs/models/default_models.yaml`](../configs/models/default_models.yaml) and [`configs/profiles/`](../configs/profiles/) without changing routing or frontend code.
 
 <div align="center">
-  <img src="../figs/web_playground.jpg" width="95%" alt="LightMem-Ego Playground UI with independent Agent Harness, Input Source, and Model selectors plus dynamic capability badges">
+  <img src="../figs/web_playground.jpg" width="95%" alt="LightMem-Omni Playground UI with independent Agent Harness, Input Source, and Model selectors plus dynamic capability badges">
 </div>
 
 *The Playground workspace: switch Agent Harness, Input Source, and Model independently on the same video or live stream, with dynamic capability badges (`Visual understanding`, `Memory QA`, `Event retrieval`, `Memory editing`) driven by the selected backend.*
@@ -106,7 +106,7 @@ See [`src/backend/docs/platform_v2.md`](../src/backend/docs/platform_v2.md) for 
 
 ## 📊 Experimental Results
 
-### End-to-end system — LightMem-Ego
+### End-to-end system — LightMem-Omni (LightMem-Ego)
 
 > [!NOTE]
 > These numbers come from a small, intentionally balanced set — **27 queries (nine per scenario) over five everyday-life videos, about 45.7 minutes of footage** — collected with the **phone and glasses client profiles used in the paper**. In the open-source release the phone client is the web frontend running in a **mobile browser**, capturing from the phone's own camera and microphone — a native app is on the [roadmap](../README.md#roadmap). It measures the current prototype rather than a public leaderboard. Reported in the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487).
@@ -189,7 +189,7 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 | VisionClaw | Smart glasses | ✓ | Partial | — | — | Partial |
 | Egocentric Co-Pilot | Smart glasses with web agents | ✓ | ✓ | Partial | Partial | Partial |
 | EgoButler | AI-glasses egocentric video and audio | Partial | Partial | Partial | Partial | ✓ |
-| **LightMem-Ego** | **Phone and glasses-style client** | **✓** | **✓** | **✓** | **✓** | **✓** |
+| **LightMem-Omni (LightMem-Ego)** | **Phone and glasses-style client** | **✓** | **✓** | **✓** | **✓** | **✓** |
 
 **✓** implemented as an explicit first-class component · **Partial** limited, implicit, offline, session-level, or modality-restricted · **—** not explicitly supported or not publicly described. Adapted from the [LightMem-Ego paper](https://arxiv.org/abs/2607.11487). *Phone was the paper's evaluation client — the open-source clients are the browser frontend and the Rokid AI Glasses app.*
 
@@ -210,7 +210,7 @@ Representative commercial assistants, text-based memory systems, and egocentric 
 
 ## 📄 Citation
 
-If you find LightMem-Ego useful, please cite our paper:
+If you find LightMem-Omni useful, please cite our paper:
 
 ```bibtex
 @article{chen2026lightmemego,

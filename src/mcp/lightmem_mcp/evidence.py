@@ -89,7 +89,7 @@ class EvidenceRegistry:
         """Validate an opaque evidence_ref and enforce session scope."""
         token = str(ref or "").strip()
         if not token.startswith("evref:") or "." not in token:
-            raise ValueError("Invalid evidence_ref format. Only evidence_refs returned by LightMem-Ego tools are accepted.")
+            raise ValueError("Invalid evidence_ref format. Only evidence_refs returned by LightMem-Omni tools are accepted.")
         body, sig = token[len("evref:"):].rsplit(".", 1)
         if not hmac.compare_digest(self._sign(body), sig):
             raise ValueError("Unrecognized or tampered evidence_ref.")

@@ -8,7 +8,7 @@ from .server import create_mcp_server
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the LightMem-Ego CUA MCP Server.")
+    parser = argparse.ArgumentParser(description="Run the LightMem-Omni CUA MCP Server.")
     parser.add_argument(
         "--transport",
         default=os.getenv("LIGHTMEM_MCP_TRANSPORT", "stdio"),
@@ -18,7 +18,7 @@ def main() -> None:
     parser.add_argument(
         "--base-url",
         default=None,
-        help="LightMem-Ego backend URL (overrides LIGHTMEM_BASE_URL).",
+        help="LightMem-Omni backend URL (overrides LIGHTMEM_BASE_URL).",
     )
     parser.add_argument(
         "--workspace-id",

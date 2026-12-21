@@ -24,7 +24,7 @@ function renderToggle(language = 'en') {
 
 describe('text size preference', () => {
   it('cycles the three sizes, preserves the saved choice and leaves business/language storage intact', () => {
-    localStorage.setItem('lightmem-ego.ui-language.v1', 'zh')
+    localStorage.setItem('lightmem-omni.ui-language.v1', 'zh')
     const first = renderToggle()
     expect(document.documentElement.dataset.fontScale).toBe('normal')
     for (const [name, scale] of [['Default', 'large'], ['Large', 'small'], ['Small', 'normal']]) {
@@ -36,7 +36,7 @@ describe('text size preference', () => {
     first.unmount()
     renderToggle()
     expect(document.documentElement.dataset.fontScale).toBe('large')
-    expect(localStorage.getItem('lightmem-ego.ui-language.v1')).toBe('zh')
+    expect(localStorage.getItem('lightmem-omni.ui-language.v1')).toBe('zh')
   })
 
   it('accepts cross-tab updates and falls back from an invalid or cleared preference', () => {

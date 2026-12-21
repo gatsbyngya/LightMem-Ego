@@ -32,9 +32,9 @@ def create_mcp_server(
     *,
     config: LightMemMCPConfig | None = None,
     backend_client: LightMemBackendClient | None = None,
-    name: str = "lightmem-ego",
+    name: str = "lightmem-omni",
 ) -> tuple[Any, LightMemBackendClient]:
-    """Create a configured LightMem-Ego MCP server exposing all 8 CUA memory tools."""
+    """Create a configured LightMem-Omni MCP server exposing all 8 CUA memory tools."""
     cfg = config or LightMemMCPConfig.from_env()
     client = backend_client or LightMemBackendClient(cfg)
     mcp = _BaseMCPServer(name)
@@ -48,7 +48,7 @@ def create_mcp_server(
         model_id: str | None = None,
         title: str | None = None,
     ) -> str:
-        """Create or resume a persistent LightMem-Ego memory space for a CUA workspace.
+        """Create or resume a persistent LightMem-Omni memory space for a CUA workspace.
 
         Call this at the beginning of a desktop task. Passing the same workspace_id across
         tasks shares long-term memory across tasks on a monotonic timeline, while different
@@ -230,7 +230,7 @@ def create_mcp_server(
         include_image: bool = True,
         max_width: int = 1024,
     ) -> list[mcp_types.TextContent | mcp_types.ImageContent]:
-        """Fetch verifiable screen evidence frames referenced by prior LightMem-Ego memory queries.
+        """Fetch verifiable screen evidence frames referenced by prior LightMem-Omni memory queries.
 
         Only controlled evidence_refs returned by search_screen_memory, get_recent_events,
         record_observation, or get_semantic_routines are accepted.

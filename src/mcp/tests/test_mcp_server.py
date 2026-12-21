@@ -30,7 +30,7 @@ def _jpeg_bytes(color: tuple[int, int, int], size: tuple[int, int] = (1600, 900)
 
 
 def _build_fake_platform_v2_app() -> FastAPI:
-    """Cross-platform in-memory LightMem-Ego Platform v2 stub faithfully matching /v2/* contracts."""
+    """Cross-platform in-memory LightMem-Omni Platform v2 stub faithfully matching /v2/* contracts."""
     app = FastAPI()
     workspaces: dict[str, str] = {}
     sessions: dict[str, dict[str, Any]] = {}

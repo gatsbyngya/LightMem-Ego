@@ -1,20 +1,20 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_dark.png">
-    <img src="../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_omni_dark.png">
+    <img src="../../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
-# LightMem-Ego · Backend
+# LightMem-Omni · Backend
 
 <p>
-  <a href="../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
   <a href="DEPLOYMENT.md">Deployment Guide</a> &nbsp;·&nbsp;
   <a href="../../deploy/DOCKER.md">Docker</a> &nbsp;·&nbsp;
   <a href="docs/online_stream_api_contract.md">API Contract</a>
 </p>
 
-The FastAPI service and worker pipeline behind [LightMem-Ego](../../README.md). It accepts a full video upload, chunked or realtime frame/audio streams, and live RTMP/WHIP ingest; builds current, short-term, and long-term multimodal memory; and answers questions with timestamped evidence.
+The FastAPI service and worker pipeline behind [LightMem-Omni](../../README.md). It accepts a full video upload, chunked or realtime frame/audio streams, and live RTMP/WHIP ingest; builds current, short-term, and long-term multimodal memory; and answers questions with timestamped evidence.
 
 The installable package is named `em2mem-online-server`. The long-term memory tier (`M_lt`) is built by **EM²Mem** — our event-centric multimodal memory framework, accepted at **EMNLP 2026 Findings** ([arXiv:2609.00551](https://arxiv.org/abs/2609.00551)).
 
@@ -557,7 +557,7 @@ Runtime sessions, task queues, logs, generated indexes, FAISS files, uploads, an
 
 ## 📄 Citation And License
 
-If you use this backend in a paper or artifact, cite **LightMem-Ego**. The long-term memory tier (`M_lt`) is built by **EM²Mem** (accepted at **EMNLP 2026 Findings**), so cite it as well when you use that module.
+If you use this backend in a paper or artifact, cite **LightMem-Omni**. The long-term memory tier (`M_lt`) is built by **EM²Mem** (accepted at **EMNLP 2026 Findings**), so cite it as well when you use that module.
 
 ```bibtex
 @article{chen2026lightmemego,

@@ -6,7 +6,7 @@ from typing import Any
 
 
 # Adapted from the visual annotation principles in:
-# https://github.com/zjunlp/LightMem-Ego/blob/main/research/em2mem/preprocess/
+# https://github.com/zjunlp/LightMem-Omni/blob/main/research/em2mem/preprocess/
 # multimodal_memory_cell/build_multimodal_event_record.py
 VISUAL_SUMMARY_SYSTEM_PROMPT = """You summarize the visual evidence in a short video window.
 Inspect the attached keyframes. Write an independent, concise visual_summary describing the visible

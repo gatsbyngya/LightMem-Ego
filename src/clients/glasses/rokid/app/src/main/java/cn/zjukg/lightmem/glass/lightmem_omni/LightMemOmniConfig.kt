@@ -1,7 +1,7 @@
-package cn.zjukg.lightmem.glass.lightmem_ego
+package cn.zjukg.lightmem.glass.lightmem_omni
 
-object LightMemEgoConfig {
-    const val API_BASE_URL = "https://lightmem-ego.zjukg.cn/api"
+object LightMemOmniConfig {
+    const val API_BASE_URL = "https://lightmem-omni.zjukg.cn/api"
     const val INPUT_MODE = "rokid_frame_audio"
     val PRESET_QUESTIONS = listOf(
         "What is in the current scene?",

@@ -15,7 +15,7 @@ const api = vi.hoisted(() => ({
   validateSessionTitle: vi.fn(() => '')
 }))
 
-vi.mock('../api/lightmem_egoApi.js', () => api)
+vi.mock('../api/lightmem_omniApi.js', () => api)
 
 beforeEach(() => {
   Object.values(api).forEach((mock) => mock.mockReset())

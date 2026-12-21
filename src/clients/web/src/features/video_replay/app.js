@@ -138,22 +138,22 @@ async function resumeVideo(){
 }
 $('resume-video').addEventListener('click',resumeVideo);
 
-function themePreference(){try{return localStorage.getItem('lightmem-ego.ui-theme.v1');}catch{return null;}}
+function themePreference(){try{return localStorage.getItem('lightmem-omni.ui-theme.v1');}catch{return null;}}
 function updateThemeButton(){const dark=document.documentElement.dataset.theme==='dark',label=t(dark?'切换至浅色主题':'切换至深色主题');$('theme-toggle').setAttribute('aria-label',label);$('theme-toggle').title=label;$('theme-toggle').setAttribute('aria-pressed',String(dark));$('theme-moon').toggleAttribute('hidden',dark);$('theme-sun').toggleAttribute('hidden',!dark);}
 function applyTheme(){const saved=themePreference();const theme=['dark','light'].includes(saved)?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0e1015':'#f5f5f7';updateThemeButton();}
 applyTheme();
-window.addEventListener('storage',event=>{if(event.key==='lightmem-ego.ui-theme.v1')applyTheme();});
+window.addEventListener('storage',event=>{if(event.key==='lightmem-omni.ui-theme.v1')applyTheme();});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-$('theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lightmem-ego.ui-theme.v1',theme);}catch{}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0e1015':'#f5f5f7';updateThemeButton();});
+$('theme-toggle').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lightmem-omni.ui-theme.v1',theme);}catch{}document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0e1015':'#f5f5f7';updateThemeButton();});
 function preserveComposerOnLayoutChange(){
   const panel=$('conversation').closest('.qa-panel');
   if(matchMedia('(min-width:1001px)').matches&&panel.scrollHeight-panel.clientHeight-panel.scrollTop<48)
     requestAnimationFrame(()=>{panel.scrollTop=panel.scrollHeight;});
 }
-function applyFont(){let value='normal';try{value=localStorage.getItem('lightmem-ego.ui-font-size.v1')||'normal';}catch{}preserveComposerOnLayoutChange();document.documentElement.dataset.fontScale=['small','normal','large'].includes(value)?value:'normal';}
+function applyFont(){let value='normal';try{value=localStorage.getItem('lightmem-omni.ui-font-size.v1')||'normal';}catch{}preserveComposerOnLayoutChange();document.documentElement.dataset.fontScale=['small','normal','large'].includes(value)?value:'normal';}
 applyFont();
-$('font-toggle').addEventListener('click',()=>{const choices=['normal','large','small'],value=choices[(choices.indexOf(document.documentElement.dataset.fontScale)+1)%3];try{localStorage.setItem('lightmem-ego.ui-font-size.v1',value);}catch{}preserveComposerOnLayoutChange();document.documentElement.dataset.fontScale=value;});
-window.addEventListener('storage',event=>{if(event.key==='lightmem-ego.ui-font-size.v1')applyFont();});
+$('font-toggle').addEventListener('click',()=>{const choices=['normal','large','small'],value=choices[(choices.indexOf(document.documentElement.dataset.fontScale)+1)%3];try{localStorage.setItem('lightmem-omni.ui-font-size.v1',value);}catch{}preserveComposerOnLayoutChange();document.documentElement.dataset.fontScale=value;});
+window.addEventListener('storage',event=>{if(event.key==='lightmem-omni.ui-font-size.v1')applyFont();});
 
 // Keep the whole desktop question column inside the viewport, including its form.
 // The actual top also accounts for wrapped navigation and the page heading.
@@ -283,7 +283,7 @@ async function selectSession(item,initialMemories=null){
   uiText($('video-status'),'');$('resume-video').hidden=true;$('resume-video').disabled=false;
   if(data.selected)controller.stop(data.selected);
   data.selected=item.session_id;data.memories=null;data.media=null;
-  try{localStorage.setItem('lightmem-ego.history-session.v1',data.selected);}catch{}
+  try{localStorage.setItem('lightmem-omni.history-session.v1',data.selected);}catch{}
   renderMemoryEditor();
   const epoch=++data.epoch,sid=data.selected;
   const url=new URL(location.href);url.searchParams.set('session',sid);history.replaceState(null,'',url);
@@ -517,7 +517,7 @@ function renderConversation(){
     if(turn.partialAnswer&&!turn.result)body.append(answerNode(turn.partialAnswer));
     if(turn.result){
       const result=turn.result,failed=failedAnswer(result)||turn.status==='failed';
-      const heading=el('div',undefined,'answer-heading');heading.append(el('span','LightMem-Ego'));
+      const heading=el('div',undefined,'answer-heading');heading.append(el('span','LightMem-Omni'));
       const label=failed?'生成失败':turn.fromHistory&&!turn.detailLoaded&&!result.generation_status?'历史回答':generationLabel(result);
       const meta=uiEl('span',label,'turn-status generation-meta');
       if(/降级/.test(label))meta.classList.add('warning');if(failed)meta.classList.add('error');heading.append(meta);body.append(heading);

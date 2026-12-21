@@ -3,7 +3,7 @@ import { StrictMode } from 'react'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
-import { fetchLongTermMemorySessions } from '../api/lightmem_egoApi.js'
+import { fetchLongTermMemorySessions } from '../api/lightmem_omniApi.js'
 import { buildMemory } from '../test/memoryFixtures.js'
 import MemoryPanel from './MemoryPanel.jsx'
 
@@ -14,7 +14,7 @@ const titleApi = vi.hoisted(() => ({
   fetchLongTermMemories: vi.fn()
 }))
 
-vi.mock('../api/lightmem_egoApi.js', async (importOriginal) => ({
+vi.mock('../api/lightmem_omniApi.js', async (importOriginal) => ({
   ...await importOriginal(),
   fetchLongTermMemorySessions: vi.fn(),
   ...titleApi

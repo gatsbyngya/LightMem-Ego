@@ -1,4 +1,4 @@
-package cn.zjukg.lightmem.glass.activities.lightmem_ego
+package cn.zjukg.lightmem.glass.activities.lightmem_omni
 
 import android.Manifest
 import android.util.Size
@@ -45,19 +45,19 @@ import cn.zjukg.lightmem.glass.ui.design.BareKeyGuide
 import cn.zjukg.lightmem.glass.ui.design.BareRichInfoBlock
 import cn.zjukg.lightmem.glass.ui.design.BareScreenLayout
 import cn.zjukg.lightmem.glass.ui.design.BareTokens
-import cn.zjukg.lightmem.glass.lightmem_ego.ImageProxyJpegConverter
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoConfig
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoDiagnostics
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoSessionStartMode
+import cn.zjukg.lightmem.glass.lightmem_omni.ImageProxyJpegConverter
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniConfig
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniDiagnostics
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniSessionStartMode
 import cn.zjukg.lightmem.glass.ui.theme.NeonGreen
 import java.util.concurrent.Executors
 
 private const val ANSWER_LINES_PER_PAGE = 6
 
 @Composable
-fun LightMemEgoGlassScreen(
+fun LightMemOmniGlassScreen(
     onBack: () -> Unit,
-    viewModel: LightMemEgoGlassViewModel,
+    viewModel: LightMemOmniGlassViewModel,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -80,10 +80,10 @@ fun LightMemEgoGlassScreen(
         viewModel.onPermissionsResult(grants)
     }
     DisposableEffect(Unit) {
-        LightMemEgoDiagnostics.log(context, "screen-enter", "LightMemEgoGlassScreen")
+        LightMemOmniDiagnostics.log(context, "screen-enter", "LightMemOmniGlassScreen")
         viewModel.refreshPermissions()
         onDispose {
-            LightMemEgoDiagnostics.log(context, "screen-dispose", "LightMemEgoGlassScreen running=${state.running}")
+            LightMemOmniDiagnostics.log(context, "screen-dispose", "LightMemOmniGlassScreen running=${state.running}")
             analysisExecutor.shutdown()
             viewModel.stopStreaming()
         }
@@ -115,7 +115,7 @@ fun LightMemEgoGlassScreen(
         },
         useCases = {
             val analyzer = ImageAnalysis.Builder()
-                .setTargetResolution(Size(LightMemEgoConfig.FRAME_CAPTURE_WIDTH, LightMemEgoConfig.FRAME_CAPTURE_HEIGHT))
+                .setTargetResolution(Size(LightMemOmniConfig.FRAME_CAPTURE_WIDTH, LightMemOmniConfig.FRAME_CAPTURE_HEIGHT))
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
             analyzer.setAnalyzer(analysisExecutor) { image ->
@@ -223,7 +223,7 @@ fun LightMemEgoGlassScreen(
 
     if (!hasEnteredSessionScreen && !state.running) {
         BareScreenLayout(
-            title = "LightMem-Ego",
+            title = "LightMem-Omni",
             subtitle = null,
             keyGuide = BareKeyGuide(
                 click = if (state.hasLastSession) "Switch" else null,
@@ -231,7 +231,7 @@ fun LightMemEgoGlassScreen(
             ),
             drawSafeAreaFrame = false,
         ) {
-            LightMemEgoWelcomeContent(
+            LightMemOmniWelcomeContent(
                 state = state,
                 onSelectStartMode = viewModel::setSessionStartMode,
             )
@@ -240,7 +240,7 @@ fun LightMemEgoGlassScreen(
     }
 
     BareScreenLayout(
-        title = "LightMem-Ego",
+        title = "LightMem-Omni",
         subtitle = state.displayDayLabel(),
         keyGuide = BareKeyGuide(
             click = "Ask question",
@@ -278,11 +278,11 @@ fun LightMemEgoGlassScreen(
 }
 
 @Composable
-private fun LightMemEgoWelcomeContent(
-    state: LightMemEgoGlassUiState,
-    onSelectStartMode: (LightMemEgoSessionStartMode) -> Unit,
+private fun LightMemOmniWelcomeContent(
+    state: LightMemOmniGlassUiState,
+    onSelectStartMode: (LightMemOmniSessionStartMode) -> Unit,
 ) {
-    val continueSelected = state.startMode == LightMemEgoSessionStartMode.ContinueLast && state.hasLastSession
+    val continueSelected = state.startMode == LightMemOmniSessionStartMode.ContinueLast && state.hasLastSession
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -318,14 +318,14 @@ private fun LightMemEgoWelcomeContent(
                 selected = !continueSelected,
                 enabled = true,
                 modifier = Modifier.weight(1f),
-                onClick = { onSelectStartMode(LightMemEgoSessionStartMode.NewSession) },
+                onClick = { onSelectStartMode(LightMemOmniSessionStartMode.NewSession) },
             )
             WelcomeSessionOption(
                 label = "continue",
                 selected = continueSelected,
                 enabled = state.hasLastSession,
                 modifier = Modifier.weight(1f),
-                onClick = { onSelectStartMode(LightMemEgoSessionStartMode.ContinueLast) },
+                onClick = { onSelectStartMode(LightMemOmniSessionStartMode.ContinueLast) },
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -371,13 +371,13 @@ private fun WelcomeSessionOption(
     }
 }
 
-private fun LightMemEgoGlassUiState.displayDayLabel(): String {
+private fun LightMemOmniGlassUiState.displayDayLabel(): String {
     val label = displayDayLabel.trim().ifBlank { dayLabel.trim() }
     if (label.isBlank() || label.equals("null", ignoreCase = true) || label.equals("none", ignoreCase = true)) return "-"
     return label
 }
 
-private fun handleAnalysisFrame(image: ImageProxy, viewModel: LightMemEgoGlassViewModel) {
+private fun handleAnalysisFrame(image: ImageProxy, viewModel: LightMemOmniGlassViewModel) {
     try {
         if (!viewModel.reserveFrameCapture()) {
             return

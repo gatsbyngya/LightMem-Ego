@@ -1,7 +1,7 @@
 (() => {
   if (window.__lightmemHistoryDemoNav) return;
   window.__lightmemHistoryDemoNav = true;
-  const storageKey = 'lightmem-ego.history-session.v1';
+  const storageKey = 'lightmem-omni.history-session.v1';
   const valid = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,200}$/.test(value);
   const params = new URLSearchParams(location.search);
   const requested = params.get('memory_session');

@@ -45,7 +45,7 @@ function systemTheme(dark) {
 
 describe('appearance preference', () => {
   it('follows system appearance until a user chooses a theme, then preserves that choice on remount', () => {
-    localStorage.setItem('lightmem-ego.ui-language.v1', 'zh')
+    localStorage.setItem('lightmem-omni.ui-language.v1', 'zh')
     const first = renderToggle()
     expect(document.documentElement.dataset.theme).toBe('light')
     systemTheme(true)
@@ -56,7 +56,7 @@ describe('appearance preference', () => {
     systemTheme(false)
     systemTheme(true)
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(localStorage.getItem('lightmem-ego.ui-language.v1')).toBe('zh')
+    expect(localStorage.getItem('lightmem-omni.ui-language.v1')).toBe('zh')
     first.unmount()
     renderToggle()
     expect(document.documentElement.dataset.theme).toBe('light')

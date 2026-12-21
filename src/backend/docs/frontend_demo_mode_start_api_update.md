@@ -58,7 +58,7 @@ Frontend should only assume one backend base URL.
 For example:
 
 ```ts
-const API_BASE_URL = "https://lightmem_ego.zjukg.cn";
+const API_BASE_URL = "https://lightmem-omni.zjukg.cn";
 ```
 
 Demo mode should call paths under the same base URL:

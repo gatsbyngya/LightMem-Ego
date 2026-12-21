@@ -1,4 +1,4 @@
-package cn.zjukg.lightmem.glass.activities.lightmem_ego
+package cn.zjukg.lightmem.glass.activities.lightmem_omni
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

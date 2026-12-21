@@ -1,7 +1,7 @@
 import { RefreshCw, Send } from 'lucide-react'
 import { useLayoutEffect } from 'react'
 import { formatMemoryImportError } from '../api/memoryImportApi.js'
-import { useAskLightMemEgo } from '../hooks/useAskLightMemEgo.js'
+import { useAskLightMemOmni } from '../hooks/useAskLightMemOmni.js'
 import AnswerCard from './AnswerCard.jsx'
 import EvidenceStrip from './EvidenceStrip.jsx'
 import { useLanguage } from '../i18n.jsx'
@@ -14,7 +14,7 @@ const QUICK_QUESTIONS = [
 
 export default function ImportedMemoryAsk({ session, queryState, publication }) {
   const { t } = useLanguage()
-  const ask = useAskLightMemEgo(session.sessionId, { memoryScope: 'long_term' })
+  const ask = useAskLightMemOmni(session.sessionId, { memoryScope: 'long_term' })
   const { ready: queryAllowed, loading, failed, error, refresh: refreshStatus } = queryState
   const publicationId = publication?.publicationId || publication?.memory?.memoryVersion || ''
   useLayoutEffect(() => { ask.reset() }, [ask.reset, publicationId])

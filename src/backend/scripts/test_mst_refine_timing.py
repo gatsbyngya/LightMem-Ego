@@ -9,7 +9,7 @@ from uuid import uuid4
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
-TEST_TMP_ROOT = PROJECT_ROOT.parent / "work" / "lightmem_ego_test_tmp"
+TEST_TMP_ROOT = PROJECT_ROOT.parent / "work" / "lightmem_omni_test_tmp"
 TEST_TMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 from harnesses.em2mem_online.memory.short_term.micro_event_refiner import MicroEventRefiner, _apply_refine_timing  # noqa: E402

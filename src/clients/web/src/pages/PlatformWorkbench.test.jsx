@@ -17,7 +17,7 @@ afterEach(() => {
 const en = { language: 'en', t: (text, params) => translateText('en', text, params) }
 const wrap = (el) => <LanguageContext.Provider value={en}>{el}</LanguageContext.Provider>
 
-describe('LightMem-Ego Platform v2 Workbench UI', () => {
+describe('LightMem-Omni Platform v2 Workbench UI', () => {
   it('shows a composer before creating a session and keeps hosted models keyless', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
       const target = String(url)

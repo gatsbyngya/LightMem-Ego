@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/memory.schema.json",
+  "$id": "https://lightmem-omni.zjukg.cn/schemas/v1/memory.schema.json",
   "title": "MemoryRecord",
   "type": "object",
   "required": ["memory_id", "session_id", "tier", "content"],

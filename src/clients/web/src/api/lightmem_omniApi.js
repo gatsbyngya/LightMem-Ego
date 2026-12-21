@@ -1931,7 +1931,7 @@ function extractPathFromUrl(url) {
 function extractSessionIdFromFileUrl(url) {
   if (!url) return ''
   try {
-    const parsed = new URL(String(url), 'https://lightmem-ego.local')
+    const parsed = new URL(String(url), 'https://lightmem-omni.local')
     const match = parsed.pathname.match(/\/session\/([^/]+)\/file\b/)
     return match ? decodeURIComponent(match[1]) : ''
   } catch (error) {

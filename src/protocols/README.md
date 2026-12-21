@@ -1,4 +1,4 @@
-# LightMem-Ego Application Wire Protocols
+# LightMem-Omni Application Wire Protocols
 
 Version: `1.0.0`
 

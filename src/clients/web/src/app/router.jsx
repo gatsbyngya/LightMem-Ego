@@ -8,7 +8,7 @@ const PlaygroundPage = lazy(() => import('../pages/playground/PlaygroundPage.jsx
 const ScenariosPage = lazy(() => import('../pages/scenarios/ScenariosPage.jsx'))
 const DevicesPage = lazy(() => import('../pages/devices/DevicesPage.jsx'))
 
-const LANGUAGE_STORAGE_KEY = 'lightmem-ego.ui-language.v1'
+const LANGUAGE_STORAGE_KEY = 'lightmem-omni.ui-language.v1'
 
 function getInitialLanguage() {
   try {

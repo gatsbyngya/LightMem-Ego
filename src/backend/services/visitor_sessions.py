@@ -9,7 +9,7 @@ import time
 from fastapi import HTTPException
 from starlette.requests import HTTPConnection
 
-COOKIE = "__Host-ego-visitor"
+COOKIE = "__Host-omni-visitor"
 logger = logging.getLogger(__name__)
 
 

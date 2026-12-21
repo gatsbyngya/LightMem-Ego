@@ -50,7 +50,7 @@ body {
   background: var(--bg);
 }
 
-/* LightMem-Ego workspace shell: one restrained surface language across both routes. */
+/* LightMem-Omni workspace shell: one restrained surface language across both routes. */
 .app-shell {
   width: min(100%, 1480px);
   margin: 0 auto;

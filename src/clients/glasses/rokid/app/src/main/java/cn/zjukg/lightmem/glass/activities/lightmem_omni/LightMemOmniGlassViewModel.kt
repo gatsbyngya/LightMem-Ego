@@ -1,4 +1,4 @@
-package cn.zjukg.lightmem.glass.activities.lightmem_ego
+package cn.zjukg.lightmem.glass.activities.lightmem_omni
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -12,15 +12,15 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cn.zjukg.lightmem.glass.app.CONSTANT
 import cn.zjukg.lightmem.glass.utils.BarePermissions
-import cn.zjukg.lightmem.glass.lightmem_ego.WavEncoder
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoApiClient
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoConfig
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoStartResult
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoStreamEvent
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoUploadResult
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoDiagnostics
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoSessionPrefs
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoSessionStartMode
+import cn.zjukg.lightmem.glass.lightmem_omni.WavEncoder
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniApiClient
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniConfig
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniStartResult
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniStreamEvent
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniUploadResult
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniDiagnostics
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniSessionPrefs
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniSessionStartMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,14 +34,14 @@ import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 import java.util.UUID
 
-data class LightMemEgoGlassUiState(
+data class LightMemOmniGlassUiState(
     val status: String = "disconnected",
     val sessionId: String = "",
     val dayLabel: String = "",
     val dayIndex: Int = 0,
     val displayDayLabel: String = "",
     val runId: String = "",
-    val startMode: LightMemEgoSessionStartMode = LightMemEgoSessionStartMode.NewSession,
+    val startMode: LightMemOmniSessionStartMode = LightMemOmniSessionStartMode.NewSession,
     val hasLastSession: Boolean = false,
     val lastSessionId: String = "",
     val lastSessionLabel: String = "",
@@ -74,9 +74,9 @@ data class LightMemEgoGlassUiState(
     val voiceQuestionText: String = "",
     val voiceQuestionMessage: String = "",
     val voiceQuestionDurationMs: Long = 0L,
-    val quickQuestions: List<String> = LightMemEgoConfig.PRESET_QUESTIONS,
+    val quickQuestions: List<String> = LightMemOmniConfig.PRESET_QUESTIONS,
     val selectedQuestionIndex: Int = 0,
-    val selectedQuestion: String = LightMemEgoConfig.PRESET_QUESTIONS.firstOrNull().orEmpty(),
+    val selectedQuestion: String = LightMemOmniConfig.PRESET_QUESTIONS.firstOrNull().orEmpty(),
 )
 
 private data class AnswerDelivery(
@@ -84,25 +84,25 @@ private data class AnswerDelivery(
     val answerAudioUrl: String,
 )
 
-class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(application) {
-    private val api = LightMemEgoApiClient()
-    private val savedSession = LightMemEgoSessionPrefs.loadLastSession(application)
+class LightMemOmniGlassViewModel(application: Application) : AndroidViewModel(application) {
+    private val api = LightMemOmniApiClient()
+    private val savedSession = LightMemOmniSessionPrefs.loadLastSession(application)
 
     private val _uiState = MutableStateFlow(
-        LightMemEgoGlassUiState(
+        LightMemOmniGlassUiState(
             cameraGranted = BarePermissions.hasCamera(application),
             audioGranted = BarePermissions.hasRecordAudio(application),
             hasLastSession = savedSession != null,
             lastSessionId = savedSession?.sessionId.orEmpty(),
             lastSessionLabel = savedSession?.displayDayLabel.orEmpty(),
             startMode = if (savedSession == null) {
-                LightMemEgoSessionStartMode.NewSession
+                LightMemOmniSessionStartMode.NewSession
             } else {
-                LightMemEgoSessionStartMode.ContinueLast
+                LightMemOmniSessionStartMode.ContinueLast
             },
         ),
     )
-    val uiState: StateFlow<LightMemEgoGlassUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<LightMemOmniGlassUiState> = _uiState.asStateFlow()
 
     @Volatile
     private var streaming = false
@@ -161,13 +161,13 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
     fun toggleSessionStartMode() {
         _uiState.update { state ->
             if (!state.hasLastSession) {
-                state.copy(startMode = LightMemEgoSessionStartMode.NewSession)
+                state.copy(startMode = LightMemOmniSessionStartMode.NewSession)
             } else {
                 state.copy(
-                    startMode = if (state.startMode == LightMemEgoSessionStartMode.NewSession) {
-                        LightMemEgoSessionStartMode.ContinueLast
+                    startMode = if (state.startMode == LightMemOmniSessionStartMode.NewSession) {
+                        LightMemOmniSessionStartMode.ContinueLast
                     } else {
-                        LightMemEgoSessionStartMode.NewSession
+                        LightMemOmniSessionStartMode.NewSession
                     },
                     lastError = "",
                 )
@@ -175,10 +175,10 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
         }
     }
 
-    fun setSessionStartMode(mode: LightMemEgoSessionStartMode) {
+    fun setSessionStartMode(mode: LightMemOmniSessionStartMode) {
         _uiState.update { state ->
-            val nextMode = if (mode == LightMemEgoSessionStartMode.ContinueLast && !state.hasLastSession) {
-                LightMemEgoSessionStartMode.NewSession
+            val nextMode = if (mode == LightMemOmniSessionStartMode.ContinueLast && !state.hasLastSession) {
+                LightMemOmniSessionStartMode.NewSession
             } else {
                 mode
             }
@@ -364,7 +364,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
             _uiState.update { it.copy(voiceQuestionStatus = "failed", voiceQuestionMessage = "Capture session ended", lastError = "Capture session ended") }
             return
         }
-        if (pcmBytes.size < LightMemEgoConfig.AUDIO_SAMPLE_RATE) {
+        if (pcmBytes.size < LightMemOmniConfig.AUDIO_SAMPLE_RATE) {
             _uiState.update { it.copy(voiceQuestionStatus = "failed", voiceQuestionMessage = "Voice question was too short. Please try again.", lastError = "Voice question was too short. Please try again.") }
             return
         }
@@ -453,7 +453,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
         }
     }
 
-    private fun applyQuestionStreamEvent(event: LightMemEgoStreamEvent, isVoice: Boolean) {
+    private fun applyQuestionStreamEvent(event: LightMemOmniStreamEvent, isVoice: Boolean) {
         when (event.type) {
             "transcribing" -> if (isVoice) {
                 _uiState.update {
@@ -544,7 +544,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
 
     private fun startRokidHttpSession() {
         val state = _uiState.value
-        LightMemEgoDiagnostics.log(getApplication(), "start-http-capture", "streaming=$streaming stopping=$stopping")
+        LightMemOmniDiagnostics.log(getApplication(), "start-http-capture", "streaming=$streaming stopping=$stopping")
         if (!state.cameraGranted || !state.audioGranted) {
             _uiState.update { it.copy(status = "Please grant camera and microphone permissions", lastError = "") }
             return
@@ -557,7 +557,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
             runCatching {
                 startPreferredRokidSession()
             }.onSuccess { result ->
-                LightMemEgoDiagnostics.log(
+                LightMemOmniDiagnostics.log(
                     getApplication(),
                     "start-http-capture-success",
                     "session=${result.sessionId} day=${result.displayDayLabel} mode=${result.inputMode}",
@@ -571,7 +571,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                 streamStartElapsedMs = SystemClock.elapsedRealtime()
                 streamRelativeTsBaseMs = result.relativeTsBaseMs.coerceAtLeast(0L)
                 lastFrameCaptureElapsedMs = 0L
-                LightMemEgoSessionPrefs.saveLastSession(getApplication(), result)
+                LightMemOmniSessionPrefs.saveLastSession(getApplication(), result)
                 _uiState.update {
                     it.copy(
                         status = "capturing",
@@ -608,7 +608,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                 startMicrophoneAudioLoop(result.sessionId, uploadToBackend = true)
                 startStatusPolling(result.sessionId)
             }.onFailure { error ->
-                LightMemEgoDiagnostics.logError(getApplication(), "start-http-capture-failed", "", error)
+                LightMemOmniDiagnostics.logError(getApplication(), "start-http-capture-failed", "", error)
                 failStart(error.message ?: "Connection failed")
             }
         }
@@ -617,7 +617,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
     fun stopStreaming() {
         if (stopping) return
         val sessionId = _uiState.value.sessionId
-        LightMemEgoDiagnostics.log(getApplication(), "stop-streaming", "session=$sessionId")
+        LightMemOmniDiagnostics.log(getApplication(), "stop-streaming", "session=$sessionId")
         stopping = true
         streaming = false
         frameUploadInFlight = false
@@ -657,7 +657,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
     fun reserveFrameCapture(): Boolean {
         if (!streaming || frameUploadInFlight) return false
         val now = SystemClock.elapsedRealtime()
-        if (now - lastFrameCaptureElapsedMs < LightMemEgoConfig.FRAME_INTERVAL_MS) return false
+        if (now - lastFrameCaptureElapsedMs < LightMemOmniConfig.FRAME_INTERVAL_MS) return false
         lastFrameCaptureElapsedMs = now
         return true
     }
@@ -730,18 +730,18 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
         releaseRecorder()
         audioJob = viewModelScope.launch(Dispatchers.IO) {
             val audioFormat = AudioFormat.Builder()
-                .setSampleRate(LightMemEgoConfig.AUDIO_SAMPLE_RATE)
+                .setSampleRate(LightMemOmniConfig.AUDIO_SAMPLE_RATE)
                 .setChannelMask(CONSTANT.AUDIO_CHANNEL_MASK)
                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                 .build()
-            val bytesPerSecond = LightMemEgoConfig.AUDIO_SAMPLE_RATE * LightMemEgoConfig.ROKID_CHANNEL_COUNT * 2
+            val bytesPerSecond = LightMemOmniConfig.AUDIO_SAMPLE_RATE * LightMemOmniConfig.ROKID_CHANNEL_COUNT * 2
             val rec = AudioRecord.Builder()
                 .setAudioSource(MediaRecorder.AudioSource.MIC)
                 .setAudioFormat(audioFormat)
                 .setBufferSizeInBytes(bytesPerSecond * 2)
                 .build()
             recorder = rec
-            val readBuffer = ByteArray(4096 * LightMemEgoConfig.ROKID_CHANNEL_COUNT)
+            val readBuffer = ByteArray(4096 * LightMemOmniConfig.ROKID_CHANNEL_COUNT)
             var chunkStartElapsedMs = SystemClock.elapsedRealtime()
             var pcm = ByteArrayOutputStream()
             rec.startRecording()
@@ -754,7 +754,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                     appendVoiceQuestionAudio(monoBytes)
                 }
                 val now = SystemClock.elapsedRealtime()
-                if (now - chunkStartElapsedMs >= LightMemEgoConfig.AUDIO_CHUNK_MS && pcm.size() > 0) {
+                if (now - chunkStartElapsedMs >= LightMemOmniConfig.AUDIO_CHUNK_MS && pcm.size() > 0) {
                     val pcmBytes = pcm.toByteArray()
                     pcm = ByteArrayOutputStream()
                     val audioIndex = _uiState.value.audioIndex
@@ -811,13 +811,13 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
         relativeTsMs: Long,
         durationMs: Long,
         pcmBytes: ByteArray,
-    ): LightMemEgoUploadResult {
+    ): LightMemOmniUploadResult {
         val wavBytes = WavEncoder.mono16PcmToWav(pcmBytes)
         return api.uploadAudioChunk(sessionId, wavBytes, audioIndex, relativeTsMs, durationMs)
     }
 
     private suspend fun pollQueryAnswer(taskId: String): AnswerDelivery {
-        val maxAttempts = (LightMemEgoConfig.QUERY_POLL_TIMEOUT_MS / LightMemEgoConfig.QUERY_POLL_INTERVAL_MS).toInt().coerceAtLeast(1)
+        val maxAttempts = (LightMemOmniConfig.QUERY_POLL_TIMEOUT_MS / LightMemOmniConfig.QUERY_POLL_INTERVAL_MS).toInt().coerceAtLeast(1)
         repeat(maxAttempts) {
             val task = api.getQueryTask(taskId)
             _uiState.update { it.copy(queryStatus = task.status.ifBlank { "running" }) }
@@ -830,16 +830,16 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
             if (task.status in setOf("failed", "cancelled", "canceled", "aborted", "not_found")) {
                 throw IllegalStateException(task.message.ifBlank { "Question task failed: ${task.status}" })
             }
-            delay(LightMemEgoConfig.QUERY_POLL_INTERVAL_MS)
+            delay(LightMemOmniConfig.QUERY_POLL_INTERVAL_MS)
         }
         throw IllegalStateException("Question timed out")
     }
 
-    private fun startPreferredRokidSession(): LightMemEgoStartResult {
+    private fun startPreferredRokidSession(): LightMemOmniStartResult {
         val runId = UUID.randomUUID().toString()
         val state = _uiState.value
         val requestedSessionId = if (
-            state.startMode == LightMemEgoSessionStartMode.ContinueLast &&
+            state.startMode == LightMemOmniSessionStartMode.ContinueLast &&
             state.lastSessionId.isNotBlank()
         ) {
             state.lastSessionId
@@ -850,10 +850,10 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
             _uiState.update { it.copy(status = "continuing ${state.lastSessionLabel.ifBlank { "session" }}...") }
             val sessionExists = runCatching { api.getSessionState(requestedSessionId) }.isSuccess
             if (!sessionExists) {
-                LightMemEgoSessionPrefs.clearLastSession(getApplication())
+                LightMemOmniSessionPrefs.clearLastSession(getApplication())
                 _uiState.update {
                     it.copy(
-                        startMode = LightMemEgoSessionStartMode.NewSession,
+                        startMode = LightMemOmniSessionStartMode.NewSession,
                         hasLastSession = false,
                         lastSessionId = "",
                         lastSessionLabel = "",
@@ -861,7 +861,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                     )
                 }
                 return api.startRokidStream(
-                    inputMode = LightMemEgoConfig.INPUT_MODE,
+                    inputMode = LightMemOmniConfig.INPUT_MODE,
                     sessionId = null,
                     runId = runId,
                 )
@@ -870,7 +870,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
             _uiState.update { it.copy(status = "creating new session...") }
         }
         return api.startRokidStream(
-            inputMode = LightMemEgoConfig.INPUT_MODE,
+            inputMode = LightMemOmniConfig.INPUT_MODE,
             sessionId = requestedSessionId,
             runId = runId,
         )
@@ -881,7 +881,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
         statusJob = viewModelScope.launch(Dispatchers.IO) {
             while (isActive && streaming) {
                 pollStatus(sessionId)
-                delay(LightMemEgoConfig.STATUS_POLL_MS)
+                delay(LightMemOmniConfig.STATUS_POLL_MS)
             }
         }
     }
@@ -911,7 +911,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
     }
 
     private fun failStart(message: String) {
-        LightMemEgoDiagnostics.log(getApplication(), "start-failed", message)
+        LightMemOmniDiagnostics.log(getApplication(), "start-failed", message)
         streaming = false
         releaseRecorder()
         _uiState.update {
@@ -971,7 +971,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                         clearAnswerPlayer(completedPlayer)
                     }
                     setOnErrorListener { errorPlayer, what, extra ->
-                        LightMemEgoDiagnostics.log(
+                        LightMemOmniDiagnostics.log(
                             getApplication(),
                             "answer-audio-playback-error",
                             "what=$what extra=$extra url=$resolvedUrl",
@@ -993,7 +993,7 @@ class LightMemEgoGlassViewModel(application: Application) : AndroidViewModel(app
                     }
                 }
             }.onFailure { error ->
-                LightMemEgoDiagnostics.logError(getApplication(), "answer-audio-playback-failed", resolvedUrl, error)
+                LightMemOmniDiagnostics.logError(getApplication(), "answer-audio-playback-failed", resolvedUrl, error)
             }
         }
     }

@@ -1,4 +1,4 @@
-export const THEME_STORAGE_KEY = 'lightmem-ego.ui-theme.v1'
+export const THEME_STORAGE_KEY = 'lightmem-omni.ui-theme.v1'
 
 export function readThemePreference() {
   try {

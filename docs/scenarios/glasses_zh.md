@@ -1,19 +1,19 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_dark.png">
-    <img src="../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../figs/lockup_compact_omni_dark.png">
+    <img src="../../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../../README_zh.md">← 返回 LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../../README_zh.md">← 返回 LightMem-Omni</a> &nbsp;·&nbsp;
   <a href="../../README_zh.md#quick-start">快速开始</a> &nbsp;·&nbsp;
   <a href="glasses.md"><b>English</b></a> &nbsp;·&nbsp; <b>简体中文</b>
 </p>
 
 # 👓 场景指南：Rokid AI 眼镜
 
-**Rokid AI 眼镜**客户端将全天候、免提的第一视角记忆带到可穿戴硬件上。它通过标准 Android API（`CameraX`、`AudioRecord`、Jetpack Compose）直接在眼镜端采集第一视角画面与麦克风音频，经 HTTP 上传至 LightMem-Ego 后端，并将基于记忆的有据回答显示在眼镜 HUD 上。不方便说话时，也可以在网页端加入同一个实时会话，改用文字提问。
+**Rokid AI 眼镜**客户端将全天候、免提的第一视角记忆带到可穿戴硬件上。它通过标准 Android API（`CameraX`、`AudioRecord`、Jetpack Compose）直接在眼镜端采集第一视角画面与麦克风音频，经 HTTP 上传至 LightMem-Omni 后端，并将基于记忆的有据回答显示在眼镜 HUD 上。不方便说话时，也可以在网页端加入同一个实时会话，改用文字提问。
 
 <table align="center">
   <tr>
@@ -41,7 +41,7 @@
 
 ### 方式 1 — 体验官方演示服务器（预编译 APK）
 
-从 [v1.0.0 release](https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk) 下载 `app-release.apk`，通过 ADB 安装：
+从 [v1.0.0 release](https://github.com/zjunlp/LightMem-Omni/releases/download/v1.0.0/app-release.apk) 下载 `app-release.apk`，通过 ADB 安装：
 
 ```bash
 adb devices                       # 确认已识别到眼镜设备
@@ -49,13 +49,13 @@ adb install -r app-release.apk
 ```
 
 > [!WARNING]
-> 发布的 `app-release.apk` 在编译时已写死指向我们的演示服务器（`https://lightmem-ego.zjukg.cn/api`），**运行时无法切换到自托管后端**。
+> 发布的 `app-release.apk` 在编译时已写死指向我们的演示服务器（`https://lightmem-omni.zjukg.cn/api`），**运行时无法切换到自托管后端**。
 
 ### 方式 2 — 连接自托管后端（从源码编译）
 
 需要安装与项目 Android Gradle Plugin 兼容的 JDK 及 Android SDK（或 Android Studio）。
 
-1. 修改 [`LightMemEgoConfig.kt`](../../src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_ego/LightMemEgoConfig.kt) 中的 `API_BASE_URL`，将其改为你的自托管后端地址。
+1. 修改 [`LightMemOmniConfig.kt`](../../src/clients/glasses/rokid/app/src/main/java/cn/zjukg/lightmem/glass/lightmem_omni/LightMemOmniConfig.kt) 中的 `API_BASE_URL`，将其改为你的自托管后端地址。
 2. 编译并安装 debug APK：
 
 ```bash

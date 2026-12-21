@@ -1,12 +1,12 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_dark.png">
-    <img src="../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_dark.png">
+    <img src="../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
 <p align="center">
-  <a href="../README_zh.md">← 返回 LightMem-Ego</a> &nbsp;·&nbsp;
+  <a href="../README_zh.md">← 返回 LightMem-Omni</a> &nbsp;·&nbsp;
   <a href="README.md"><b>English</b></a> &nbsp;·&nbsp; <b>简体中文</b>
 </p>
 
@@ -20,7 +20,7 @@
 
 # 🔬 学术与研究概览：架构、创新点与实验结果
 
-本页汇总了 **LightMem-Ego**（AAAI 2027 Demo，[arXiv:2607.11487](https://arxiv.org/abs/2607.11487)）及其长期记忆引擎 **EM²Mem**（EMNLP 2026 Findings，[arXiv:2609.00551](https://arxiv.org/abs/2609.00551)）的核心设计、架构创新、实验结果与对比分析。
+本页汇总了 **LightMem-Omni**（原名 **LightMem-Ego**，AAAI 2027 Demo，[arXiv:2607.11487](https://arxiv.org/abs/2607.11487)）及其长期记忆引擎 **EM²Mem**（EMNLP 2026 Findings，[arXiv:2609.00551](https://arxiv.org/abs/2609.00551)）的核心设计、架构创新、实验结果与对比分析。
 
 <div align="center">
   <picture>
@@ -48,7 +48,7 @@
 ## 🏗️ 工作原理与核心创新
 
 <div align="center">
-  <img src="../figs/system_design.png" width="90%" alt="LightMem-Ego 系统设计">
+  <img src="../figs/system_design.png" width="90%" alt="LightMem-Omni 系统设计">
 </div>
 
 ```text
@@ -77,7 +77,7 @@ Browser (web) ────┘                 current  short   long
 
 ## 🧩 重构后的可插拔平台架构
 
-架构重构将 LightMem-Ego 从单一流水线记忆应用升级为模块化、可插拔的多模态智能体研究平台：
+架构重构将 LightMem-Omni 从单一流水线记忆应用升级为模块化、可插拔的多模态智能体研究平台：
 
 ```text
 Clients (Rokid Glasses / Web / Video / CUA MCP)
@@ -88,12 +88,12 @@ Clients (Rokid Glasses / Web / Video / CUA MCP)
     ─► Unified Events & Memory Workspace
 ```
 
-- **无需重造应用即可复现与接入其他论文：** 实现 Python `Harness` 契约（[`src/backend/contracts/harness.py`](../src/backend/contracts/harness.py)），或在外部包中通过 `[project.entry-points."lightmem_ego.harnesses"]` 注册入口，即可直接复用眼镜/摄像头实时采集、视频回放、统一观测接入、SSE/WebSocket 流式推送与记忆 UI。
+- **无需重造应用即可复现与接入其他论文：** 实现 Python `Harness` 契约（[`src/backend/contracts/harness.py`](../src/backend/contracts/harness.py)），或在外部包中通过 `[project.entry-points."lightmem_omni.harnesses"]` 注册入口，即可直接复用眼镜/摄像头实时采集、视频回放、统一观测接入、SSE/WebSocket 流式推送与记忆 UI。
 - **Playground 同源公平对比：** 在同一段视频或实时画面上独立切换 **Agent Harness**、**Input Source** 与 **Model**，界面控件与能力标签通过 `GET /v2/capabilities` 动态适配。
 - **配置驱动的模型与 Profile 注册：** 新增 OpenAI 兼容 VLM、本地 vLLM 服务或原生流式模型时，只需在 [`configs/models/default_models.yaml`](../configs/models/default_models.yaml) 与 [`configs/profiles/`](../configs/profiles/) 注册，无需修改路由或前端代码。
 
 <div align="center">
-  <img src="../figs/web_playground.jpg" width="95%" alt="LightMem-Ego Playground 界面：支持独立选择 Agent Harness、Input Source 与模型，并动态展示当前后端能力标签">
+  <img src="../figs/web_playground.jpg" width="95%" alt="LightMem-Omni Playground 界面：支持独立选择 Agent Harness、Input Source 与模型，并动态展示当前后端能力标签">
 </div>
 
 *Playground 工作台：可在同一视频或实时流上独立切换 Agent Harness、Input Source 与模型，底部能力标签（`Visual understanding`、`Memory QA`、`Event retrieval`、`Memory editing`）会随所选后端自动变化。*
@@ -106,7 +106,7 @@ Clients (Rokid Glasses / Web / Video / CUA MCP)
 
 ## 📊 实验结果
 
-### 端到端系统 — LightMem-Ego
+### 端到端系统 — LightMem-Omni (LightMem-Ego)
 
 > [!NOTE]
 > 以下数据来自一个规模较小、刻意均衡的测试集——**5 段日常生活视频（总计约 45.7 分钟）上的 27 个查询（每个场景 9 个）**——采集自**论文使用的手机与眼镜客户端配置**。在开源版本中，手机端为运行在**手机浏览器**中的 Web 前端（调用手机自身摄像头和麦克风），原生 App 见[路线图](../README_zh.md#roadmap)。这些数字用于衡量当前原型表现，而非公开榜单。结果报告自 [LightMem-Ego 论文](https://arxiv.org/abs/2607.11487)。
@@ -189,7 +189,7 @@ EM²Mem 将多模态对齐与图谱组织前移到离线记忆构建阶段，因
 | VisionClaw | 智能眼镜 | ✓ | Partial | — | — | Partial |
 | Egocentric Co-Pilot | 智能眼镜 + Web Agent | ✓ | ✓ | Partial | Partial | Partial |
 | EgoButler | AI 眼镜第一视角音视频 | Partial | Partial | Partial | Partial | ✓ |
-| **LightMem-Ego** | **手机与眼镜风格客户端** | **✓** | **✓** | **✓** | **✓** | **✓** |
+| **LightMem-Omni (LightMem-Ego)** | **手机与眼镜风格客户端** | **✓** | **✓** | **✓** | **✓** | **✓** |
 
 **✓** 作为显式一等组件实现 · **Partial** 有限、隐式、离线、会话级或模态受限 · **—** 未明确支持或未公开描述。改编自 [LightMem-Ego 论文](https://arxiv.org/abs/2607.11487)。*Phone 为论文评测客户端——开源客户端为浏览器前端与 Rokid AI 眼镜 App。*
 
@@ -210,7 +210,7 @@ EM²Mem 将多模态对齐与图谱组织前移到离线记忆构建阶段，因
 
 ## 📄 引用
 
-如果 LightMem-Ego 对你有帮助，请引用我们的论文：
+如果 LightMem-Omni 对你有帮助，请引用我们的论文：
 
 ```bibtex
 @article{chen2026lightmemego,

@@ -15,7 +15,7 @@ import {
   updateSessionTitle,
   updateThirtySecondMemories,
   validateSessionTitle
-} from './lightmem_egoApi.js'
+} from './lightmem_omniApi.js'
 import { normalizeMemoryGraphResponse } from '../utils/memoryGraphUtils.js'
 
 afterEach(() => {

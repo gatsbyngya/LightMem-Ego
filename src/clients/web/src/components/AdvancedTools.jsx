@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../i18n.jsx'
-import { ANSWER_MODES, LONG_TERM_RETRIEVAL_SCHEMES } from '../hooks/useAskLightMemEgo.js'
+import { ANSWER_MODES, LONG_TERM_RETRIEVAL_SCHEMES } from '../hooks/useAskLightMemOmni.js'
 import { INPUT_MODES } from '../hooks/useRealtimeStream.js'
 
 export default function AdvancedTools({ stream, ask, onReset }) {

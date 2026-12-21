@@ -17,18 +17,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import cn.zjukg.lightmem.glass.activities.lightmem_ego.LightMemEgoGlassScreen
-import cn.zjukg.lightmem.glass.activities.lightmem_ego.LightMemEgoGlassViewModel
+import cn.zjukg.lightmem.glass.activities.lightmem_omni.LightMemOmniGlassScreen
+import cn.zjukg.lightmem.glass.activities.lightmem_omni.LightMemOmniGlassViewModel
 import cn.zjukg.lightmem.glass.input.BareGlassesInputDispatcher
 import cn.zjukg.lightmem.glass.input.LocalBareGlassesInputDispatcher
 import cn.zjukg.lightmem.glass.input.rememberBareGlassesInputDispatcher
 import cn.zjukg.lightmem.glass.ui.design.GlassesDisplayFrame
 import cn.zjukg.lightmem.glass.ui.theme.LightMemGlassTheme
 import cn.zjukg.lightmem.glass.ui.theme.PitchBlack
-import cn.zjukg.lightmem.glass.lightmem_ego.LightMemEgoDiagnostics
+import cn.zjukg.lightmem.glass.lightmem_omni.LightMemOmniDiagnostics
 
 class MainActivity : ComponentActivity() {
-    private val lightMemEgoGlassViewModel by viewModels<LightMemEgoGlassViewModel>()
+    private val lightMemOmniGlassViewModel by viewModels<LightMemOmniGlassViewModel>()
 
     private var keyDispatcher: BareGlassesInputDispatcher? = null
     private var enterLongPressHandled = false
@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        LightMemEgoDiagnostics.recordStartup(this, "MainActivity.onCreate")
+        LightMemOmniDiagnostics.recordStartup(this, "MainActivity.onCreate")
         setupFullscreen()
         setContent {
             val context = LocalContext.current
@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         GlassesDisplayFrame {
                             BareNavApp(
-                                lightMemEgoGlassViewModel = lightMemEgoGlassViewModel,
+                                lightMemOmniGlassViewModel = lightMemOmniGlassViewModel,
                                 onExit = { finish() },
                             )
                         }
@@ -63,35 +63,35 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onStart")
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onStart")
     }
 
     override fun onResume() {
         super.onResume()
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onResume")
-        LightMemEgoDiagnostics.logView(this, "MainActivity", "onResume", window.decorView)
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onResume")
+        LightMemOmniDiagnostics.logView(this, "MainActivity", "onResume", window.decorView)
     }
 
     override fun onPause() {
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onPause")
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onPause")
         super.onPause()
     }
 
     override fun onStop() {
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onStop")
-        LightMemEgoDiagnostics.recordMemory(this, "MainActivity.onStop")
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onStop")
+        LightMemOmniDiagnostics.recordMemory(this, "MainActivity.onStop")
         super.onStop()
     }
 
     override fun onTrimMemory(level: Int) {
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onTrimMemory", "level=$level")
-        LightMemEgoDiagnostics.recordMemory(this, "trim-$level")
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onTrimMemory", "level=$level")
+        LightMemOmniDiagnostics.recordMemory(this, "trim-$level")
         super.onTrimMemory(level)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        LightMemEgoDiagnostics.logView(this, "MainActivity", "windowFocus=$hasFocus", window.decorView)
+        LightMemOmniDiagnostics.logView(this, "MainActivity", "windowFocus=$hasFocus", window.decorView)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -169,7 +169,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        LightMemEgoDiagnostics.logLifecycle(this, "MainActivity", "onDestroy", "finishing=$isFinishing")
+        LightMemOmniDiagnostics.logLifecycle(this, "MainActivity", "onDestroy", "finishing=$isFinishing")
         keyDispatcher?.unregister(applicationContext)
         keyDispatcher = null
         super.onDestroy()
@@ -187,11 +187,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun BareNavApp(
-    lightMemEgoGlassViewModel: LightMemEgoGlassViewModel,
+    lightMemOmniGlassViewModel: LightMemOmniGlassViewModel,
     onExit: () -> Unit,
 ) {
-    LightMemEgoGlassScreen(
+    LightMemOmniGlassScreen(
         onBack = onExit,
-        viewModel = lightMemEgoGlassViewModel,
+        viewModel = lightMemOmniGlassViewModel,
     )
 }

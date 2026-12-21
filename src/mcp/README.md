@@ -1,12 +1,12 @@
-# LightMem-Ego CUA MCP Server
+# LightMem-Omni CUA MCP Server
 
 Lightweight **Model Context Protocol (MCP)** server and shared-source HTTP desktop capture bridge that adds **cross-task, verifiable, episodic + semantic + visual long-term memory** (`M_cur → M_st → M_lt`) to Computer-Using Agents (CUAs) such as `QwenLM/open-computer-use` (`cua-driver`), `trycua/cua`, OpenSky, and generic MCP clients.
 
 ## Architecture: Layered Control vs. Media Transport
 
-- **Shared Capture Source → HTTP Multipart (`POST /v2/sessions/{sid}/frames`)**: High-frequency or pre/post-action desktop screenshots bypass MCP and stream asynchronously to LightMem-Ego via `DesktopCaptureBridge`, returning a `payload_ref`.
+- **Shared Capture Source → HTTP Multipart (`POST /v2/sessions/{sid}/frames`)**: High-frequency or pre/post-action desktop screenshots bypass MCP and stream asynchronously to LightMem-Omni via `DesktopCaptureBridge`, returning a `payload_ref`.
 - **MCP Control & Memory Tools (`lightmem_mcp`)**: Lightweight `stdio` or `streamable-http` MCP server exposing session lifecycle, structured action ingestion (`instruction`, `action`, `result`, `screenshot_ref`), consolidation, and evidence-backed recall.
-- **Persistent Workspace Isolation**: Each `workspace_id` maps to a persistent, resumable LightMem-Ego session whose timeline monotonically advances across tasks (aligned to clean 30s episodic window boundaries). Different `workspace_id` values are strictly isolated at both the session store and `evidence_ref` security boundary.
+- **Persistent Workspace Isolation**: Each `workspace_id` maps to a persistent, resumable LightMem-Omni session whose timeline monotonically advances across tasks (aligned to clean 30s episodic window boundaries). Different `workspace_id` values are strictly isolated at both the session store and `evidence_ref` security boundary.
 
 ## Exposed MCP Tools (8)
 
@@ -34,7 +34,7 @@ cd src/mcp
 pip install -e .
 ```
 
-### 2. Start LightMem-Ego Platform v2 Backend
+### 2. Start LightMem-Omni Platform v2 Backend
 ```bash
 cd src/backend
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
@@ -59,7 +59,7 @@ python src/mcp/examples/replay_cua_trajectory.py \
   --output-json ./benchmark_report.json
 ```
 
-### 5. Dual-MCP Integration (`cua-driver` + `LightMem-Ego`)
+### 5. Dual-MCP Integration (`cua-driver` + `LightMem-Omni`)
 See [`examples/mcp_client_configs/qwen_open_computer_use.json`](examples/mcp_client_configs/qwen_open_computer_use.json) and [`examples/cua_driver_dual_mcp_demo.py`](examples/cua_driver_dual_mcp_demo.py).
 
 ### 6. OpenSky Integration (`saadkamal/opensky`)

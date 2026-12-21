@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronUp, Database, RefreshCw, Upload, LoaderCircle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchLongTermMemorySessions } from '../api/lightmem_egoApi.js'
+import { fetchLongTermMemorySessions } from '../api/lightmem_omniApi.js'
 import MemoryDialog from './MemoryDialog.jsx'
 import { useMemoryImport } from '../hooks/useMemoryImport.js'
 import { useLanguage } from '../i18n.jsx'

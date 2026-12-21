@@ -1,4 +1,4 @@
-package cn.zjukg.lightmem.glass.lightmem_ego
+package cn.zjukg.lightmem.glass.lightmem_omni
 
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -6,10 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
-class LightMemEgoApiClientStartResultTest {
+class LightMemOmniApiClientStartResultTest {
     @Test
     fun parsesSingleSessionDayContextAndUploadOffsets() {
-        val result = LightMemEgoApiClient().parseStartResult(
+        val result = LightMemOmniApiClient().parseStartResult(
             json = JSONObject()
                 .put("session_id", "session-123")
                 .put("day_context", dayContextJson(dayLabel = "DAY2", weekdayLabel = "Tue", displayDayLabel = "DAY2 Tue", dayIndex = 2, runId = "run-2", relativeTsBaseMs = 90001))
@@ -34,7 +34,7 @@ class LightMemEgoApiClientStartResultTest {
     @Test
     fun rejectsStartResultWhenBackendOmitsDayContext() {
         try {
-            LightMemEgoApiClient().parseStartResult(
+            LightMemOmniApiClient().parseStartResult(
                 json = JSONObject()
                     .put("session_id", "session-123")
                     .put("input_mode", "rokid_frame_audio"),
@@ -51,7 +51,7 @@ class LightMemEgoApiClientStartResultTest {
     @Test
     fun rejectsStartResultWhenDayContextOmitsRequiredFields() {
         try {
-            LightMemEgoApiClient().parseStartResult(
+            LightMemOmniApiClient().parseStartResult(
                 json = JSONObject()
                     .put("session_id", "session-123")
                     .put("day_context", JSONObject().put("mode", "single_session"))
@@ -68,7 +68,7 @@ class LightMemEgoApiClientStartResultTest {
 
     @Test
     fun defaultsToRokidHttpUploadPaths() {
-        val result = LightMemEgoApiClient().parseStartResult(
+        val result = LightMemOmniApiClient().parseStartResult(
             json = JSONObject()
                 .put("session_id", "session-123")
                 .put("day_context", dayContextJson())

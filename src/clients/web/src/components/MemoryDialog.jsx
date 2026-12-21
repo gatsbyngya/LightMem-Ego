@@ -5,7 +5,7 @@ import {
   buildMemoryExportFilename,
   exportLongTermMemoryJson,
   fetchLongTermMemories
-} from '../api/lightmem_egoApi.js'
+} from '../api/lightmem_omniApi.js'
 import SessionTitleEditor from './SessionTitleEditor.jsx'
 import ImportedMemoryAsk from './ImportedMemoryAsk.jsx'
 import SessionMemoryEditor from './SessionMemoryEditor.jsx'

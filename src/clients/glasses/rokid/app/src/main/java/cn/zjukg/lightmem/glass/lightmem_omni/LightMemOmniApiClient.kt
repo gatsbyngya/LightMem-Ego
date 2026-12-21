@@ -1,4 +1,4 @@
-package cn.zjukg.lightmem.glass.lightmem_ego
+package cn.zjukg.lightmem.glass.lightmem_omni
 
 import cn.zjukg.lightmem.glass.BuildConfig
 import org.json.JSONObject
@@ -8,7 +8,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID
 
-data class LightMemEgoStartResult(
+data class LightMemOmniStartResult(
     val sessionId: String,
     val dayLabel: String,
     val dayIndex: Int,
@@ -26,18 +26,18 @@ data class LightMemEgoStartResult(
     val relativeTsBaseMs: Long,
 )
 
-class LightMemEgoApiException(
+class LightMemOmniApiException(
     message: String,
     val statusCode: Int,
     val payload: JSONObject,
 ) : IllegalStateException(message)
 
-data class LightMemEgoUploadResult(
+data class LightMemOmniUploadResult(
     val status: String,
     val canAsk: Boolean,
 )
 
-data class LightMemEgoStatusResult(
+data class LightMemOmniStatusResult(
     val streamStatus: String,
     val canAsk: Boolean,
     val memoryReady: Boolean,
@@ -47,7 +47,7 @@ data class LightMemEgoStatusResult(
     val latestAudioTsMs: Long?,
 )
 
-data class LightMemEgoAudioQuestionSubmitResult(
+data class LightMemOmniAudioQuestionSubmitResult(
     val status: String,
     val question: String,
     val queued: Boolean,
@@ -57,7 +57,7 @@ data class LightMemEgoAudioQuestionSubmitResult(
     val message: String,
 )
 
-data class LightMemEgoAskSubmitResult(
+data class LightMemOmniAskSubmitResult(
     val status: String,
     val queued: Boolean,
     val taskId: String,
@@ -65,7 +65,7 @@ data class LightMemEgoAskSubmitResult(
     val answerAudioUrl: String,
 )
 
-data class LightMemEgoStreamEvent(
+data class LightMemOmniStreamEvent(
     val type: String,
     val status: String,
     val delta: String,
@@ -76,7 +76,7 @@ data class LightMemEgoStreamEvent(
     val message: String,
 )
 
-data class LightMemEgoStreamResult(
+data class LightMemOmniStreamResult(
     val status: String,
     val answer: String,
     val answerAudioUrl: String,
@@ -84,7 +84,7 @@ data class LightMemEgoStreamResult(
     val message: String,
 )
 
-data class LightMemEgoAudioQuestionStreamResult(
+data class LightMemOmniAudioQuestionStreamResult(
     val status: String,
     val question: String,
     val answer: String,
@@ -92,7 +92,7 @@ data class LightMemEgoAudioQuestionStreamResult(
     val message: String,
 )
 
-data class LightMemEgoQueryTaskResult(
+data class LightMemOmniQueryTaskResult(
     val status: String,
     val done: Boolean,
     val answer: String,
@@ -100,8 +100,8 @@ data class LightMemEgoQueryTaskResult(
     val message: String,
 )
 
-class LightMemEgoApiClient(
-    private val baseUrl: String = LightMemEgoConfig.API_BASE_URL,
+class LightMemOmniApiClient(
+    private val baseUrl: String = LightMemOmniConfig.API_BASE_URL,
 ) {
     private val frameUploadPaths = mutableMapOf<String, String>()
     private val audioUploadPaths = mutableMapOf<String, String>()
@@ -109,10 +109,10 @@ class LightMemEgoApiClient(
     private val audioQuestionPaths = mutableMapOf<String, String>()
 
     fun startRokidStream(
-        inputMode: String = LightMemEgoConfig.INPUT_MODE,
+        inputMode: String = LightMemOmniConfig.INPUT_MODE,
         sessionId: String? = null,
         runId: String,
-    ): LightMemEgoStartResult {
+    ): LightMemOmniStartResult {
         val requestedSessionId = sessionId?.trim().orEmpty()
         val metadata = JSONObject()
             .put("source", "rokid_glass")
@@ -152,7 +152,7 @@ class LightMemEgoApiClient(
         requestedSessionId: String,
         inputMode: String,
         runId: String,
-    ): LightMemEgoStartResult {
+    ): LightMemOmniStartResult {
         val sessionId = json.optString("session_id")
         val dayContext = json.optJSONObject("day_context")
             ?: json.optJSONObject("dayContext")
@@ -178,7 +178,7 @@ class LightMemEgoApiClient(
         val relativeTsBaseMs = json.firstLongOrNull("relative_ts_base_ms", "relativeTsBaseMs")
             ?: dayContext.firstLongOrNull("relative_ts_base_ms", "relativeTsBaseMs")
             ?: 0L
-        return LightMemEgoStartResult(
+        return LightMemOmniStartResult(
             sessionId = sessionId,
             dayLabel = dayLabel,
             dayIndex = dayIndex,
@@ -204,7 +204,7 @@ class LightMemEgoApiClient(
         relativeTsMs: Long,
         width: Int,
         height: Int,
-    ): LightMemEgoUploadResult {
+    ): LightMemOmniUploadResult {
         val json = postMultipart(
             path = frameUploadPaths[sessionId] ?: "/rokid/$sessionId/frame",
             fileField = "frame",
@@ -221,7 +221,7 @@ class LightMemEgoApiClient(
                 "height" to height.toString(),
             ),
         )
-        return LightMemEgoUploadResult(
+        return LightMemOmniUploadResult(
             status = json.optString("status"),
             canAsk = json.optBoolean("can_ask", false) || json.optBoolean("mcur_ready", false),
         )
@@ -233,7 +233,7 @@ class LightMemEgoApiClient(
         audioIndex: Int,
         relativeTsMs: Long,
         durationMs: Long,
-    ): LightMemEgoUploadResult {
+    ): LightMemOmniUploadResult {
         val json = postMultipart(
             path = audioUploadPaths[sessionId] ?: "/rokid/$sessionId/audio_chunk",
             fileField = "audio",
@@ -246,22 +246,22 @@ class LightMemEgoApiClient(
                 "client_ts_ms" to System.currentTimeMillis().toString(),
                 "duration_ms" to durationMs.toString(),
                 "format" to "wav",
-                "sample_rate" to LightMemEgoConfig.AUDIO_SAMPLE_RATE.toString(),
+                "sample_rate" to LightMemOmniConfig.AUDIO_SAMPLE_RATE.toString(),
                 "channels" to "1",
                 "source" to "rokid_sdk_audio",
             ),
         )
-        return LightMemEgoUploadResult(
+        return LightMemOmniUploadResult(
             status = json.optString("status"),
             canAsk = json.optBoolean("can_ask", false),
         )
     }
 
-    fun getStreamStatus(sessionId: String): LightMemEgoStatusResult {
+    fun getStreamStatus(sessionId: String): LightMemOmniStatusResult {
         val json = getJson(statusPaths[sessionId] ?: "/rokid/$sessionId/status")
         val rokid = json.optJSONObject("rokid") ?: JSONObject()
         val memoryReady = getMemoryReady(sessionId)
-        return LightMemEgoStatusResult(
+        return LightMemOmniStatusResult(
             streamStatus = json.optString("stream_status", json.optString("status", "")),
             canAsk = json.optBoolean("can_ask", false),
             memoryReady = memoryReady,
@@ -284,7 +284,7 @@ class LightMemEgoApiClient(
                 .put("force_accept", true),
         )
 
-    fun askQuestion(sessionId: String, question: String): LightMemEgoAskSubmitResult {
+    fun askQuestion(sessionId: String, question: String): LightMemOmniAskSubmitResult {
         val json = postJson(
             "/ask/$sessionId",
             JSONObject()
@@ -298,7 +298,7 @@ class LightMemEgoApiClient(
                 .put("max_image_evidence", 6)
                 .put("debug_router", BuildConfig.LIGHTMEM_DEBUG_ROUTER)
                 .put("use_interaction_cache", true)
-                .put("answer_tts", LightMemEgoConfig.ANSWER_TTS_ENABLED)
+                .put("answer_tts", LightMemOmniConfig.ANSWER_TTS_ENABLED)
                 .put("client_source", "glasses")
                 .put("input_method", "preset"),
         )
@@ -309,7 +309,7 @@ class LightMemEgoApiClient(
         sessionId: String,
         wavBytes: ByteArray,
         durationMs: Long,
-    ): LightMemEgoAudioQuestionSubmitResult {
+    ): LightMemOmniAudioQuestionSubmitResult {
         val json = postMultipart(
             path = audioQuestionPaths[sessionId] ?: "/rokid/$sessionId/audio_question",
             fileField = "audio",
@@ -319,7 +319,7 @@ class LightMemEgoApiClient(
             fields = mapOf(
                 "duration_ms" to durationMs.toString(),
                 "format" to "wav",
-                "sample_rate" to LightMemEgoConfig.AUDIO_SAMPLE_RATE.toString(),
+                "sample_rate" to LightMemOmniConfig.AUDIO_SAMPLE_RATE.toString(),
                 "channels" to "1",
                 "mode" to "async",
                 "retrieval_mode" to "auto",
@@ -330,7 +330,7 @@ class LightMemEgoApiClient(
                 "max_image_evidence" to "6",
                 "debug_router" to BuildConfig.LIGHTMEM_DEBUG_ROUTER.toString(),
                 "use_interaction_cache" to "true",
-                "answer_tts" to LightMemEgoConfig.ANSWER_TTS_ENABLED.toString(),
+                "answer_tts" to LightMemOmniConfig.ANSWER_TTS_ENABLED.toString(),
                 "client_source" to "glasses",
                 "input_method" to "voice",
             ),
@@ -342,8 +342,8 @@ class LightMemEgoApiClient(
         sessionId: String,
         wavBytes: ByteArray,
         durationMs: Long,
-        onEvent: (LightMemEgoStreamEvent) -> Unit,
-    ): LightMemEgoAudioQuestionStreamResult {
+        onEvent: (LightMemOmniStreamEvent) -> Unit,
+    ): LightMemOmniAudioQuestionStreamResult {
         val result = postMultipartStream(
             path = audioQuestionStreamPath(sessionId),
             fileField = "audio",
@@ -353,7 +353,7 @@ class LightMemEgoApiClient(
             fields = mapOf(
                 "duration_ms" to durationMs.toString(),
                 "format" to "wav",
-                "sample_rate" to LightMemEgoConfig.AUDIO_SAMPLE_RATE.toString(),
+                "sample_rate" to LightMemOmniConfig.AUDIO_SAMPLE_RATE.toString(),
                 "channels" to "1",
                 "retrieval_mode" to "auto",
                 "memory_mode" to "auto",
@@ -363,13 +363,13 @@ class LightMemEgoApiClient(
                 "max_image_evidence" to "6",
                 "debug_router" to BuildConfig.LIGHTMEM_DEBUG_ROUTER.toString(),
                 "use_interaction_cache" to "true",
-                "answer_tts" to LightMemEgoConfig.ANSWER_TTS_ENABLED.toString(),
+                "answer_tts" to LightMemOmniConfig.ANSWER_TTS_ENABLED.toString(),
                 "client_source" to "glasses",
                 "input_method" to "voice",
             ),
             onEvent = onEvent,
         )
-        return LightMemEgoAudioQuestionStreamResult(
+        return LightMemOmniAudioQuestionStreamResult(
             status = result.status,
             question = result.question,
             answer = result.answer,
@@ -377,15 +377,15 @@ class LightMemEgoApiClient(
             message = result.message,
         )
     }
-    fun getQueryTask(taskId: String): LightMemEgoQueryTaskResult {
+    fun getQueryTask(taskId: String): LightMemOmniQueryTaskResult {
         val json = getJson("/query_task/$taskId")
         return parseQueryTaskResult(json)
     }
 
-    internal fun parseAskSubmitResult(json: JSONObject): LightMemEgoAskSubmitResult {
+    internal fun parseAskSubmitResult(json: JSONObject): LightMemOmniAskSubmitResult {
         val taskId = json.optString("task_id", json.optString("taskId"))
         val status = json.optString("status", "")
-        return LightMemEgoAskSubmitResult(
+        return LightMemOmniAskSubmitResult(
             status = status,
             queued = status == "queued" || taskId.isNotBlank(),
             taskId = taskId,
@@ -394,11 +394,11 @@ class LightMemEgoApiClient(
         )
     }
 
-    internal fun parseAudioQuestionSubmitResult(json: JSONObject): LightMemEgoAudioQuestionSubmitResult {
+    internal fun parseAudioQuestionSubmitResult(json: JSONObject): LightMemOmniAudioQuestionSubmitResult {
         val taskId = json.optString("task_id", json.optString("taskId"))
         val status = json.optString("status", "")
         val question = json.firstNonBlankString("question", "transcript", "text").orEmpty()
-        return LightMemEgoAudioQuestionSubmitResult(
+        return LightMemOmniAudioQuestionSubmitResult(
             status = status,
             question = question,
             queued = status == "queued" || taskId.isNotBlank(),
@@ -409,9 +409,9 @@ class LightMemEgoApiClient(
         )
     }
 
-    internal fun parseQueryTaskResult(json: JSONObject): LightMemEgoQueryTaskResult {
+    internal fun parseQueryTaskResult(json: JSONObject): LightMemOmniQueryTaskResult {
         val status = json.optString("status", "queued").lowercase()
-        return LightMemEgoQueryTaskResult(
+        return LightMemOmniQueryTaskResult(
             status = status,
             done = status == "done",
             answer = extractAnswer(json),
@@ -450,7 +450,7 @@ class LightMemEgoApiClient(
         payload: ByteArray,
         fields: Map<String, String>,
     ): JSONObject {
-        val boundary = "LightMemEgo-${UUID.randomUUID()}"
+        val boundary = "LightMemOmni-${UUID.randomUUID()}"
         val conn = openConnection(path, "POST")
         conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
         conn.doOutput = true
@@ -477,9 +477,9 @@ class LightMemEgoApiClient(
         contentType: String,
         payload: ByteArray,
         fields: Map<String, String>,
-        onEvent: (LightMemEgoStreamEvent) -> Unit,
-    ): LightMemEgoStreamResult {
-        val boundary = "LightMemEgo-${UUID.randomUUID()}"
+        onEvent: (LightMemOmniStreamEvent) -> Unit,
+    ): LightMemOmniStreamResult {
+        val boundary = "LightMemOmni-${UUID.randomUUID()}"
         val conn = openConnection(path, "POST")
         conn.setRequestProperty("Accept", "text/event-stream")
         conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
@@ -502,8 +502,8 @@ class LightMemEgoApiClient(
 
     private fun parseSseResponse(
         conn: HttpURLConnection,
-        onEvent: (LightMemEgoStreamEvent) -> Unit,
-    ): LightMemEgoStreamResult {
+        onEvent: (LightMemOmniStreamEvent) -> Unit,
+    ): LightMemOmniStreamResult {
         val code = conn.responseCode
         val stream = if (code in 200..299) conn.inputStream else conn.errorStream
         if (code !in 200..299) {
@@ -567,7 +567,7 @@ class LightMemEgoApiClient(
         if (status == "error" && answer.isBlank()) {
             throw IllegalStateException(message.ifBlank { "Stream question failed" })
         }
-        return LightMemEgoStreamResult(
+        return LightMemOmniStreamResult(
             status = status.ifBlank { "ok" },
             answer = answer,
             answerAudioUrl = answerAudioUrl,
@@ -576,7 +576,7 @@ class LightMemEgoApiClient(
         )
     }
 
-    private fun parseStreamEvent(eventName: String, json: JSONObject): LightMemEgoStreamEvent {
+    private fun parseStreamEvent(eventName: String, json: JSONObject): LightMemOmniStreamEvent {
         val result = json.optJSONObject("result")
         val resultAnswer = result?.let { extractAnswer(it) }.orEmpty()
         val answerAudioUrl = extractAnswerAudioUrl(json)
@@ -592,7 +592,7 @@ class LightMemEgoApiClient(
         val message = json.firstNonBlankString("message", "error")
             ?: result?.firstNonBlankString("message", "error")
             ?: ""
-        return LightMemEgoStreamEvent(
+        return LightMemOmniStreamEvent(
             type = json.optString("type").ifBlank { eventName.ifBlank { "message" } },
             status = json.firstNonBlankString("status") ?: result?.firstNonBlankString("status") ?: "",
             delta = json.optString("delta"),
@@ -617,7 +617,7 @@ class LightMemEgoApiClient(
         return (URL(joined).openConnection() as HttpURLConnection).apply {
             requestMethod = method
             connectTimeout = 12_000
-            readTimeout = LightMemEgoConfig.HTTP_READ_TIMEOUT_MS
+            readTimeout = LightMemOmniConfig.HTTP_READ_TIMEOUT_MS
             useCaches = false
             setRequestProperty("Accept", "application/json")
         }
@@ -642,7 +642,7 @@ class LightMemEgoApiClient(
                 ?: text.ifBlank { "HTTP $code" }
             val path = conn.url?.path.orEmpty()
             val message = "HTTP $code${path.ifBlank { "" }.let { if (it.isBlank()) "" else " $it" }}: $bodyMessage"
-            throw LightMemEgoApiException(message, code, payload)
+            throw LightMemOmniApiException(message, code, payload)
         }
         return if (text.isBlank()) JSONObject() else JSONObject(text)
     }

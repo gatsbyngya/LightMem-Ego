@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lightmem-ego.zjukg.cn/schemas/v1/session.schema.json",
+  "$id": "https://lightmem-omni.zjukg.cn/schemas/v1/session.schema.json",
   "title": "AgentSession",
   "type": "object",
   "required": ["session_id", "harness_id", "model_id", "transport_id", "status", "created_at"],

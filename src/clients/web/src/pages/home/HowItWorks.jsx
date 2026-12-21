@@ -33,8 +33,8 @@ export default function HowItWorks({zh}) {
     <div className="story-introduction">
       <div className="kicker"><i/>{zh?'项目介绍':'About the project'}</div>
       <h2>{zh?'从第一视角，到可以追问的记忆':'How does an agent remember a journey?'}</h2>
-      <p>{zh?'LightMem-Ego 是一个研究第一视角智能体的开源平台。你可以用眼镜、摄像头或已有视频记录生活，在同一个工作台上对比 EM²Mem 的事件记忆与 StreamHarness 的持续理解和主动提醒。':
-        'LightMem-Ego is an open-source platform for studying agents that see and hear from your perspective. Use glasses, a camera or a recording to compare how EM²Mem recalls events and how StreamHarness follows a live scene and offers timely prompts.'}</p>
+      <p>{zh?'LightMem-Omni 是一个研究第一视角智能体的开源平台。你可以用眼镜、摄像头或已有视频记录生活，在同一个工作台上对比 EM²Mem 的事件记忆与 StreamHarness 的持续理解和主动提醒。':
+        'LightMem-Omni is an open-source platform for studying agents that see and hear from your perspective. Use glasses, a camera or a recording to compare how EM²Mem recalls events and how StreamHarness follows a live scene and offers timely prompts.'}</p>
     </div>
     <div className="walkthrough">
       <div className="story-steps">{steps.map((step,n)=><button key={n} aria-pressed={index===n} onClick={()=>setIndex(n)}>

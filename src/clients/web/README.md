@@ -1,19 +1,19 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../../figs/lockup_compact_dark.png">
-    <img src="../../../figs/lockup_compact.png" width="420" alt="LightMem-Ego">
+    <source media="(prefers-color-scheme: dark)" srcset="../../../figs/lockup_compact_omni_dark.png">
+    <img src="../../../figs/lockup_compact_omni.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 
-# LightMem-Ego · Web Frontend
+# LightMem-Omni · Web Frontend
 
 <p>
-  <a href="../../../README.md">← Back to LightMem-Ego</a> &nbsp;·&nbsp;
-  <a href="https://lightmem-ego.zjukg.cn/">Live Demo</a> &nbsp;·&nbsp;
+  <a href="../../../README.md">← Back to LightMem-Omni</a> &nbsp;·&nbsp;
+  <a href="https://lightmem-omni.zjukg.cn/">Live Demo</a> &nbsp;·&nbsp;
   <a href="deploy/README.md">Deployment Notes</a>
 </p>
 
-A Vite + React web workspace for the [LightMem-Ego](../../../README.md) memory system. Capture from your browser camera and microphone, replay saved videos, ask questions about past events, and inspect timestamped memories and visual evidence.
+A Vite + React web workspace for the [LightMem-Omni](../../../README.md) memory system. Capture from your browser camera and microphone, replay saved videos, ask questions about past events, and inspect timestamped memories and visual evidence.
 
 ## ✨ Features
 
@@ -100,7 +100,7 @@ for accepted JSON formats, readiness, and failure states.
 ## 🚀 Quick Start
 
 > [!IMPORTANT]
-> This app needs a reachable LightMem-Ego [backend](../../backend/README.md). On its own it can capture video, but it cannot build memory or answer questions. Want to skip setup? Use the [live demo](https://lightmem-ego.zjukg.cn/) instead.
+> This app needs a reachable LightMem-Omni [backend](../../backend/README.md). On its own it can capture video, but it cannot build memory or answer questions. Want to skip setup? Use the [live demo](https://lightmem-omni.zjukg.cn/) instead.
 
 **Requirements:** Node.js 20+ and npm. The backend needs FFmpeg for video ingestion.
 
@@ -150,7 +150,7 @@ The backend must allow your dev origin — `EM2MEM_CORS_ORIGINS` in the backend 
 ```text
 src/clients/
   web/          # Vite + React application
-    src/api/           # Backend API wrapper (lightmem_egoApi.js, memoryImportApi.js)
+    src/api/           # Backend API wrapper (lightmem_omniApi.js, memoryImportApi.js)
     src/components/    # Live view, ask panel, answer card, evidence strip, memory editor, graph
     src/hooks/         # Session, stream, question, import and memory-edit state
     src/webrtc/        # WHIP/SRS browser streaming helpers

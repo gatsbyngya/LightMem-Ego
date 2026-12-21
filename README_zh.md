@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_dark.png">
-    <img src="./figs/hero_lockup.png" width="100%" alt="LightMem-Ego：面向日常生活的 AI 记忆系统">
+    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_omni_dark.png">
+    <img src="./figs/hero_lockup_omni.png" width="100%" alt="LightMem-Omni：面向日常生活的 AI 记忆系统">
   </picture>
 </div>
 
@@ -15,7 +15,7 @@
   <a href="https://huggingface.co/papers/2607.11487"><img src="https://img.shields.io/badge/HuggingFace-Paper-yellow?logo=huggingface&logoColor=white" alt="Hugging Face Paper"></a>
   <a href="https://arxiv.org/abs/2609.00551"><img src="https://img.shields.io/badge/EM%C2%B2Mem-2609.00551-b31b1b?logo=arxiv&logoColor=white" alt="EM²Mem paper"></a>
   <img src="https://img.shields.io/badge/EMNLP%202026%20Findings-Accepted-blueviolet" alt="EMNLP 2026 Findings">
-  <a href="https://github.com/zjunlp/LightMem-Ego/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
   <a href="#mcp-server"><b>🔌 CUA MCP Server</b></a> &nbsp;·&nbsp;
   <a href="research/README_zh.md"><b>🔬 科研与结果</b></a> &nbsp;·&nbsp;
   <a href="https://www.bilibili.com/video/BV1oANw62EA3/"><b>🎬 观看演示视频</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/zjunlp/LightMem-Ego/releases/download/v1.0.0/app-release.apk"><b>📱 眼镜 APK</b></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni/releases/download/v1.0.0/app-release.apk"><b>📱 眼镜 APK</b></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <b>LightMem-Ego</b> 是端到端系统；其长期记忆层（<code>M_lt</code>）由 <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a>（EMNLP 2026 Findings）驱动，隶属于 ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> 项目系列。
+  <b>LightMem-Omni</b>（原名 <b>LightMem-Ego</b>）是端到端系统；其长期记忆层（<code>M_lt</code>）由 <a href="https://arxiv.org/abs/2609.00551"><b>EM²Mem</b></a>（EMNLP 2026 Findings）驱动，隶属于 ZJUNLP <a href="https://github.com/zjunlp/LightMem">LightMem</a> 项目系列。
 </p>
 
 ---
@@ -75,8 +75,8 @@
 - **[2026-09]** ✨ 后端与 Web UI 新增**多会话**支持、在线记忆**编辑**与流式回答。
 - **[2026-08]** 🎉🎉🎉 后端长期记忆引擎 [**EM²Mem: Event-Centric Multimodal Memory for Large Language Models**](https://arxiv.org/abs/2609.00551) 被 **EMNLP 2026 Findings** 录用！
 - **[2026-07-13]** 📄 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://arxiv.org/abs/2607.11487) 发布于 arXiv。
-- **[2026-07]** 📦 **v1.0.0 发布** — [下载 Rokid AI 眼镜 APK](https://github.com/zjunlp/LightMem-Ego/releases/tag/v1.0.0)，并使用 [Docker](https://github.com/zjunlp/LightMem-Ego/blob/main/deploy/DOCKER_zh.md) 复现完整服务栈。
-- **[2026-05]** 🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://github.com/zjunlp/LightMem-Ego) 正式开源。
+- **[2026-07]** 📦 **v1.0.0 发布** — [下载 Rokid AI 眼镜 APK](https://github.com/zjunlp/LightMem-Omni/releases/tag/v1.0.0)，并使用 [Docker](https://github.com/zjunlp/LightMem-Omni/blob/main/deploy/DOCKER_zh.md) 复现完整服务栈。
+- **[2026-05]** 🎉 [**LightMem-Ego: Your AI Memory for Everyday Life**](https://github.com/zjunlp/LightMem-Omni) 正式开源。
 
 ---
 
@@ -110,13 +110,13 @@
   更多实拍与界面截图见 <a href="docs/scenarios/glasses_zh.md"><b>Rokid AI 眼镜指南</b></a> 与 <a href="docs/memory_workspace_zh.md"><b>记忆工作台指南</b></a>。
 </p>
 
-<h5 align="center">⭐ 如果 LightMem-Ego 对你有帮助，欢迎点一个 Star 让更多人发现它。</h5>
+<h5 align="center">⭐ 如果 LightMem-Omni 对你有帮助，欢迎点一个 Star 让更多人发现它。</h5>
 
 ---
 
 <div id="why"></div>
 
-## 🎯 为什么选择 LightMem-Ego
+## 🎯 为什么选择 LightMem-Omni
 
 - 🎥 **全天候第一视角采集** — 从 Rokid AI 眼镜或手机持续推流第一视角画面与麦克风音频。
 - 🧠 **三层记忆架构** — 滚动更新的*当前记忆*（current）、*短期微事件*（short-term），以及汇总后的*长期情景、习惯与偏好*（long-term）。
@@ -129,7 +129,7 @@
 - 🔌 **面向桌面智能体（CUA）的 MCP Server** — 内置轻量 Model Context Protocol（`stdio` / `streamable-http`）服务（`src/mcp/`），为桌面智能体（`cua-driver`、`trycua/cua`、OpenSky 及通用 MCP 客户端）提供跨任务、工作区隔离、视觉可核验的长期记忆。详见 [CUA MCP Server](#mcp-server)。
 - 🔒 **隐私优先、可全本地部署** — 所有采集的音视频、转写与记忆均保留在你自己的设备上（`docker compose up --build` 一键自托管）；将 `OPENAI_BASE_URL`、Embedding 与 WhisperX ASR 全部指向本地模型时，可实现数据不出内网的完全离线运行。生产环境安全加固见[隐私说明](#privacy)。
 
-纯文本记忆系统只知道你输入过的文字，实时助手只看到当前画面，而视频系统只能事后检索。LightMem-Ego 同时覆盖了这三类能力——逐系统对比见[对比其他系统](research/README_zh.md#comparison)。
+纯文本记忆系统只知道你输入过的文字，实时助手只看到当前画面，而视频系统只能事后检索。LightMem-Omni 同时覆盖了这三类能力——逐系统对比见[对比其他系统](research/README_zh.md#comparison)。
 
 ---
 
@@ -153,7 +153,7 @@
 
 先确定你的目标：
 
-- **运行交互式 LightMem-Ego 系统**：按下方 [Docker 部署](#docker)（推荐）或[源码构建](#building-from-source)操作。
+- **运行交互式 LightMem-Omni 系统**：按下方 [Docker 部署](#docker)（推荐）或[源码构建](#building-from-source)操作。
 - **复现论文离线评测基准**：EM²Mem 基准（EgoLifeQA、Ego-R1 Bench、Video-MME (L)）见 [`research/em2mem/README.md`](research/em2mem/README.md)；LightMem-Ego 端到端评测数据集见 [Google Drive 复现资源](https://drive.google.com/drive/folders/1YZCp8O7Sje-kh3mFpcwnzz19x0tUvELD)。
 
 > [!IMPORTANT]
@@ -181,8 +181,8 @@
 需要安装 Docker Engine 与 **Docker Compose v2**（使用 `docker compose` 命令，而非旧版 `docker-compose` v1）。
 
 ```bash
-git clone https://github.com/zjunlp/LightMem-Ego.git
-cd LightMem-Ego
+git clone https://github.com/zjunlp/LightMem-Omni.git
+cd LightMem-Omni
 cp deploy/.env.example .env
 ```
 
@@ -378,7 +378,7 @@ npm run dev</code></pre>
 
 ## 🔌 面向桌面智能体的 CUA MCP Server
 
-将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Ego 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
+将任意兼容 MCP 的桌面操作智能体（`QwenLM/open-computer-use` / `cua-driver`、`trycua/cua`、OpenSky 或通用 MCP 客户端）接入 LightMem-Omni 持久、工作区隔离的多模态记忆（`M_cur → M_st → M_lt`）。除记录跨任务 CUA 操作轨迹外，`lightmem_mcp` 还能将第一视角与屏幕经历（含眼镜/网页会话）桥接给桌面智能体——通过语义图谱召回用户习惯（`get_semantic_routines`），并借助带签名、会话隔离的 `evidence_refs` 按需返回可核验的原始截图（`get_evidence_frames`）。高频桌面截图经由 `DesktopCaptureBridge` 走 HTTP multipart（`POST /v2/sessions/{sid}/frames`）旁路上传，使 MCP 通道（`stdio` 或 `streamable-http`）保持轻量。
 
 | 分类 | 暴露的 MCP 工具（8 个） |
 | :--- | :--- |
@@ -395,14 +395,14 @@ LIGHTMEM_BASE_URL=http://127.0.0.1:8000 LIGHTMEM_WORKSPACE_ID=my_desktop \
 # 或远程 streamable-http 传输：
 LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
   python -m lightmem_mcp --transport streamable-http --host 0.0.0.0 --port 8765</code></pre>
-<p>在 MCP 客户端配置中加入 <code>lightmem-ego</code>（与 <code>cua-driver</code> 联调的完整双 MCP 配置见 <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a>）：</p>
+<p>在 MCP 客户端配置中加入 <code>lightmem-omni</code>（与 <code>cua-driver</code> 联调的完整双 MCP 配置见 <a href="src/mcp/examples/mcp_client_configs/qwen_open_computer_use.json"><code>qwen_open_computer_use.json</code></a>）：</p>
 <pre><code>{
   "mcpServers": {
-    "lightmem-ego": {
+    "lightmem-omni": {
       "command": "python",
       "args": ["-m", "lightmem_mcp", "--transport", "stdio"],
       "env": {
-        "PYTHONPATH": "/path/to/LightMem-Ego/src/mcp",
+        "PYTHONPATH": "/path/to/LightMem-Omni/src/mcp",
         "LIGHTMEM_BASE_URL": "http://127.0.0.1:8000",
         "LIGHTMEM_WORKSPACE_ID": "desktop_default"
       }
@@ -451,7 +451,7 @@ LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
 
 ## 📄 引用
 
-如果 LightMem-Ego 对你有帮助，请引用我们的论文：
+如果 LightMem-Omni 对你有帮助，请引用我们的论文：
 
 ```bibtex
 @article{chen2026lightmemego,
@@ -491,7 +491,7 @@ LIGHTMEM_BASE_URL=http://127.0.0.1:8000 \
 
 ## 🙏 致谢
 
-LightMem-Ego 受益于记忆增强智能体、第一视角多模态理解与可穿戴 AI 助手领域的诸多研究工作。感谢所有参与系统研发与协作的贡献者。
+LightMem-Omni 受益于记忆增强智能体、第一视角多模态理解与可穿戴 AI 助手领域的诸多研究工作。感谢所有参与系统研发与协作的贡献者。
 
 ---
 
@@ -507,7 +507,7 @@ LightMem-Ego 受益于记忆增强智能体、第一视角多模态理解与可�
 
 ## 🔐 隐私说明
 
-LightMem-Ego 会处理摄像头画面、麦克风音频、转写文本以及生成的记忆数据。本项目面向研究与演示发布；如需用于生产环境，请自行补充 HTTPS、访问控制、静态加密、数据留存/删除策略与明确的用户知情同意。运行时媒体与记忆数据仅写入本地被 Git 忽略的目录。
+LightMem-Omni 会处理摄像头画面、麦克风音频、转写文本以及生成的记忆数据。本项目面向研究与演示发布；如需用于生产环境，请自行补充 HTTPS、访问控制、静态加密、数据留存/删除策略与明确的用户知情同意。运行时媒体与记忆数据仅写入本地被 Git 忽略的目录。
 
 ---
 
@@ -516,9 +516,9 @@ LightMem-Ego 会处理摄像头画面、麦克风音频、转写文本以及生�
 ## ⭐ Star History
 
 <p align="center">
-  <a href="https://github.com/zjunlp/LightMem-Ego"><img src="https://img.shields.io/github/stars/zjunlp/LightMem-Ego?style=social" alt="GitHub Stars"></a>
+  <a href="https://github.com/zjunlp/LightMem-Omni"><img src="https://img.shields.io/github/stars/zjunlp/LightMem-Omni?style=social" alt="GitHub Stars"></a>
 </p>
 
 <div align="center">
-  <a href="https://star-history.com/#zjunlp/LightMem-Ego&Date"><img src="https://api.star-history.com/svg?repos=zjunlp/LightMem-Ego&type=Date" width="70%" alt="Star history chart"></a>
+  <a href="https://star-history.com/#zjunlp/LightMem-Omni&Date"><img src="https://api.star-history.com/svg?repos=zjunlp/LightMem-Omni&type=Date" width="70%" alt="Star history chart"></a>
 </div>

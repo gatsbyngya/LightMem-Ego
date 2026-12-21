@@ -8,10 +8,10 @@ import CurrentSessionMemoryEditor from './CurrentSessionMemoryEditor.jsx'
 import { AdminModeProvider } from './AdminMode.jsx'
 import { MemoryEditProvider } from '../hooks/useSessionMemoryEditor.jsx'
 import { buildMemory, buildMixedImport, buildNoEditable, buildMutation, buildGraph } from '../test/memoryFixtures.js'
-import * as api from '../api/lightmem_egoApi.js'
+import * as api from '../api/lightmem_omniApi.js'
 import * as importApi from '../api/memoryImportApi.js'
 
-vi.mock('../api/lightmem_egoApi.js', async (original) => ({
+vi.mock('../api/lightmem_omniApi.js', async (original) => ({
   ...await original(), fetchLongTermMemories: vi.fn(), updateThirtySecondMemories: vi.fn(),
   rollbackThirtySecondMemories: vi.fn(), fetchLongTermMemoryGraph: vi.fn(), exportLongTermMemoryJson: vi.fn()
 }))

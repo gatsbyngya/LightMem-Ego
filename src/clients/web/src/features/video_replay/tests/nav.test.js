@@ -28,7 +28,7 @@ try {
   await page.waitForFunction(()=>window.editOpened===1);
   assert.equal(await page.locator('nav.app-primary-nav a').getAttribute('href'),'/history-demo/?session=target');
   assert.equal(await page.locator('.memory-dialog a').innerText(),'对此会话提问');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('lightmem-ego.history-session.v1')),'target');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('lightmem-omni.history-session.v1')),'target');
   assert.ok(!page.url().includes('memory_session'),'handled links must not reopen an editor after refresh');
   await page.evaluate(()=>{document.querySelector('.memory-dialog').remove();document.body.append(document.createElement('div'));});
   assert.equal(await page.locator('.memory-dialog').count(),0);

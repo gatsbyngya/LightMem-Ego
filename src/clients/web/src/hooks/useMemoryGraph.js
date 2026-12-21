@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchLongTermMemoryGraph } from '../api/lightmem_egoApi.js'
+import { fetchLongTermMemoryGraph } from '../api/lightmem_omniApi.js'
 
 const NORMAL_POLL_MS = 5000
 const RETRY_DELAYS_MS = [2000, 5000, 10000, 30000]
