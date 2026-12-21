@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_v2_dark.png">
-    <img src="../figs/lockup_compact_omni_v2.png" width="420" alt="LightMem-Omni">
+    <source media="(prefers-color-scheme: dark)" srcset="../figs/lockup_compact_omni_v3_dark.png">
+    <img src="../figs/lockup_compact_omni_v3.png" width="420" alt="LightMem-Omni">
   </picture>
 </div>
 

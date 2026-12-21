@@ -1,7 +1,8 @@
-"""Generate LightMem-Omni v2 fused multimodal brand lockups (light & dark variants).
+"""Generate LightMem-Omni v3 horizontal brand lockups (light & dark variants).
 
-Composites the clean transparent `brand_wordmark_base.png` (`LightMem-` + taglines)
-with a crisp Playwright-rendered vector SVG `Omni`:
+Combines the left brand mark (`lightmem_ego_logo_crop.png`) with the approved
+P1B v12 fused multimodal `LightMem-Omni` wordmark (composited from
+`brand_wordmark_base.png` and a crisp Playwright-rendered vector SVG `Omni`):
   - `O`: minimalist dual-hemisphere brain in bold negative space
   - `m`: Wayfarer smart glasses with concentric rounded lower rims, 3-bar wave & 2-bar HUD
   - `n`: pure bold arch with 3 negative-space mouse button cuts + subtle scroll-wheel recess
@@ -86,11 +87,30 @@ def to_dark_variant(img: Image.Image, has_taglines: bool = True) -> Image.Image:
     return Image.fromarray(out, mode="RGBA")
 
 
-def trim_alpha(img: Image.Image, pad: int = 0) -> Image.Image:
+def mark_to_dark_variant(img: Image.Image) -> Image.Image:
+    """Adapt the light-mode left brand mark for GitHub dark (#0D1117)."""
+    arr = np.array(img, dtype=np.float32)
+    rgb = arr[..., :3]
+    alpha = arr[..., 3:4]
+    r, b = rgb[..., 0], rgb[..., 2]
+    warm = np.clip((r - b) / 180.0, 0.0, 1.0)[..., None]
+    lift = 0.47 * (1.0 - warm) + 0.12 * warm
+    rgb_dark = rgb * (1.0 - lift) + 255.0 * lift
+    out = np.concatenate([np.clip(rgb_dark, 0, 255), alpha], axis=-1).astype(np.uint8)
+    return Image.fromarray(out, mode="RGBA")
+
+
+def resize_to_height(img: Image.Image, target_h: int) -> Image.Image:
+    w, h = img.size
+    target_w = max(1, round(w * target_h / h))
+    return img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+
+def trim_alpha(img: Image.Image, pad: int = 0, threshold: int = 10) -> Image.Image:
     arr = np.array(img)
     alpha = arr[..., 3]
-    ys = np.where(alpha.max(axis=1) > 10)[0]
-    xs = np.where(alpha.max(axis=0) > 10)[0]
+    ys = np.where(alpha.max(axis=1) > threshold)[0]
+    xs = np.where(alpha.max(axis=0) > threshold)[0]
     return img.crop((
         max(0, int(xs[0]) - pad),
         max(0, int(ys[0]) - pad),
@@ -233,9 +253,45 @@ def render_omni(page, theme: str) -> Image.Image:
     return im.resize((374, 140), Image.Resampling.LANCZOS)
 
 
+def render_text_line(
+    page, text: str, font_size: int, font_weight: int, color: str, letter_spacing: str = "0px"
+) -> Image.Image:
+    html = f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {{ margin: 0; padding: 0; background: transparent; overflow: hidden; }}
+  .line {{
+    display: inline-block;
+    padding: 8px 16px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: {font_size}px;
+    font-weight: {font_weight};
+    letter-spacing: {letter_spacing};
+    color: {color};
+    line-height: 1.2;
+    white-space: nowrap;
+  }}
+</style>
+</head>
+<body><span class="line">{text}</span></body>
+</html>"""
+    width, height = 1200, 80
+    page.set_viewport_size({"width": width, "height": height})
+    page.set_content(html, wait_until="load")
+    raw = page.screenshot(omit_background=True)
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    return trim_alpha(im.resize((width, height), Image.Resampling.LANCZOS), pad=0, threshold=8)
+
+
 def main() -> None:
+    mark_src = trim_alpha(Image.open(FIGS_DIR / "lightmem_ego_logo_crop.png").convert("RGBA"), pad=0, threshold=10)
     base_l = Image.open(FIGS_DIR / "brand_wordmark_base.png").convert("RGBA")
     base_d = to_dark_variant(base_l, has_taglines=True)
+
+    line1_text = "YOUR AI MEMORY FOR EVERYDAY LIFE"
+    line2_text = "Streaming multimodal memory for glasses, web, and desktop agents"
 
     with sync_playwright() as p:
         browser = launch_browser(p)
@@ -243,24 +299,64 @@ def main() -> None:
         page = ctx.new_page()
         omni_l = render_omni(page, "light")
         omni_d = render_omni(page, "dark")
+        l1_light = render_text_line(page, line1_text, font_size=24, font_weight=700, color="#123B6B", letter_spacing="1.6px")
+        l1_dark = render_text_line(page, line1_text, font_size=24, font_weight=700, color="#B8D4F5", letter_spacing="1.6px")
+        l2_light = render_text_line(page, line2_text, font_size=21, font_weight=400, color="#6B7A8D", letter_spacing="0px")
+        l2_dark = render_text_line(page, line2_text, font_size=21, font_weight=400, color="#94A3B8", letter_spacing="0px")
         browser.close()
 
-    hero_l = base_l.copy()
-    hero_l.alpha_composite(omni_l, (OMNI_X, OMNI_Y))
-    hero_l = trim_alpha(hero_l, pad=36)
+    full_l = base_l.copy()
+    full_l.alpha_composite(omni_l, (OMNI_X, OMNI_Y))
+    wm_l = trim_alpha(full_l.crop((0, 0, full_l.width, int(full_l.height * 0.62))), pad=0, threshold=10)
 
-    hero_d = base_d.copy()
-    hero_d.alpha_composite(omni_d, (OMNI_X, OMNI_Y))
-    hero_d = trim_alpha(hero_d, pad=36)
+    full_d = base_d.copy()
+    full_d.alpha_composite(omni_d, (OMNI_X, OMNI_Y))
+    wm_d = trim_alpha(full_d.crop((0, 0, full_d.width, int(full_d.height * 0.62))), pad=0, threshold=10)
 
-    cmp_l = trim_alpha(hero_l.crop((0, 0, hero_l.width, int(hero_l.height * 0.62))), pad=14)
-    cmp_d = trim_alpha(hero_d.crop((0, 0, hero_d.width, int(hero_d.height * 0.62))), pad=14)
+    mark_hero_l = resize_to_height(mark_src, 250)
+    mark_hero_d = mark_to_dark_variant(mark_hero_l)
+    wm_hero_l = resize_to_height(wm_l, 92)
+    wm_hero_d = resize_to_height(wm_d, 92)
+
+    def compose_hero(mark_img: Image.Image, wm_img: Image.Image, l1_img: Image.Image, l2_img: Image.Image) -> Image.Image:
+        pad = 34
+        gap = 72
+        right_x = pad + mark_img.width + gap
+        right_w = max(wm_img.width, l1_img.width + 2, l2_img.width + 3)
+        canvas_w = right_x + right_w + pad
+        canvas_h = max(318, mark_img.height + pad * 2)
+        canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+        canvas.alpha_composite(mark_img, (pad, (canvas_h - mark_img.height) // 2))
+        canvas.alpha_composite(wm_img, (right_x, 70))
+        canvas.alpha_composite(l1_img, (right_x + 2, 188))
+        canvas.alpha_composite(l2_img, (right_x + 3, 225))
+        return canvas
+
+    hero_l = compose_hero(mark_hero_l, wm_hero_l, l1_light, l2_light)
+    hero_d = compose_hero(mark_hero_d, wm_hero_d, l1_dark, l2_dark)
+
+    mark_cmp_l = resize_to_height(mark_src, 124)
+    mark_cmp_d = mark_to_dark_variant(mark_cmp_l)
+    wm_cmp_l = resize_to_height(wm_l, 56)
+    wm_cmp_d = resize_to_height(wm_d, 56)
+
+    def compose_compact(mark_img: Image.Image, wm_img: Image.Image) -> Image.Image:
+        gap = 28
+        canvas_w = mark_img.width + gap + wm_img.width
+        canvas_h = 124
+        canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+        canvas.alpha_composite(mark_img, (0, 0))
+        canvas.alpha_composite(wm_img, (mark_img.width + gap, (canvas_h - wm_img.height) // 2))
+        return trim_alpha(canvas, pad=0, threshold=6)
+
+    cmp_l = compose_compact(mark_cmp_l, wm_cmp_l)
+    cmp_d = compose_compact(mark_cmp_d, wm_cmp_d)
 
     outputs = [
-        ("hero_lockup_omni_v2.png", hero_l),
-        ("hero_lockup_omni_v2_dark.png", hero_d),
-        ("lockup_compact_omni_v2.png", cmp_l),
-        ("lockup_compact_omni_v2_dark.png", cmp_d),
+        ("hero_lockup_omni_v3.png", hero_l),
+        ("hero_lockup_omni_v3_dark.png", hero_d),
+        ("lockup_compact_omni_v3.png", cmp_l),
+        ("lockup_compact_omni_v3_dark.png", cmp_d),
     ]
     for name, im in outputs:
         im.save(FIGS_DIR / name)
