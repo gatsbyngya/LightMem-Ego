@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_omni_dark.png">
-    <img src="./figs/hero_lockup_omni.png" width="100%" alt="LightMem-Omni: Your AI Memory for Everyday Life">
+    <source media="(prefers-color-scheme: dark)" srcset="./figs/hero_lockup_omni_v2_dark.png">
+    <img src="./figs/hero_lockup_omni_v2.png" width="100%" alt="LightMem-Omni: Your AI Memory for Everyday Life">
   </picture>
 </div>
 
